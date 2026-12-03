@@ -16,6 +16,7 @@ Route::prefix('api/portal')->middleware('throttle:120,1,portal')->group(function
         Route::post('media',[\App\Http\Controllers\PortalMediaController::class,'store'])->middleware('throttle:10,1,portal-upload');
         Route::post('notifications/{id}/read',[$c,'readNotification']);
         Route::get('amendments/{id}',[$c,'amendment']);
+        Route::get('media/{id}/status',[\App\Http\Controllers\PortalMediaController::class,'status']);
         Route::get('media/{id}',[\App\Http\Controllers\PortalMediaController::class,'show']);Route::post('media/{id}/archive',[\App\Http\Controllers\PortalMediaController::class,'archive']);
     });
 });

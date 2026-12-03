@@ -116,6 +116,16 @@ class PortalController extends Controller
     {
         $v=$r->validate(['membership_id'=>'required|uuid','exhibition_id'=>'required|integer','operation'=>'required|in:overview,profile,categories,matches,meetings,discover,team,activity,requests,readiness','page'=>'sometimes|integer|min:1|max:10000','filters'=>'sometimes|array:search,country,sector,category','filters.search'=>'nullable|string|max:100','filters.country'=>'nullable|string|max:100','filters.sector'=>'nullable|string|max:150','filters.category'=>'nullable|integer|min:1']);
         $identity=$r->attributes->get('portal_identity')->id;$filters=$v['filters']??[];unset($v['filters']);$result=$t->send('command',[...$v,'identity_id'=>$identity,'payload'=>$filters]);
+        if ($v['operation'] === 'readiness' && isset($result['readiness']['items'])
+            && !(config('participant_scanning.readiness_documents_enabled') && config('participant_scanning.enabled') && config('participant_scanning.scanner_verified'))) {
+            foreach ($result['readiness']['items'] as &$item) {
+                if (isset($item['document'])) {
+                    $item['document']['enabled'] = false;
+                    unset($item['document']['file_id']);
+                }
+            }
+            unset($item);
+        }
         if($v['operation']==='activity'){
             $result['items']=$result['items']??[];
             foreach($result['items'] as &$item){$source=$item['id'];$id=hash('sha256',$identity.':'.$v['membership_id'].':'.$source);DB::table('portal_notifications')->insertOrIgnore(['id'=>$id,'identity_id'=>$identity,'membership_id'=>$v['membership_id'],'exhibition_id'=>$v['exhibition_id'],'source_reference'=>$source,'created_at'=>now(),'updated_at'=>now()]);$item['id']=$id;$item['read_at']=DB::table('portal_notifications')->where('id',$id)->value('read_at');}unset($item);
