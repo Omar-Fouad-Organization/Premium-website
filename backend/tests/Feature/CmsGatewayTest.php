@@ -203,6 +203,22 @@ class CmsGatewayTest extends TestCase
         }
     }
 
+    public function test_extreme_exponent_numeric_validation_is_bounded_without_rejecting_normal_values(): void
+    {
+        foreach (['1e10001', '1e-10001'] as $value) {
+            foreach (['multiple_of:2', 'gt:other', 'gte:other', 'lt:other', 'lte:other'] as $rule) {
+                $this->assertTrue(\Illuminate\Support\Facades\Validator::make(
+                    ['value' => $value, 'other' => 1], ['value' => ['numeric', $rule]],
+                )->fails(), 'Extreme exponent must fail before arbitrary-precision expansion: '.$rule);
+            }
+        }
+        foreach (['multiple_of:2', 'gt:other'] as $rule) {
+            $this->assertFalse(\Illuminate\Support\Facades\Validator::make(
+                ['value' => 4, 'other' => 1], ['value' => ['numeric', $rule]],
+            )->fails());
+        }
+    }
+
     public function test_oversized_and_excessive_dimension_uploads_are_rejected_without_storage_effects(): void
     {
         Storage::fake('public');
