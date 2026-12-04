@@ -1,14 +1,20 @@
+import {useState} from 'react';
+import {bundledBrandLogo, isBundledLogoSheet, publicBrandImage} from '@/lib/brandAssets';
+
 const BrandLogo = ({ src, className = "" }: { src: string; className?: string }) => {
-  const isVariationSheet = src.includes("green_life_expo_logo_variations_20251225134629_1.webp");
+  const [failedSource,setFailedSource] = useState('');
+  const source = failedSource === src ? bundledBrandLogo : publicBrandImage(src);
+  const isVariationSheet = isBundledLogoSheet(source);
 
   return (
-    <span className={`relative inline-block shrink-0 ${isVariationSheet ? "aspect-square overflow-hidden bg-white" : ""} ${className}`}>
+    <span className={`relative inline-block shrink-0 ${isVariationSheet ? "aspect-square overflow-hidden bg-white" : "max-w-[40vw] lg:max-w-none"} ${className}`}>
       <img
-        src={src}
+        src={source}
+        onError={() => { if (source !== bundledBrandLogo) setFailedSource(src); }}
         alt="Green Life Expo"
         className={isVariationSheet
           ? "absolute top-0 left-0 w-[200%] max-w-none h-[200%]"
-          : "h-full w-auto object-contain"}
+          : "h-full w-auto max-w-full object-contain"}
       />
     </span>
   );

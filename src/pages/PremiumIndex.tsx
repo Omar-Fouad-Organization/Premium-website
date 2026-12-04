@@ -8,18 +8,27 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { usePhotos } from "@/hooks/usePhotos";
+import { useSEO } from '@/contexts/SEOContext';
 
 const PremiumIndex = () => {
   const { get, loading } = usePageContent("home");
   const { get: getSetting, loading: settingsLoading } = useSiteSettings();
   const { t } = useLanguage();
+  const { seoData } = useSEO();
   const { getPhotoUrl, getPhotoAlt, loading: photosLoading, refetch: refreshPhotos } = usePhotos('home');
 
   // Apply SEO for homepage
   usePageSEO({
-    title: "Green Life Expo - Egypt's Leading Go Green & Healthy Living Expo",
-    description: "Egypt's premier exhibition for sustainable living, organic products, and green innovation. Join us for the ultimate green lifestyle experience.",
-    keywords: "green life expo, sustainable living, organic products, healthy lifestyle, egypt expo, green innovation"
+    title: seoData.meta_title,
+    description: seoData.meta_description,
+    keywords: seoData.meta_keywords,
+    ogTitle: seoData.og_title,
+    ogDescription: seoData.og_description,
+    ogImage: seoData.og_image,
+    twitterTitle: seoData.twitter_title,
+    twitterDescription: seoData.twitter_description,
+    twitterImage: seoData.twitter_image,
+    canonicalUrl: seoData.canonical_url,
   });
 
   const sectors = [
@@ -127,7 +136,7 @@ const PremiumIndex = () => {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild className="btn-premium btn-premium-outline">
-                  <Link to="/visitors">Plan Your Visit</Link>
+                  <Link to="/visitors">{getSetting("hero_cta_secondary", get("hero_cta_secondary", "Plan Your Visit"))}</Link>
                 </Button>
               </div>
 
@@ -161,10 +170,10 @@ const PremiumIndex = () => {
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-premium-heading mb-6">
-              Where Green Living Meets Business Growth
+              {get("value_prop.title", "Where Green Living Meets Business Growth")}
             </h2>
             <p className="text-lg text-muted-foreground">
-              Green Life Expo is not just an event—it's the definitive platform for sustainable businesses to connect, grow, and lead the green economy transformation in Egypt and beyond.
+              {get("value_prop.description", "Green Life Expo is not just an event—it's the definitive platform for sustainable businesses to connect, grow, and lead the green economy transformation in Egypt and beyond.")}
             </p>
           </div>
 
