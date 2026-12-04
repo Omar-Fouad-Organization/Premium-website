@@ -190,6 +190,29 @@ class CmsGatewayTest extends TestCase
         $this->delegated('upload?bucket=private_erp_documents', [], raw:$png)->assertUnprocessable();
     }
 
+    public function test_webp_and_ico_uploads_keep_real_mime_public_bytes_and_generated_names(): void
+    {
+        Storage::fake('public');
+        $image=imagecreatetruecolor(64,32);ob_start();imagewebp($image);$webp=ob_get_clean();imagedestroy($image);
+        $ico=file_get_contents(__DIR__.'/../Support/cms-favicon.ico');
+        foreach ([[$webp,'webp'],[$ico,'ico']] as [$bytes,$extension]) {
+            $url=$this->delegated('upload?bucket=premium_logos',[],raw:$bytes)->assertOk()->json('data.url');
+            $this->assertMatchesRegularExpression('#^/storage/premium_logos/[a-f0-9-]+\.'.$extension.'$#',$url);
+            $this->assertSame($bytes,Storage::disk('public')->get(substr($url,9)));
+            $this->get($url)->assertOk()->assertHeader('X-Content-Type-Options','nosniff');
+        }
+    }
+
+    public function test_oversized_and_excessive_dimension_uploads_are_rejected_without_storage_effects(): void
+    {
+        Storage::fake('public');
+        $this->delegated('upload?bucket=premium_logos',[],raw:str_repeat('x',5242881))->assertStatus(413);
+        $image=imagecreatetruecolor(10001,1);ob_start();imagepng($image);$png=ob_get_clean();imagedestroy($image);
+        $this->delegated('upload?bucket=premium_photos',[],raw:$png)->assertUnprocessable();
+        $this->assertSame([],Storage::disk('public')->allFiles());
+        $this->get('/storage/premium_logos/nonexistent.png')->assertNotFound();
+    }
+
     public function test_gateway_requires_explicit_activation_and_fixed_bounded_bodies(): void
     {
         $this->postJson('/api/internal/cms/green-life-expo/blogs', $this->listInput(), ['Content-Length'=>'invalid'])->assertStatus(411);
