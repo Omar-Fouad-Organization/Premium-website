@@ -1,6 +1,6 @@
 # Execution Stage 3 — actual private ClamAV scanning
 
-2026-12-05. Real engine tests have passed; code publication and document activation are **pending final CI and deployment checks**. Do not infer active document uploads from the infrastructure results below. Existing Phase 13 workflows are retained; no migrations, frontend changes or dependency upgrades are introduced.
+2026-12-05. Real engine tests have passed; code publication and document activation are **pending final CI and deployment checks**. Do not infer active document uploads from the infrastructure results below. Existing Phase 13 workflows are retained; no migrations or frontend code changes are introduced; the two development-tool security patches below are the only dependency changes.
 
 ## Verified infrastructure
 
@@ -45,3 +45,7 @@ Reuse existing protected publisher, mount/branding patches, shared env/storage a
 No merge or commercial launch is authorized. Final activation status and actual published revision will be appended after completion.
 
 Sources: [official 1.4.7 release](https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.4.7), [clamd options](https://raw.githubusercontent.com/Cisco-Talos/clamav/clamav-1.4.7/etc/clamd.conf.sample), [stunnel mutual TLS](https://www.stunnel.org/auth.html).
+
+## CI dependency gate — targeted development-tool patches
+
+The first new CI run passed all 111 Laravel tests / 709 assertions (one opt-in real-engine test skipped in CI), but its frontend audit rejected two newly indexed advisories: GHSA-w3gc-668g-rf8f (cross-spawn) and GHSA-3924-r96c-gp9w (minimatch). Existing overrides were tightened only to cross-spawn 7.1.1 and minimatch 11.0.10 in both repositories. Exactly those two existing lock records changed; React, Vite, runtime packages, framework locks and application UI are unchanged. Clean npm ci, full/runtime audits with zero advisories, original frontend tests, TypeScript and protected-mount builds passed locally. Final CI is awaited on these corrected immutable revisions. No audit suppression or broad npm audit fix was used.
