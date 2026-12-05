@@ -15,23 +15,38 @@ class PortalEvidenceScanner
         $host = config('participant_scanning.host');
         abort_unless(is_string($host) && preg_match('/^[a-zA-Z0-9.-]+$/D', $host) && ! str_contains($host, '..')
             && config('participant_scanning.port') > 0 && config('participant_scanning.port') <= 65535 && config('participant_scanning.tls'), 503, 'Approved TLS scanning endpoint is required.');
+        $certificate = config('participant_scanning.client_certificate');
+        $key = config('participant_scanning.client_key');
+        abort_unless((!$certificate && !$key) || (is_string($certificate) && is_string($key) && is_readable($certificate) && is_readable($key)), 503, 'Private scanner client identity is unavailable.');
     }
 
     public function assertAvailable(): void
     {
         $this->assertConfigured();
+        abort_unless($this->healthCommand('PING') === 'PONG', 503, 'Required private-evidence scanner is unavailable.');
+        abort_unless(ClamAvSignatureHealth::fresh($this->healthCommand('VERSION'), time()), 503, 'Required private-evidence scanner signatures are unavailable or stale.');
+    }
+
+    private function healthCommand(string $command): string
+    {
         $host = config('participant_scanning.host');
         $options = ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host];
         if (config('participant_scanning.cafile')) {
             $options['cafile'] = config('participant_scanning.cafile');
         }
+        if (config('participant_scanning.client_certificate')) {
+            $options['local_cert'] = config('participant_scanning.client_certificate');
+            $options['local_pk'] = config('participant_scanning.client_key');
+        }
         $socket = @stream_socket_client('tls://'.$host.':'.config('participant_scanning.port'), $errorNumber, $errorText, 3, STREAM_CLIENT_CONNECT, stream_context_create(['ssl' => $options]));
         abort_unless($socket, 503, 'Required private-evidence scanner is unavailable.');
         try {
             stream_set_timeout($socket, 2);
-            $this->write($socket, "zPING\0", microtime(true) + 2);
-            $answer = stream_get_line($socket, 64, "\0");
-            abort_unless($answer === 'PONG', 503, 'Required private-evidence scanner is unavailable.');
+            $this->write($socket, 'z'.$command."\0", microtime(true) + 2);
+            $answer = @stream_get_line($socket, 256, "\0");
+            return is_string($answer) ? $answer : '';
+        } catch (\Throwable) {
+            abort(503, 'Required private-evidence scanner is unavailable.');
         } finally {
             fclose($socket);
         }
@@ -41,10 +56,19 @@ class PortalEvidenceScanner
     {
         $this->assertConfigured();
         abort_if(strlen($bytes) > 2097152, 422);
+        try {
+            $this->assertAvailable();
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException) {
+            return ['status' => 'unavailable', 'reference' => null];
+        }
         $host = config('participant_scanning.host');
         $options = ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host];
         if (config('participant_scanning.cafile')) {
             $options['cafile'] = config('participant_scanning.cafile');
+        }
+        if (config('participant_scanning.client_certificate')) {
+            $options['local_cert'] = config('participant_scanning.client_certificate');
+            $options['local_pk'] = config('participant_scanning.client_key');
         }
         $socket = @stream_socket_client('tls://'.$host.':'.config('participant_scanning.port'), $errorNumber, $errorText, 3, STREAM_CLIENT_CONNECT, stream_context_create(['ssl' => $options]));
         if (! $socket) {
@@ -59,7 +83,7 @@ class PortalEvidenceScanner
                 $this->write($socket, pack('N', strlen($chunk)).$chunk, $deadline);
             }
             $this->write($socket, pack('N', 0), $deadline);
-            $response = stream_get_line($socket, 2048, "\0");
+            $response = @stream_get_line($socket, 2048, "\0");
             if ($response === 'stream: OK') {
                 return ['status' => 'clean', 'reference' => 'clamd-instream'];
             }

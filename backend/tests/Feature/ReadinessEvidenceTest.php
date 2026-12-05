@@ -144,6 +144,92 @@ class ReadinessEvidenceTest extends TestCase
         $this->assertSame([], Storage::disk('participant_portal')->allFiles());
     }
 
+    public function test_changed_quarantined_bytes_cannot_replace_the_upload_hash_or_become_clean(): void
+    {
+        $this->signIn();
+        $id = $this->upload()->assertCreated()->json('id');
+        $file = DB::table('portal_media')->find($id);
+        Storage::disk('participant_portal')->put($file->path, str_replace('SYNTHETIC', 'SYNTHETIX', self::Pdf));
+        $this->assertSame('infected', app(PortalEvidence::class)->scan($id)['status']);
+        $this->assertSame($file->sha256, DB::table('portal_media')->find($id)->sha256);
+        $this->assertSame('evidence_integrity', DB::table('portal_media')->find($id)->scan_failure_code);
+        $this->assertNull(DB::table('portal_media')->find($id)->scanned_at);
+        $this->delegate(['purpose' => 'readiness.verify', 'file_id' => $id, ...$this->scope])->assertStatus(423);
+        $this->assertSame('infected', app(PortalEvidence::class)->scan($id)['status']);
+        $this->assertDatabaseCount('portal_scan_events', 2);
+    }
+
+    /** Explicit local opt-in; CI never controls an external service. */
+    public function test_real_engine_job_recovers_after_private_scanner_restart_without_duplicate_release(): void
+    {
+        $file = storage_path('p13-real-scanner.json');
+        if (!is_file($file)) {
+            $this->markTestSkipped('Real-engine acceptance requires the private isolated test configuration.');
+        }
+        $scanner = json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame('127.0.0.1', $scanner['host']);
+        $this->signIn();
+        config(['participant_scanning.enabled' => true, 'participant_scanning.scanner_verified' => true,
+            'participant_scanning.sandbox' => true, 'participant_scanning.host' => $scanner['host'],
+            'participant_scanning.port' => $scanner['port'], 'participant_scanning.tls' => true,
+            'participant_scanning.cafile' => $scanner['ca'],
+            'participant_scanning.client_certificate' => $scanner['certificate'],
+            'participant_scanning.client_key' => $scanner['key']]);
+        $this->app->instance(PortalEvidenceScanner::class, new PortalEvidenceScanner(new \App\Services\PortalOnboardingGate));
+        $this->app->forgetInstance(PortalEvidence::class);
+        $id = $this->upload()->assertCreated()->json('id');
+        $this->assertSame('pending', DB::table('portal_media')->find($id)->scan_status);
+        $control = function (string $action): void {
+            $nonce = Str::random(32);
+            file_put_contents(storage_path('stage3-scanner-control-request.json'), json_encode(compact('action', 'nonce')));
+            $deadline = microtime(true) + 45;
+            do {
+                $reply = storage_path('stage3-scanner-control-reply.json');
+                $result = is_file($reply) ? json_decode(file_get_contents($reply), true) : null;
+                if (($result['nonce'] ?? null) === $nonce) {
+                    $this->assertTrue($result['ok'], 'The owned private scanner service action must succeed.');
+                    return;
+                }
+                usleep(100000);
+            } while (microtime(true) < $deadline);
+            $this->fail('Private scanner controller did not acknowledge the isolated test request.');
+        };
+        $stopped = false;
+        try {
+            $control('stop');
+            $stopped = true;
+            (new \App\Jobs\ScanPortalEvidence($id))->handle(app(PortalEvidence::class));
+            $this->assertSame('unavailable', DB::table('portal_media')->find($id)->scan_status);
+            $this->assertNull(DB::table('portal_media')->find($id)->scanned_at);
+            $this->delegate(['purpose' => 'readiness.verify', 'file_id' => $id, ...$this->scope])->assertServiceUnavailable();
+            $control('start');
+            $stopped = false;
+            $deadline = microtime(true) + 30;
+            do {
+                try {
+                    app(PortalEvidenceScanner::class)->assertAvailable();
+                    $healthy = true;
+                } catch (\Throwable) {
+                    $healthy = false;
+                    usleep(250000);
+                }
+            } while (!$healthy && microtime(true) < $deadline);
+            $this->assertTrue($healthy, 'Wait for signature loading and mTLS health, not merely a running process.');
+            DB::table('portal_media')->where('id', $id)->update(['scan_due_at' => now()->subSecond()]);
+            (new \App\Jobs\ScanPortalEvidence($id))->handle(app(PortalEvidence::class));
+            $this->assertSame('clean', DB::table('portal_media')->find($id)->scan_status);
+            $this->assertSame(2, DB::table('portal_media')->find($id)->scan_attempts);
+            $this->delegate(['purpose' => 'readiness.verify', 'file_id' => $id, ...$this->scope])->assertOk();
+            (new \App\Jobs\ScanPortalEvidence($id))->handle(app(PortalEvidence::class));
+            $this->assertDatabaseCount('portal_scan_events', 4);
+            $this->assertSame(2, DB::table('portal_media')->find($id)->scan_attempts);
+        } finally {
+            if ($stopped) {
+                $control('start');
+            }
+        }
+    }
+
     public function test_document_outbox_acknowledgment_retry_archive_and_migration_preserve_evidence(): void
     {
         $this->signIn();

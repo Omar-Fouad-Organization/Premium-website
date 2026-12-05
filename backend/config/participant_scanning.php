@@ -9,5 +9,7 @@ return [
     'port' => (int) env('PARTICIPANT_EVIDENCE_SCANNER_PORT', 3310),
     'tls' => true,
     'cafile' => env('PARTICIPANT_EVIDENCE_SCANNER_CA_FILE'),
+    'client_certificate' => env('PARTICIPANT_EVIDENCE_SCANNER_CLIENT_CERT'),
+    'client_key' => env('PARTICIPANT_EVIDENCE_SCANNER_CLIENT_KEY'),
     'queue' => 'participant-evidence',
 ];

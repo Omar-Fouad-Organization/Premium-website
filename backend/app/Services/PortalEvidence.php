@@ -64,9 +64,12 @@ class PortalEvidence
         if (! $file) {
             return $this->status($id);
         }
+        $integrityFailure = false;
         try {
             $raw = Storage::disk('participant_portal')->get($file->path);
-            if (! is_string($raw) || strlen($raw) > 2097152 || ! str_starts_with($raw, '%PDF-')) {
+            $integrityFailure = !is_string($raw) || !is_string($file->sha256)
+                || strlen($raw) !== $file->bytes || !hash_equals($file->sha256, hash('sha256', $raw));
+            if ($integrityFailure || strlen($raw) > 2097152 || ! str_starts_with($raw, '%PDF-')) {
                 $result = ['status' => 'infected', 'reference' => null];
             } else {
                 $result = $this->scanner->scan($raw);
@@ -80,10 +83,10 @@ class PortalEvidence
         }
         $updated = DB::table('portal_media')->where('id', $id)->where('scan_claim_id', $file->scan_claim_id)->where('scan_status', 'scanning')->update([
             'scan_claim_id' => null,
-            'sha256' => is_string($raw) ? hash('sha256', $raw) : $file->sha256,
+            'sha256' => $file->sha256,
             'scan_status' => $result['status'], 'scan_reference' => $result['reference'] ?? null, 'scan_lease_until' => null,
             'scanned_at' => $result['status'] === 'clean' ? now() : null,
-            'scan_failure_code' => $result['status'] === 'unavailable' ? 'scanner_unavailable' : ($result['status'] === 'infected' ? 'quarantined' : null),
+            'scan_failure_code' => $integrityFailure ? 'evidence_integrity' : ($result['status'] === 'unavailable' ? 'scanner_unavailable' : ($result['status'] === 'infected' ? 'quarantined' : null)),
             'scan_due_at' => $result['status'] === 'unavailable' ? now()->addMinutes(2 ** (($file->scan_attempts ?? 0) + 1)) : null,
             'updated_at' => now(),
         ]);
