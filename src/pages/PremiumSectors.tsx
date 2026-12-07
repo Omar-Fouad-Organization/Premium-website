@@ -108,8 +108,7 @@ const PremiumSectors = () => {
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
-                    <img
-                      src={sector.image}
+                    <img loading="lazy" decoding="async"                       src={sector.image}
                       alt={sector.title}
                       className="w-full h-full object-cover"
                     />

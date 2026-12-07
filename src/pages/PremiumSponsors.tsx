@@ -337,8 +337,7 @@ const PremiumSponsors = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=80"
+                <img loading="lazy" decoding="async"                   src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=80"
                   alt="Corporate Partnership"
                   className="w-full h-full object-cover"
                 />
@@ -354,8 +353,7 @@ const PremiumSponsors = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&auto=format&fit=crop&q=80"
+                <img loading="lazy" decoding="async"                   src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&auto=format&fit=crop&q=80"
                   alt="Media Coverage"
                   className="w-full h-full object-cover"
                 />

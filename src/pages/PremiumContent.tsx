@@ -146,8 +146,7 @@ const PremiumContent = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&auto=format&fit=crop&q=80"
+                <img loading="lazy" decoding="async"                   src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&auto=format&fit=crop&q=80"
                   alt="Expert Panel"
                   className="w-full h-full object-cover"
                 />
@@ -173,8 +172,7 @@ const PremiumContent = () => {
             {speakers.map((speaker, index) => (
               <div key={index} className="card-premium hover-lift text-center group">
                 <div className="aspect-square rounded-xl overflow-hidden mb-6">
-                  <img
-                    src={speaker.image}
+                  <img loading="lazy" decoding="async"                     src={speaker.image}
                     alt={speaker.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />

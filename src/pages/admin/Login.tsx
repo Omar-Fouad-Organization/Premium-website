@@ -95,7 +95,7 @@ const AdminLogin = () => {
           </form>
           {isLocalDemoAvailable() && (
             <Button asChild variant="outline" className="w-full mt-4">
-              <a href="/#/admin/demo" onClick={(event) => { event.preventDefault(); window.location.hash = "/admin/demo"; window.location.reload(); }}>Preview local demo</a>
+              <a href="/admin/demo" onClick={(event) => { event.preventDefault(); window.location.assign("/admin/demo"); }}>Preview local demo</a>
             </Button>
           )}
 

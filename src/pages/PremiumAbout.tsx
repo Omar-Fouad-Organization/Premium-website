@@ -114,8 +114,7 @@ const PremiumAbout = () => {
 
             <div className="relative">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src={getPhotoUrl('hero', 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   src={getPhotoUrl('hero', 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('hero', 'Green Innovation')}
                   className="w-full h-full object-cover"
                 />

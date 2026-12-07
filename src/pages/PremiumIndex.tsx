@@ -154,8 +154,7 @@ const PremiumIndex = () => {
 
             <div className="relative">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src={getPhotoUrl('hero', 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80')}
+                <img fetchPriority="high" decoding="async"                   src={getPhotoUrl('hero', 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('hero', 'Green Life Expo')}
                   className="w-full h-full object-cover"
                 />
@@ -282,8 +281,7 @@ const PremiumIndex = () => {
 
             <div className="relative">
               <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src={getPhotoUrl('features', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   src={getPhotoUrl('features', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('features', 'Exhibition Floor')}
                   className="w-full h-full object-cover"
                 />
@@ -299,8 +297,7 @@ const PremiumIndex = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src={getPhotoUrl('features', 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   src={getPhotoUrl('features', 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('features', 'Expert Talks')}
                   className="w-full h-full object-cover"
                 />

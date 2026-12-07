@@ -262,8 +262,7 @@ const PremiumVisitors = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80"
+                <img loading="lazy" decoding="async"                   src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80"
                   alt="Expo Visitors"
                   className="w-full h-full object-cover"
                 />

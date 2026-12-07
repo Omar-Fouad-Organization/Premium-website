@@ -180,7 +180,7 @@ const PremiumBlog = () => {
                     <Link to={`/blog/${blog.slug}`}>
                       {/* Cover Image */}
                       <div className="aspect-video overflow-hidden">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={blog.cover_image_url}
                           alt={language === "ar" ? blog.title_ar : blog.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

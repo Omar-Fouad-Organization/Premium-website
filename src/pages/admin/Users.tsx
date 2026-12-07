@@ -196,7 +196,7 @@ const AdminUsers = () => {
           <AlertDescription>
             Admin users created here can login immediately without email verification. They can access the dashboard at{" "}
             <code className="text-xs bg-muted px-1 py-0.5 rounded">
-              {window.location.origin}/#/admin/login
+              {window.location.origin}/admin/login
             </code>
           </AlertDescription>
         </Alert>
