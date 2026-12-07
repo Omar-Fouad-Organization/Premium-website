@@ -92,6 +92,10 @@ class PublicImageRenditionsTest extends TestCase
             $filters = json_encode([['column' => 'id', 'operator' => 'eq', 'value' => $blog->id]]);
             $this->getJson('/api/resources/blogs?filters='.urlencode($filters))->assertOk()->assertJsonPath('data.0.responsive_cover_sources.0.width', 480);
             $this->assertSame($beforeBlog, $blog->fresh()->getAttributes());
+            $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+            $this->actingAs($admin)->getJson('/api/admin/resources/blogs?filters='.urlencode($filters))->assertOk()->assertJsonMissingPath('data.0.responsive_cover_sources');
+            $filters = json_encode([['column' => 'id', 'operator' => 'eq', 'value' => $row->id]]);
+            $this->actingAs($admin)->getJson('/api/admin/resources/photos?filters='.urlencode($filters))->assertOk()->assertJsonMissingPath('data.0.responsive_sources');
         } finally {
             \Illuminate\Support\Facades\DB::rollBack();
         }
