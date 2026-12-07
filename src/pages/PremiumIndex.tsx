@@ -1,3 +1,4 @@
+import { publicStatisticVisible } from '@/lib/publicStatistics';
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
 import PremiumFooter from "@/components/PremiumFooter";
@@ -142,7 +143,7 @@ const PremiumIndex = () => {
 
               {/* Stats */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-border">
-                {stats.map((stat, index) => (
+                {stats.filter(stat => publicStatisticVisible(stat.label)).map((stat, index) => (
                   <div key={index} className="text-center sm:text-left">
                     <div className="text-3xl font-bold text-primary">{stat.number}</div>
                     <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>

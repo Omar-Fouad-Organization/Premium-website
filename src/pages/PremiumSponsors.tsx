@@ -1,3 +1,4 @@
+import { publicStatisticVisible } from '@/lib/publicStatistics';
 import {useEffect, useState} from 'react';
 import {api} from '@/integrations/api/client';
 import {sponsorCards, type SponsorCard} from '@/lib/sponsorCards';
@@ -155,7 +156,7 @@ const PremiumSponsors = () => {
 
           {/* Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-20 max-w-5xl mx-auto">
-            {stats.map((stat, index) => (
+            {stats.filter(stat => publicStatisticVisible(stat.label)).map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">{stat.number}</div>
                 <div className="text-base font-semibold text-foreground mb-1">{stat.label}</div>

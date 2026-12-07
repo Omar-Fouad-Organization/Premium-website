@@ -1,3 +1,4 @@
+import { publicStatisticVisible, SHOW_PUBLIC_VISITOR_STATISTICS } from '@/lib/publicStatistics';
 import {usePageContent} from '@/hooks/usePageContent';
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
@@ -121,7 +122,7 @@ const PremiumExhibitors = () => {
 
           {/* Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-20 max-w-5xl mx-auto">
-            {stats.map((stat, index) => (
+            {stats.filter(stat => publicStatisticVisible(stat.label)).map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">{stat.number}</div>
                 <div className="text-base font-semibold text-foreground mb-1">{stat.label}</div>
@@ -262,6 +263,7 @@ const PremiumExhibitors = () => {
                 Our rigorous visitor qualification process ensures you meet with serious buyers, distributors, and business partners who have the authority and budget to make purchasing decisions.
               </p>
               
+              {SHOW_PUBLIC_VISITOR_STATISTICS && (
               <div className="space-y-6">
                 <div className="flex gap-4">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -293,6 +295,7 @@ const PremiumExhibitors = () => {
                   </div>
                 </div>
               </div>
+              )}
             </div>
           </div>
         </div>
