@@ -9,7 +9,7 @@ import { usePhotos } from "@/hooks/usePhotos";
 
 const PremiumExhibitors = () => {
   const {get} = usePageContent("exhibitors");
-  const { getPhotoUrl, getPhotoAlt } = usePhotos('exhibitors');
+  const { getPhotoUrl, getPhotoProps, getPhotoAlt } = usePhotos('exhibitors');
   const benefits = [
     {
       icon: Target,
@@ -230,7 +230,7 @@ const PremiumExhibitors = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-                <img loading="lazy" decoding="async"                   src={getPhotoUrl('hero', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   {...getPhotoProps('hero', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('hero', 'Exhibition Space')}
                   className="w-full h-full object-cover"
                 />
@@ -246,7 +246,7 @@ const PremiumExhibitors = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
-                <img loading="lazy" decoding="async"                   src={getPhotoUrl('gallery', 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   {...getPhotoProps('gallery', 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('gallery', 'Business Networking')}
                   className="w-full h-full object-cover"
                 />

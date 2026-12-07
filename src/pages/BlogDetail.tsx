@@ -1,3 +1,4 @@
+import {responsivePhoto,type PhotoSource} from '@/lib/responsivePhotos';
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
@@ -18,6 +19,7 @@ interface Blog {
   content: string;
   content_ar: string;
   cover_image_url: string;
+  responsive_cover_sources?: PhotoSource[];
   author: string;
   author_ar: string;
   category: string;
@@ -194,8 +196,8 @@ const BlogDetail = () => {
         <div className="container-premium">
           <div className="max-w-4xl mx-auto">
             <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
-              <img
-                src={blog.cover_image_url}
+              <img decoding="async"
+                {...responsivePhoto(blog.cover_image_url, blog.responsive_cover_sources, '(min-width: 1024px) 896px, 100vw')}
                 alt={language === "ar" ? blog.title_ar : blog.title}
                 className="w-full h-full object-cover"
               />
@@ -239,8 +241,8 @@ const BlogDetail = () => {
                     <div className="card-premium hover-lift group">
                       {/* Cover Image */}
                       <div className="aspect-video overflow-hidden rounded-t-lg">
-                        <img
-                          src={relatedBlog.cover_image_url}
+                        <img loading="lazy" decoding="async"
+                          {...responsivePhoto(relatedBlog.cover_image_url, relatedBlog.responsive_cover_sources, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')}
                           alt={language === "ar" ? relatedBlog.title_ar : relatedBlog.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />

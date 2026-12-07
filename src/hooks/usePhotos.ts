@@ -1,3 +1,4 @@
+import {responsivePhoto,type PhotoSource} from '@/lib/responsivePhotos';
 import { useState, useEffect } from 'react';
 import { api } from '@/integrations/api/client';
 
@@ -6,6 +7,7 @@ interface Photo {
   photo_name: string;
   photo_url: string;
   photo_alt: string;
+  responsive_sources?: PhotoSource[];
   page_location: string;
   section_name: string;
   display_order: number;
@@ -71,6 +73,11 @@ export const usePhotos = (pageLocation?: string, sectionName?: string) => {
     return result;
   };
 
+  const getPhotoProps = (section: string, fallbackUrl = '') => {
+    const photo = getPhotoBySection(section);
+    return responsivePhoto(photo?.photo_url || fallbackUrl, photo?.responsive_sources);
+  };
+
   const getPhotoAlt = (section: string, fallbackAlt?: string) => {
     const photo = getPhotoBySection(section);
     return photo?.photo_alt || fallbackAlt || '';
@@ -83,6 +90,7 @@ export const usePhotos = (pageLocation?: string, sectionName?: string) => {
     getPhotoBySection,
     getPhotosBySection,
     getPhotoUrl,
+    getPhotoProps,
     getPhotoAlt,
     refetch: loadPhotos
   };

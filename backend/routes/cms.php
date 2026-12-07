@@ -3,6 +3,9 @@
 use App\Http\Controllers\CmsGatewayController;
 use App\Http\Middleware\AuthenticateCmsDelegation;
 use Illuminate\Support\Facades\Route;
+
+Route::get('public-images/{name}/{width}.webp', [\App\Http\Controllers\PublicImageController::class, 'show'])
+    ->where('name', '[A-Za-z0-9._-]{1,160}')->where('width', '[1-9][0-9]{0,3}')->middleware('throttle:120,1,public-images');
 Route::post('internal/participant-portal/media/read',[\App\Http\Controllers\PortalMediaDelegationController::class,'read'])->middleware('throttle:30,1,portal-media-delegation');
 
 Route::post('internal/cms/{site}/{resource}', [CmsGatewayController::class, 'handle'])
