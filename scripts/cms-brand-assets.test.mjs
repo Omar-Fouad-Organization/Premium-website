@@ -18,3 +18,9 @@ test('favicon MIME follows the saved filename rather than the old ICO declaratio
  assert.equal(faviconMime('/favicon.ico'),'image/x-icon');
  assert.equal(faviconMime('https://public.example.test/image'),undefined);
 });
+
+test('logo renditions target only safe local public uploads',async()=>{
+ const {publicLogoSources}=await import('../src/lib/brandAssets.ts');
+ assert.match(publicLogoSources('/storage/premium_logos/synthetic.png'),/^\/api\/public-logos\/synthetic.png\/480.webp 480w/);
+ for(const source of ['https://public.example.test/logo.png','/storage/private/secret.png','/storage/premium_logos/../secret.png','/storage/premium_logos/animated.gif'])assert.equal(publicLogoSources(source),undefined);
+});

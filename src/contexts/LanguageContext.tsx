@@ -31,6 +31,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const initializeLanguage = async () => {
+    // Fetch independent translations while the default language is resolved.
+    const translationsReady = loadTranslations();
     // Check localStorage first for user preference
     const savedLang = localStorage.getItem("preferred_language") as Language;
 
@@ -53,7 +55,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     }
 
     // Load translations
-    await loadTranslations();
+    await translationsReady;
     setLoading(false);
   };
 

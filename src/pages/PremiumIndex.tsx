@@ -111,6 +111,7 @@ const PremiumIndex = () => {
     <div className="min-h-screen bg-background">
       <PremiumHeader />
 
+      <main>
       {/* Hero Section */}
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-muted/30 to-background">
         <div className="container-premium">
@@ -367,6 +368,7 @@ const PremiumIndex = () => {
         </div>
       </section>
 
+      </main>
       <PremiumFooter />
     </div>
   );

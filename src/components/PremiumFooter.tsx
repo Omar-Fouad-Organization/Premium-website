@@ -253,7 +253,7 @@ const PremiumFooter = () => {
       {/* Bottom Bar */}
       <div className="border-t border-primary-foreground/10">
         <div className="container-premium py-6">
-          <div className={`flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/60 ${isRTL ? 'md:flex-row-reverse' : ''}`}>
+          <div className={`flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground ${isRTL ? 'md:flex-row-reverse' : ''}`}>
             <p>&copy; {new Date().getFullYear()} Green Life Expo. {t("footer_rights", "All rights reserved")}</p>
             <div className={`flex gap-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
               <Link to="/privacy" className="hover:text-primary-foreground transition-colors">

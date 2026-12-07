@@ -11,12 +11,15 @@ class PublicImageRenditions
     private const RECIPE = 'webp82-v1';
 
     /** @return array{bytes:string,width:int,height:int,version:string}|null */
-    private function source(string $name): ?array
+    private function source(string $name, string $bucket = 'premium_photos'): ?array
     {
+        if (!in_array($bucket, ['premium_photos', 'premium_logos'], true)) {
+            return null;
+        }
         if (!function_exists('imagewebp') || str_contains($name, '..') || !preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]{0,150}\.(jpe?g|png|webp)$/iD', $name)) {
             return null;
         }
-        $root = realpath(Storage::disk('public')->path('premium_photos'));
+        $root = realpath(Storage::disk('public')->path($bucket));
         $path = $root ? $root.DIRECTORY_SEPARATOR.$name : '';
         clearstatcache(true, $path);
         if (!$root || !is_file($path) || !is_readable($path) || is_link($path) || filesize($path) > 5 * 1024 * 1024) {
@@ -32,7 +35,7 @@ class PublicImageRenditions
         }
         $size = @getimagesizefromstring($bytes);
         if (!$size || !in_array($size['mime'], ['image/jpeg', 'image/png', 'image/webp'], true)
-            || $size[0] > 10000 || $size[1] > 10000 || $size[0] * $size[1] > 8000000
+            || $size[0] > 10000 || $size[1] > 10000 || $size[0] * $size[1] > ($bucket === 'premium_logos' ? 16000000 : 8000000)
             || ($size['mime'] === 'image/png' && str_contains($bytes, 'acTL'))
             || ($size['mime'] === 'image/webp' && str_contains($bytes, 'ANIM'))) {
             return null;
@@ -52,7 +55,7 @@ class PublicImageRenditions
                 return null;
             }
         }
-        return ['bytes' => $bytes, 'width' => $size[0], 'height' => $size[1], 'version' => hash('sha256', self::RECIPE.$bytes)];
+        return ['bytes' => $bytes, 'width' => $size[0], 'height' => $size[1], 'version' => hash('sha256', self::RECIPE.($bucket === 'premium_logos' ? 'logos-lossless-v1' : '').$bytes)];
     }
 
     /** @return list<int> */
@@ -86,10 +89,13 @@ class PublicImageRenditions
         });
     }
 
-    public function render(string $name, int $width, string $version): string
+    public function render(string $name, int $width, ?string $version, string $bucket = 'premium_photos'): string
     {
-        $source = $this->source($name);
-        abort_unless($source && hash_equals($source['version'], $version) && in_array($width, $this->widths($source['width']), true), 404);
+        $source = $this->source($name, $bucket);
+        if ($source && $bucket === 'premium_logos' && in_array($width, self::WIDTHS, true)) {
+            $width = min($width, $source['width']);
+        }
+        abort_unless($source && (($bucket === 'premium_logos' && $version === null) || hash_equals($source['version'], $version ?? '')) && in_array($width, $this->widths($source['width']), true), 404);
         $directory = storage_path('framework/cache/public-images-v1');
         if (!is_dir($directory) && !@mkdir($directory, 0700, true) && !is_dir($directory)) {
             abort(503);
@@ -112,7 +118,7 @@ class PublicImageRenditions
                 imagecopyresampled($output, $image, 0, 0, 0, 0, $width, $height, $source['width'], $source['height']);
                 $temp = tempnam($directory, 'image-');
                 try {
-                    abort_unless($temp && imagewebp($output, $temp, 82) && rename($temp, $target), 503);
+                    abort_unless($temp && imagewebp($output, $temp, $bucket === 'premium_logos' ? IMG_WEBP_LOSSLESS : 82) && rename($temp, $target), 503);
                 } finally {
                     if ($temp && is_file($temp)) {
                         unlink($temp);

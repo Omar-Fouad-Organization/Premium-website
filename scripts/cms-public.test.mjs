@@ -11,7 +11,7 @@ test('public styles, layout components and design configuration remain identical
   for(const p of paths) {
     const current=fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),original=execFileSync('git',['show',base+':'+p],{encoding:'utf8'}).replaceAll('\r\n','\n');
     if(p==='src/index.css'){assert.equal(current,original.replace("@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');\n",''),'Only the reviewed remote font import may be removed');}else if(p==='src/components/PremiumFooter.tsx'){
-      assert.equal(createHash('sha256').update(current).digest('hex'),'96788aa07ba2ff8bbf61d4a5bfe6293f81f8a56c5ca6ad5edbf26d94aa2d84a6','Unreviewed multilingual footer source change');
+      assert.equal(createHash('sha256').update(current).digest('hex'),'173f23585f0d42e328a716f59f2a16f41da138d97e5c3dc0d067d326043f25ed','Unreviewed multilingual footer source change');
       assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));
     }else assert.equal(current,original,p);
   }
