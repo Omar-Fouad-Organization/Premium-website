@@ -20,7 +20,14 @@ export function faviconMime(value: string): string | undefined {
 }
 
 // Only locally uploaded public logos use the bounded, read-only rendition endpoint.
-export function publicLogoSources(value: string): string | undefined {
+export function publicLogoSources(value: string, origin = typeof window === 'undefined' ? '' : window.location.origin): string | undefined {
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      const url = new URL(value);
+      if (!origin || url.origin !== origin || url.search || url.hash) return undefined;
+      value = url.pathname;
+    } catch { return undefined; }
+  }
   if (!/^\/storage\/premium_logos\/[A-Za-z0-9][A-Za-z0-9._-]{0,150}\.(png|jpe?g|webp)$/i.test(value) || value.includes('..')) return undefined;
   const name = value.slice('/storage/premium_logos/'.length);
   return [480,768,1200,1600].map(width => '/api/public-logos/'+name+'/'+width+'.webp '+width+'w').join(', ');

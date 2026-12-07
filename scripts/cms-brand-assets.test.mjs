@@ -24,3 +24,10 @@ test('logo renditions target only safe local public uploads',async()=>{
  assert.match(publicLogoSources('/storage/premium_logos/synthetic.png'),/^\/api\/public-logos\/synthetic.png\/480.webp 480w/);
  for(const source of ['https://public.example.test/logo.png','/storage/private/secret.png','/storage/premium_logos/../secret.png','/storage/premium_logos/animated.gif'])assert.equal(publicLogoSources(source),undefined);
 });
+
+test('absolute CMS logos optimize only the current verified origin',async()=>{
+ const {publicLogoSources}=await import('../src/lib/brandAssets.ts');
+ const origin='https://greenlife-expo.com',path='/storage/premium_logos/synthetic.png';
+ assert.equal(publicLogoSources(origin+path,origin),publicLogoSources(path,origin));
+ for(const source of ['https://other.example.test'+path,origin+path+'?v=secret',origin+path+'#private','https://greenlife-expo.com.evil.test'+path])assert.equal(publicLogoSources(source,origin),undefined);
+});

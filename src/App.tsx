@@ -2,8 +2,8 @@ import { lazy, Suspense } from "react";
 const VisitorTicket = lazy(() => import('./pages/VisitorTicket'));
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -45,7 +45,7 @@ const PhotoTest = lazy(() => import('./pages/PhotoTest'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { isLocalDemoAvailable } from "@/lib/localDemo";
 
-const queryClient = new QueryClient();
+
 
 const App = () => {
   // Isolated preview: never mount authentication or live-data providers.
@@ -55,11 +55,11 @@ const App = () => {
 
   return (
   <ErrorBoundary>
-    <QueryClientProvider client={queryClient}>
+
       <AuthProvider>
         <LanguageProvider>
           <SEOProvider>
-            <TooltipProvider>
+
         <BrowserRouter>
         <PublicTrackingBoundary>
         <FaviconLoader />
@@ -118,11 +118,11 @@ const App = () => {
         </Suspense>
         </PublicTrackingBoundary>
         </BrowserRouter>
-        </TooltipProvider>
+
         </SEOProvider>
       </LanguageProvider>
     </AuthProvider>
-  </QueryClientProvider>
+
   </ErrorBoundary>
   );
 };
