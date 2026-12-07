@@ -17,9 +17,23 @@ async function csrf(): Promise<string> {
   return csrfRequest;
 }
 
+const publicReads = new Map<string, Promise<Result>>();
 export async function request(path: string, method = 'GET', body?: unknown, retry = true): Promise<Result> {
+  const admin = window.location.pathname.startsWith('/admin/') || window.location.hash.startsWith('#/admin/');
+  if (method === 'GET' && path.startsWith('/resources/') && admin) path = path.replace('/resources/', '/admin/resources/');
+  // Coalesce only public reads already in flight. No persistent CMS/authentication cache.
+  if (method === 'GET' && path.startsWith('/resources/')) {
+    const existing = publicReads.get(path);
+    if (existing) return existing;
+    const pending = performRequest(path, method, body, retry).finally(() => publicReads.delete(path));
+    publicReads.set(path, pending);
+    return pending;
+  }
+  return performRequest(path, method, body, retry);
+}
+
+async function performRequest(path: string, method = 'GET', body?: unknown, retry = true): Promise<Result> {
   try {
-    if (method === 'GET' && path.startsWith('/resources/') && window.location.hash.startsWith('#/admin/')) path=path.replace('/resources/','/admin/resources/');
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (method !== 'GET') headers['X-CSRF-TOKEN'] = await csrf();
     if (body && !(body instanceof FormData)) headers['Content-Type'] = 'application/json';

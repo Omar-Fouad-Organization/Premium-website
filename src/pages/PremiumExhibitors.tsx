@@ -1,3 +1,5 @@
+import { publicStatisticVisible, SHOW_PUBLIC_VISITOR_STATISTICS } from '@/lib/publicStatistics';
+import {usePageContent} from '@/hooks/usePageContent';
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
 import PremiumFooter from "@/components/PremiumFooter";
@@ -6,7 +8,8 @@ import { ArrowRight, Target, TrendingUp, Users, Award, Globe, Zap, CheckCircle, 
 import { usePhotos } from "@/hooks/usePhotos";
 
 const PremiumExhibitors = () => {
-  const { getPhotoUrl, getPhotoAlt } = usePhotos('exhibitors');
+  const {get} = usePageContent("exhibitors");
+  const { getPhotoUrl, getPhotoProps, getPhotoAlt } = usePhotos('exhibitors');
   const benefits = [
     {
       icon: Target,
@@ -97,17 +100,17 @@ const PremiumExhibitors = () => {
             </div>
             
             <h1 className="text-premium-heading mb-6">
-              Exhibit at Egypt's Premier Green Living Platform
+              {get("exhibitors_page_title", "Exhibit at Egypt's Premier Green Living Platform")}
             </h1>
             
             <p className="text-xl text-muted-foreground leading-relaxed mb-12 max-w-3xl mx-auto">
-              Position your brand at the forefront of Egypt's green economy. Connect with qualified buyers, generate high-value leads, and establish your market leadership.
+              {get("exhibitors_page_subtitle", "Position your brand at the forefront of Egypt's green economy. Connect with qualified buyers, generate high-value leads, and establish your market leadership.")}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild className="btn-premium btn-premium-primary group">
                 <Link to="/contact?type=exhibitor&scrollToForm=true">
-                  Reserve Your Space
+                  {get("exhibitors_cta_button", "Reserve Your Space")}
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
@@ -119,7 +122,7 @@ const PremiumExhibitors = () => {
 
           {/* Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-20 max-w-5xl mx-auto">
-            {stats.map((stat, index) => (
+            {stats.filter(stat => publicStatisticVisible(stat.label)).map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">{stat.number}</div>
                 <div className="text-base font-semibold text-foreground mb-1">{stat.label}</div>
@@ -135,7 +138,7 @@ const PremiumExhibitors = () => {
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-premium-heading mb-6">
-              Why Leading Brands Exhibit With Us
+              {get("why_exhibit_title", "Why Leading Brands Exhibit With Us")}
             </h2>
             <p className="text-lg text-muted-foreground">
               Green Life Expo delivers measurable ROI through qualified leads, strategic partnerships, and premium brand positioning in Egypt's fastest-growing market.
@@ -148,8 +151,8 @@ const PremiumExhibitors = () => {
                 <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
                   <benefit.icon className="h-7 w-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{benefit.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{benefit.description}</p>
+                <h3 className="text-xl font-semibold mb-3">{get(`benefit_${index+1}_title`, benefit.title)}</h3>
+                <p className="text-muted-foreground leading-relaxed">{get(`benefit_${index+1}_description`, benefit.description)}</p>
               </div>
             ))}
           </div>
@@ -227,8 +230,7 @@ const PremiumExhibitors = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src={getPhotoUrl('hero', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   {...getPhotoProps('hero', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('hero', 'Exhibition Space')}
                   className="w-full h-full object-cover"
                 />
@@ -244,8 +246,7 @@ const PremiumExhibitors = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src={getPhotoUrl('gallery', 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   {...getPhotoProps('gallery', 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('gallery', 'Business Networking')}
                   className="w-full h-full object-cover"
                 />
@@ -260,6 +261,7 @@ const PremiumExhibitors = () => {
                 Our rigorous visitor qualification process ensures you meet with serious buyers, distributors, and business partners who have the authority and budget to make purchasing decisions.
               </p>
               
+              {SHOW_PUBLIC_VISITOR_STATISTICS && (
               <div className="space-y-6">
                 <div className="flex gap-4">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -291,6 +293,7 @@ const PremiumExhibitors = () => {
                   </div>
                 </div>
               </div>
+              )}
             </div>
           </div>
         </div>
@@ -301,7 +304,7 @@ const PremiumExhibitors = () => {
         <div className="container-premium">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-4xl lg:text-5xl font-semibold mb-6">
-              Secure Your Exhibition Space Today
+              {get("exhibitors_cta_title", "Secure Your Exhibition Space Today")}
             </h2>
             <p className="text-xl text-primary-foreground/90 mb-12 max-w-2xl mx-auto">
               Join  leading brands showcasing sustainable solutions at Egypt's premier green living platform.
@@ -310,7 +313,7 @@ const PremiumExhibitors = () => {
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Button size="lg" variant="secondary" asChild className="btn-premium bg-white text-primary hover:bg-white/90">
                 <Link to="/contact?type=exhibitor&scrollToForm=true">
-                  Reserve Your Space
+                  {get("exhibitors_cta_button", "Reserve Your Space")}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>

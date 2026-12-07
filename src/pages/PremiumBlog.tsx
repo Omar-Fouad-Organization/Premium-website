@@ -1,3 +1,4 @@
+import {responsivePhoto,type PhotoSource} from '@/lib/responsivePhotos';
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
@@ -19,6 +20,7 @@ interface Blog {
   content: string;
   content_ar: string;
   cover_image_url: string;
+  responsive_cover_sources?: PhotoSource[];
   author: string;
   author_ar: string;
   category: string;
@@ -180,8 +182,8 @@ const PremiumBlog = () => {
                     <Link to={`/blog/${blog.slug}`}>
                       {/* Cover Image */}
                       <div className="aspect-video overflow-hidden">
-                        <img
-                          src={blog.cover_image_url}
+                        <img loading="lazy" decoding="async"
+                          {...responsivePhoto(blog.cover_image_url, blog.responsive_cover_sources, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')}
                           alt={language === "ar" ? blog.title_ar : blog.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />

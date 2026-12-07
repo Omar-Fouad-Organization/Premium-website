@@ -44,6 +44,13 @@ class SubmissionOutbox
                 if (($ack['accepted']??null)!==true || ($ack['message_id']??null)!==$row->id || ($ack['source_id']??null)!==$row->submission_id) { throw new \RuntimeException('Invalid acknowledgement'); }
                 DB::table('submission_outbox')->where('id',$row->id)->where('lease_token',$row->lease_token)->update(['status'=>'delivered','delivered_at'=>now(),'lease_until'=>null,'lease_token'=>null,'last_error'=>null,'updated_at'=>now()]);
                 $counts['delivered']++;
+                if($row->event==='submitted'){
+                    // Separate durable mail intent. Never fail/replay an acknowledged intake
+                    // message because SMTP or ticket delivery is unavailable.
+                    try { $source=DB::table('public_submissions')->find($row->submission_id);
+                        if($source&&$source->type==='visitor')app(VisitorTicketDelivery::class)->enqueue($source,$row->id,true);
+                    }catch(\Throwable) { /* Receipt-authorized resend remains available. */ }
+                }
             } catch (\Throwable) {
                 $attempt=$row->attempts+1;
                 DB::table('submission_outbox')->where('id',$row->id)->where('lease_token',$row->lease_token)->update(['status'=>$attempt>=10?'failed':'retry',

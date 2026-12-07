@@ -1,3 +1,4 @@
+import { publicStatisticVisible } from '@/lib/publicStatistics';
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
 import PremiumFooter from "@/components/PremiumFooter";
@@ -8,18 +9,27 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { usePhotos } from "@/hooks/usePhotos";
+import { useSEO } from '@/contexts/SEOContext';
 
 const PremiumIndex = () => {
   const { get, loading } = usePageContent("home");
   const { get: getSetting, loading: settingsLoading } = useSiteSettings();
   const { t } = useLanguage();
-  const { getPhotoUrl, getPhotoAlt, loading: photosLoading, refetch: refreshPhotos } = usePhotos('home');
+  const { seoData } = useSEO();
+  const { getPhotoUrl, getPhotoProps, getPhotoAlt, loading: photosLoading, refetch: refreshPhotos } = usePhotos('home');
 
   // Apply SEO for homepage
   usePageSEO({
-    title: "Green Life Expo - Egypt's Leading Go Green & Healthy Living Expo",
-    description: "Egypt's premier exhibition for sustainable living, organic products, and green innovation. Join us for the ultimate green lifestyle experience.",
-    keywords: "green life expo, sustainable living, organic products, healthy lifestyle, egypt expo, green innovation"
+    title: seoData.meta_title,
+    description: seoData.meta_description,
+    keywords: seoData.meta_keywords,
+    ogTitle: seoData.og_title,
+    ogDescription: seoData.og_description,
+    ogImage: seoData.og_image,
+    twitterTitle: seoData.twitter_title,
+    twitterDescription: seoData.twitter_description,
+    twitterImage: seoData.twitter_image,
+    canonicalUrl: seoData.canonical_url,
   });
 
   const sectors = [
@@ -101,6 +111,7 @@ const PremiumIndex = () => {
     <div className="min-h-screen bg-background">
       <PremiumHeader />
 
+      <main>
       {/* Hero Section */}
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-muted/30 to-background">
         <div className="container-premium">
@@ -127,13 +138,13 @@ const PremiumIndex = () => {
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild className="btn-premium btn-premium-outline">
-                  <Link to="/visitors">Plan Your Visit</Link>
+                  <Link to="/visitors">{getSetting("hero_cta_secondary", get("hero_cta_secondary", "Plan Your Visit"))}</Link>
                 </Button>
               </div>
 
               {/* Stats */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-border">
-                {stats.map((stat, index) => (
+                {stats.filter(stat => publicStatisticVisible(stat.label)).map((stat, index) => (
                   <div key={index} className="text-center sm:text-left">
                     <div className="text-3xl font-bold text-primary">{stat.number}</div>
                     <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
@@ -144,8 +155,7 @@ const PremiumIndex = () => {
 
             <div className="relative">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src={getPhotoUrl('hero', 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80')}
+                <img fetchPriority="high" decoding="async"                   {...getPhotoProps('hero', 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('hero', 'Green Life Expo')}
                   className="w-full h-full object-cover"
                 />
@@ -161,10 +171,10 @@ const PremiumIndex = () => {
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-premium-heading mb-6">
-              Where Green Living Meets Business Growth
+              {get("value_prop.title", "Where Green Living Meets Business Growth")}
             </h2>
             <p className="text-lg text-muted-foreground">
-              Green Life Expo is not just an event—it's the definitive platform for sustainable businesses to connect, grow, and lead the green economy transformation in Egypt and beyond.
+              {get("value_prop.description", "Green Life Expo is not just an event—it's the definitive platform for sustainable businesses to connect, grow, and lead the green economy transformation in Egypt and beyond.")}
             </p>
           </div>
 
@@ -272,8 +282,7 @@ const PremiumIndex = () => {
 
             <div className="relative">
               <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src={getPhotoUrl('features', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   {...getPhotoProps('features', 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('features', 'Exhibition Floor')}
                   className="w-full h-full object-cover"
                 />
@@ -289,8 +298,7 @@ const PremiumIndex = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
-                <img
-                  src={getPhotoUrl('features', 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&auto=format&fit=crop&q=80')}
+                <img loading="lazy" decoding="async"                   {...getPhotoProps('features', 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&auto=format&fit=crop&q=80')}
                   alt={getPhotoAlt('features', 'Expert Talks')}
                   className="w-full h-full object-cover"
                 />
@@ -360,6 +368,7 @@ const PremiumIndex = () => {
         </div>
       </section>
 
+      </main>
       <PremiumFooter />
     </div>
   );

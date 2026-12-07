@@ -1,81 +1,75 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense } from "react";
+const VisitorTicket = lazy(() => import('./pages/VisitorTicket'));
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { SEOProvider } from "@/contexts/SEOContext";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import AdminRedirect from "@/components/AdminRedirect";
-import AdminTest from "@/components/AdminTest";
-import LoadingPage from "@/components/LoadingPage";
+import PublicTrackingBoundary from '@/components/PublicTrackingBoundary';
 import PublicCmsBranding from "@/components/PublicCmsBranding";
 import FaviconLoader from "@/components/FaviconLoader";
 import PremiumIndex from "./pages/PremiumIndex";
-import PremiumAbout from "./pages/PremiumAbout";
-import PremiumExhibitors from "./pages/PremiumExhibitors";
-import PremiumSponsors from "./pages/PremiumSponsors";
-import PremiumSectors from "./pages/PremiumSectors";
-import PremiumContent from "./pages/PremiumContent";
-import PremiumBlog from "./pages/PremiumBlog";
-import BlogDetail from "./pages/BlogDetail";
-import PremiumVisitors from "./pages/PremiumVisitors";
-import PremiumRegistration from "./pages/PremiumRegistration";
-import PremiumContact from "./pages/PremiumContact";
-import AdminLogin from "./pages/admin/Login";
-import AdminDashboard from "./pages/admin/Dashboard";
-import AdminSettings from "./pages/admin/Settings";
-import AdminLocation from "./pages/admin/Location";
-import AdminSEO from "./pages/admin/SEO";
-import AdminLogo from "./pages/admin/Logo";
-import AdminDesign from "./pages/admin/Design";
-import AdminContent from "./pages/admin/Content";
-import AdminPhotos from "./pages/admin/Photos";
-import AdminPackages from "./pages/admin/Packages";
-import AdminFAQs from "./pages/admin/FAQs";
-import AdminSubmissions from "./pages/admin/Submissions";
-import AdminUsers from "./pages/admin/Users";
-import AdminLanguage from "./pages/admin/Language";
-import AdminBlogs from "./pages/admin/Blogs";
-import AdminPartners from "./pages/admin/Partners";
-import PhotoTest from "./pages/PhotoTest";
-import NotFound from "./pages/NotFound";
+const PremiumAbout = lazy(() => import('./pages/PremiumAbout'));
+const PremiumExhibitors = lazy(() => import('./pages/PremiumExhibitors'));
+const PremiumSponsors = lazy(() => import('./pages/PremiumSponsors'));
+const PremiumSectors = lazy(() => import('./pages/PremiumSectors'));
+const PremiumContent = lazy(() => import('./pages/PremiumContent'));
+const PremiumBlog = lazy(() => import('./pages/PremiumBlog'));
+const BlogDetail = lazy(() => import('./pages/BlogDetail'));
+const PremiumVisitors = lazy(() => import('./pages/PremiumVisitors'));
+const PremiumRegistration = lazy(() => import('./pages/PremiumRegistration'));
+const ParticipantPortal = lazy(() => import('./pages/ParticipantPortal'));
+const PremiumContact = lazy(() => import('./pages/PremiumContact'));
+const AdminLogin = lazy(() => import('./pages/admin/Login'));
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
+const AdminSettings = lazy(() => import('./pages/admin/Settings'));
+const AdminLocation = lazy(() => import('./pages/admin/Location'));
+const AdminSEO = lazy(() => import('./pages/admin/SEO'));
+const AdminLogo = lazy(() => import('./pages/admin/Logo'));
+const AdminDesign = lazy(() => import('./pages/admin/Design'));
+const AdminContent = lazy(() => import('./pages/admin/Content'));
+const AdminPhotos = lazy(() => import('./pages/admin/Photos'));
+const AdminPackages = lazy(() => import('./pages/admin/Packages'));
+const AdminFAQs = lazy(() => import('./pages/admin/FAQs'));
+const AdminSubmissions = lazy(() => import('./pages/admin/Submissions'));
+const AdminUsers = lazy(() => import('./pages/admin/Users'));
+const AdminLanguage = lazy(() => import('./pages/admin/Language'));
+const AdminBlogs = lazy(() => import('./pages/admin/Blogs'));
+const AdminPartners = lazy(() => import('./pages/admin/Partners'));
+const PhotoTest = lazy(() => import('./pages/PhotoTest'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 import { isLocalDemoAvailable } from "@/lib/localDemo";
 
-const queryClient = new QueryClient();
+
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
-  const handleLoadingComplete = () => {
-    setIsLoading(false);
-  };
-
   // Isolated preview: never mount authentication or live-data providers.
-  if (isLocalDemoAvailable() && window.location.hash === "#/admin/demo") {
-    return <HashRouter><Routes><Route path="/admin/demo" element={<AdminDashboard demo />} /><Route path="*" element={<Navigate to="/admin/login" replace />} /></Routes></HashRouter>;
-  }
-
-  if (isLoading) {
-    return <LoadingPage onLoadingComplete={handleLoadingComplete} />;
+  if (isLocalDemoAvailable() && window.location.pathname === "/admin/demo") {
+    return <BrowserRouter><Suspense fallback={null}><Routes><Route path="/admin/demo" element={<AdminDashboard demo />} /><Route path="*" element={<Navigate to="/admin/login" replace />} /></Routes></Suspense></BrowserRouter>;
   }
 
   return (
   <ErrorBoundary>
-    <QueryClientProvider client={queryClient}>
+
       <AuthProvider>
         <LanguageProvider>
           <SEOProvider>
-            <TooltipProvider>
+
+        <BrowserRouter>
+        <PublicTrackingBoundary>
         <FaviconLoader />
         <PublicCmsBranding />
         <Toaster />
         <Sonner />
-        <HashRouter>
+        <Suspense fallback={<div role="status" className="min-h-screen flex items-center justify-center">Loading…</div>}>
           <Routes>
             {/* Public Routes */}
+            <Route path="/portal/*" element={<ParticipantPortal />} />
             <Route path="/" element={<PremiumIndex />} />
             <Route path="/about" element={<PremiumAbout />} />
             <Route path="/exhibitors" element={<PremiumExhibitors />} />
@@ -88,6 +82,7 @@ const App = () => {
             <Route path="/register/buyer" element={<PremiumRegistration kind="buyer"/>}/>
             <Route path="/register/visitor" element={<PremiumRegistration kind="visitor"/>}/>
             <Route path="/registration-status" element={<PremiumRegistration kind="status"/>}/>
+            <Route path="/visitor-ticket" element={<VisitorTicket/>}/>
             <Route path="/contact" element={<PremiumContact />} />
 
             {/* Admin Routes */}
@@ -120,12 +115,14 @@ const App = () => {
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </HashRouter>
-        </TooltipProvider>
+        </Suspense>
+        </PublicTrackingBoundary>
+        </BrowserRouter>
+
         </SEOProvider>
       </LanguageProvider>
     </AuthProvider>
-  </QueryClientProvider>
+
   </ErrorBoundary>
   );
 };

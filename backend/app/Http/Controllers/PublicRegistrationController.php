@@ -14,6 +14,7 @@ class PublicRegistrationController extends Controller
         try { $data=app(IntakeTransport::class)->send('controls',[]); }
         catch (\Throwable) { abort(503,'Registration status is temporarily unavailable. Please try later.'); }
         abort_unless(($data['site']??null)===config('intake.site') && ($data['exhibition_id']??null)===config('intake.exhibition_id'),503);
+        $data['ticket_dates_required']=(bool)config('visitor_tickets.enabled');
         return response()->json(['data'=>$data])->header('Cache-Control','no-store');
     }
 
@@ -39,6 +40,7 @@ class PublicRegistrationController extends Controller
         abort_unless(($payload['policy_version']??null)===($control['policy_version']??null),409,'The privacy notice has changed. Reload the form.');
         $payload['consented_at']=now()->utc()->format('Y-m-d\TH:i:s\Z');
         $payload=IntakePayload::validate($payload,$v['type']);
+        abort_if($v['type']==='visitor'&&config('visitor_tickets.enabled')&&empty($payload['visit_date']),422,'Select an approved visit date for your ticket.');
         abort_if(!empty($payload['visit_date']) && ($v['type']!=='visitor' || !in_array($payload['visit_date'],$control['dates']??[],true)),422,'Select an approved visit date.');
         $rateKey='registration-email:'.hash('sha256',mb_strtolower(trim($payload['email'])));
         abort_if(RateLimiter::tooManyAttempts($rateKey,5),429,'Please try again later.');
@@ -50,6 +52,7 @@ class PublicRegistrationController extends Controller
                 DB::table('public_submissions')->insert(['id'=>$id,'idempotency_key'=>$v['idempotency_key'],'payload_hash'=>$inputHash,
                     'site'=>config('intake.site'),'exhibition_id'=>config('intake.exhibition_id'),'type'=>$v['type'],
                     'registration_status'=>$v['type']==='visitor'?'registered':null,'visitor_registration_version'=>$v['type']==='visitor'?1:null,
+                    'visitor_recovery_hash'=>$v['type']==='visitor'?hash_hmac('sha256',mb_strtolower(trim($payload['email'])),config('app.key')):null,
                     'source_form'=>in_array($v['type'],['buyer','visitor'],true)?$v['type']:'contact',
                     'payload'=>Crypt::encryptString(json_encode($payload,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)),
                     'submitted_at'=>now(),'receipt_hash'=>hash('sha256',$token),'receipt_expires_at'=>now()->addDays(90),'created_at'=>now(),'updated_at'=>now()]);
@@ -65,7 +68,8 @@ class PublicRegistrationController extends Controller
             'message'=>$v['type']==='visitor'?'Your registration has been completed successfully. No email or QR ticket has been issued. Registration is not venue check-in.':'Submission saved for review. No email has been sent. This is not confirmation of attendance or buyer verification.']],201)->header('Cache-Control','no-store');
     }
 
-    private function receipt(Request $request): object
+    /** Receipt proof is shared with the ticket controller; not independently routed. */
+    public function receipt(Request $request): object
     {
         abort_unless(config('intake.enabled'),503);
         $v=$request->validate(['id'=>'required|uuid','token'=>['required','regex:/^[a-f0-9]{64}$/']]);

@@ -1,0 +1,15 @@
+# Phase 12: targeted security dependency follow-up
+
+Verified 2 December 2026. Laravel 13.39.0 advances to 13.40.0; affected Symfony components advance to 8.1.12. npm resolves affected cross-spawn to 7.1.0 and minimatch to 11.0.8 through existing override constraints. Framework majors, frontend framework, business models, routes, permissions, database schema and website design remain unchanged.
+
+Actual local isolated website regression: **92 Laravel tests / 595 assertions**, **25 frontend tests**, TypeScript and production build passed. Fresh Composer, full npm and runtime npm audits report zero advisories/vulnerabilities. Both applications together passed 345 Laravel tests and 68 frontend tests; the ERP currency-fit follow-up separately passed 20 focused checks.
+
+Protected read-only browser verification covered CMS signed overview, public branding/language navigation, buyer/exhibitor organization and meeting projections, exhibitor readiness, and existing ERP financial projections. No API/JavaScript errors or attempted business writes. Existing business/content records and private assets were preserved; only two CMS-read audit entries were appended across the applications. Apache protection remained byte-identical, three account-owned staging workers were running, and Horizon HTTPS returned 200.
+
+The website Windows test harness required an identical temporary backend and cache paths because sandbox file-status checks differed from actual read/write access. Application/vendor checks and database guards were not bypassed. The completed suite has no errors, failures or skips. Only newly generated synthetic databases were used, and the disposable MySQL instance was stopped.
+
+The staging website retains its previously approved one-line same-origin branding/auth correction as a separately documented deployment patch; this commit does not silently claim that patch is part of the canonical source tree. The companion ERP report documents its equivalent deployment mount corrections and guarded rollback.
+
+[Committed verification summary](phase12-evidence/verification-summary.json), [dependency audit output](phase12-evidence/dependency-audits.json), [local test summaries](phase12-evidence/test-results.txt), and [full ERP follow-up report](https://github.com/Omar-Fouad-Organization/Space-Crm-erp-system-NEW/blob/codex/phase-6-participant-portal-api/docs/PHASE-12-CURRENCY-SECURITY-REMEDIATION.md). Detailed logs/JUnit/screenshots remain in the authorized workspace. Local/staging results predate this push; commit-specific GitHub Actions outcomes are reported separately in Draft PR #4.
+
+No migrations, operational-record changes, mail/scanner activation or financial changes are included. Existing Vite chunk/import notices are non-security build warnings. Both Draft PRs remain open, draft and unmerged. This publication action does not deploy or commercially activate either application. Revert only these dependency changes to return to prior resolutions; that restores known vulnerable versions, so preserve staging protection and prefer a reviewed roll-forward.

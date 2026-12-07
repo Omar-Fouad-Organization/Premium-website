@@ -21,7 +21,7 @@ export default function DemoLayout({ children }: { children: ReactNode }) {
       <main className="min-w-0 flex-1 p-4 md:p-8">
         <div role="status" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
           <strong>Local demo — sample data only.</strong> This overview is read-only. Management screens are unavailable here; no live data is loaded or saved.
-          <a href="/#/admin/login" onClick={(event) => { event.preventDefault(); window.location.hash = "/admin/login"; window.location.reload(); }} className="block mt-2 underline">Exit demo and sign in</a>
+          <a href="/admin/login" onClick={(event) => { event.preventDefault(); window.location.assign("/admin/login"); }} className="block mt-2 underline">Exit demo and sign in</a>
         </div>
         {children}
       </main>

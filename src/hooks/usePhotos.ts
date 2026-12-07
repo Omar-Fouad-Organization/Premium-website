@@ -1,3 +1,4 @@
+import {responsivePhoto,type PhotoSource} from '@/lib/responsivePhotos';
 import { useState, useEffect } from 'react';
 import { api } from '@/integrations/api/client';
 
@@ -6,6 +7,7 @@ interface Photo {
   photo_name: string;
   photo_url: string;
   photo_alt: string;
+  responsive_sources?: PhotoSource[];
   page_location: string;
   section_name: string;
   display_order: number;
@@ -21,22 +23,11 @@ export const usePhotos = (pageLocation?: string, sectionName?: string) => {
     loadPhotos();
   }, [pageLocation, sectionName]);
 
-  // Add interval to refresh photos every 30 seconds for testing
-  useEffect(() => {
-    const interval = setInterval(() => {
-      console.log('🔄 Auto-refreshing photos...');
-      loadPhotos();
-    }, 30000);
-
-    return () => clearInterval(interval);
-  }, [pageLocation, sectionName]);
-
   const loadPhotos = async () => {
     try {
       setLoading(true);
       setError(null);
 
-      console.log('🔍 Loading photos for:', { pageLocation, sectionName });
 
       let query = api
         .from('photos')
@@ -58,8 +49,6 @@ export const usePhotos = (pageLocation?: string, sectionName?: string) => {
         console.error('❌ Error loading photos:', fetchError);
         setError(fetchError.message);
       } else {
-        console.log('✅ Photos loaded successfully:', data?.length || 0, 'photos');
-        console.log('📊 Photo data:', data);
         setPhotos(data || []);
       }
     } catch (err) {
@@ -80,10 +69,13 @@ export const usePhotos = (pageLocation?: string, sectionName?: string) => {
 
   const getPhotoUrl = (section: string, fallbackUrl?: string) => {
     const photo = getPhotoBySection(section);
-    console.log(`🖼️ Getting photo URL for section '${section}':`, photo);
     const result = photo?.photo_url || fallbackUrl || '';
-    console.log(`🔗 Returning URL:`, result);
     return result;
+  };
+
+  const getPhotoProps = (section: string, fallbackUrl = '') => {
+    const photo = getPhotoBySection(section);
+    return responsivePhoto(photo?.photo_url || fallbackUrl, photo?.responsive_sources);
   };
 
   const getPhotoAlt = (section: string, fallbackAlt?: string) => {
@@ -98,6 +90,7 @@ export const usePhotos = (pageLocation?: string, sectionName?: string) => {
     getPhotoBySection,
     getPhotosBySection,
     getPhotoUrl,
+    getPhotoProps,
     getPhotoAlt,
     refetch: loadPhotos
   };

@@ -80,6 +80,12 @@ class ResourceController extends Controller
             }
 
             foreach ($rows as $row) {
+                if (!$admin && $resource === 'blogs' && isset($row->cover_image_url)) {
+                    $row->responsive_cover_sources = app(\App\Services\PublicImageRenditions::class)->describe($row->cover_image_url);
+                }
+                if (!$admin && $resource === 'photos' && isset($row->photo_url)) {
+                    $row->responsive_sources = app(\App\Services\PublicImageRenditions::class)->describe($row->photo_url);
+                }
                 foreach ($row->getAttributes() as $field => $value) {
                     if (is_string($value) && str_ends_with($field, '_url') && ! \App\Services\CmsHtml::safeUrl($value, true)) {
                         $row->$field = '';
