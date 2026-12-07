@@ -10,6 +10,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { SEOProvider } from "@/contexts/SEOContext";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import AdminRedirect from "@/components/AdminRedirect";
+import PublicTrackingBoundary from '@/components/PublicTrackingBoundary';
 import PublicCmsBranding from "@/components/PublicCmsBranding";
 import FaviconLoader from "@/components/FaviconLoader";
 import PremiumIndex from "./pages/PremiumIndex";
@@ -60,6 +61,7 @@ const App = () => {
           <SEOProvider>
             <TooltipProvider>
         <BrowserRouter>
+        <PublicTrackingBoundary>
         <FaviconLoader />
         <PublicCmsBranding />
         <Toaster />
@@ -114,6 +116,7 @@ const App = () => {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </PublicTrackingBoundary>
         </BrowserRouter>
         </TooltipProvider>
         </SEOProvider>
