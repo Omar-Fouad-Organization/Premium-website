@@ -33,6 +33,11 @@ Route::get('/storage/{path}', function (string $path) {
 
 Route::prefix('api/registrations')->group(function(){
     $c=\App\Http\Controllers\PublicRegistrationController::class;
+    $tickets=\App\Http\Controllers\VisitorTicketController::class;
+    Route::post('ticket',[$tickets,'receipt'])->middleware('throttle:10,1,visitor-ticket');
+    Route::post('ticket-access',[$tickets,'access'])->middleware('throttle:10,1,visitor-ticket-access');
+    Route::post('ticket-resend',[$tickets,'resend'])->middleware('throttle:3,15,visitor-ticket-resend');
+    Route::post('ticket-recovery',[$tickets,'recover'])->middleware('throttle:3,15,visitor-ticket-recovery');
     Route::get('controls',[$c,'controls'])->middleware('throttle:60,1,registration-controls');
     Route::post('submit',[$c,'submit'])->middleware('throttle:5,1,public-registration');
     Route::post('status',[$c,'status'])->middleware('throttle:20,1,registration-receipt');

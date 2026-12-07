@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import VisitorTicket from "./pages/VisitorTicket";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -90,6 +91,7 @@ const App = () => {
             <Route path="/register/buyer" element={<PremiumRegistration kind="buyer"/>}/>
             <Route path="/register/visitor" element={<PremiumRegistration kind="visitor"/>}/>
             <Route path="/registration-status" element={<PremiumRegistration kind="status"/>}/>
+            <Route path="/visitor-ticket" element={<VisitorTicket/>}/>
             <Route path="/contact" element={<PremiumContact />} />
 
             {/* Admin Routes */}

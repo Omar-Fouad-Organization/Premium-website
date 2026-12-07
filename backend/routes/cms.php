@@ -12,3 +12,7 @@ Route::prefix('internal/intake')->middleware([\App\Http\Middleware\AuthenticateI
     $c=\App\Http\Controllers\IntakeDeliveryController::class;
     Route::post('monitor',[$c,'monitor']);Route::post('replay',[$c,'replay']);Route::post('manifest',[$c,'manifest']);
 });
+
+// Dedicated bounded gate traffic; retain the authenticated intake nonce boundary.
+Route::post('internal/intake/visitor-proof',[\App\Http\Controllers\VisitorTicketController::class,'proof'])
+    ->middleware([\App\Http\Middleware\AuthenticateIntake::class,'throttle:600,1,visitor-proof-service']);
