@@ -11,7 +11,7 @@ test('public styles, layout components and design configuration remain identical
   for(const p of paths) {
     const current=fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),original=execFileSync('git',['show',base+':'+p],{encoding:'utf8'}).replaceAll('\r\n','\n');
     if(p==='src/index.css'){assert.equal(current,original.replace("@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');\n",''),'Only the reviewed remote font import may be removed');}else if(p==='src/components/PremiumFooter.tsx'){
-      assert.equal(createHash('sha256').update(current).digest('hex'),'200ec65358297171729658811597b934757351105498583ba01ea64e5b6e8dd9','Unreviewed multilingual footer source change');
+      assert.equal(createHash('sha256').update(current).digest('hex'),'bc1a7d7c6aa1ae8a7e717354fcde415bec4500d432ca38ba92e25376b5bb0ea9','Unreviewed multilingual footer source change');
       assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));
     }else if(p==='src/components/PremiumHeader.tsx'){
       // Pin the reviewed responsive header and keep the original navigation routes.

@@ -251,7 +251,8 @@ export default defineConfig(({ mode }) => {
       host: "::",
       port: 8080,
       proxy: {
-        '/api': { target: 'http://127.0.0.1:18000', changeOrigin: true },
+        '/faviscon': { target: 'http://127.0.0.1:18000', changeOrigin: true },
+      '/api': { target: 'http://127.0.0.1:18000', changeOrigin: true },
         '/storage': { target: 'http://127.0.0.1:18000', changeOrigin: true },
       },
     },

@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/portal.php';
 
+Route::get('/faviscon', \App\Http\Controllers\PublicFaviconController::class);
+
 // Web middleware provides session cookies and CSRF protection for the React SPA.
 Route::prefix('api')->group(function () {
     Route::get('/cms-public-config', fn () => response()->json(['branding_enabled' => (bool) config('cms_gateway.public_bindings_enabled')])->header('Cache-Control', 'no-store'));

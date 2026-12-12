@@ -86,6 +86,27 @@ class CmsApiTest extends TestCase
         $this->postJson('/api/resources/photos', ['records' => ['photo_name' => 'Bad', 'photo_url' => 'javascript:alert(1)', 'page_location' => 'home']])->assertUnprocessable();
     }
 
+    public function test_faviscon_serves_only_the_current_uploaded_icon_and_logos_are_independent(): void
+    {
+        Storage::fake('public');
+        $this->get('/faviscon')->assertNotFound();
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=');
+        Storage::disk('public')->put('premium_logos/icon.png', $png);
+        $set = fn ($key,$value) => CmsRecord::forResource('site_settings')->updateOrCreate(
+            ['setting_key'=>$key], ['setting_value'=>$value,'category'=>'branding','setting_type'=>'image']
+        );
+        $set('logo_url','/storage/premium_logos/head.png');
+        $set('footer_logo_url','/storage/premium_logos/foot.png');
+        foreach (['logo_url'=>'head','footer_logo_url'=>'foot'] as $key=>$name) {
+            $this->getJson($this->endpoint('site_settings', [['column'=>'setting_key','operator'=>'eq','value'=>$key]], ['single'=>'true','columns'=>'setting_value']))
+                ->assertOk()->assertJsonPath('data.setting_value',"/storage/premium_logos/$name.png");
+        }
+        $set('favicon_url','https://greenlife-expo.com/storage/premium_logos/icon.png');
+        $this->get('/faviscon')->assertOk()->assertHeader('Content-Type','image/png')->assertStreamedContent($png);
+        $set('favicon_url','/storage/premium_logos/../other/icon.png');
+        $this->get('/faviscon')->assertNotFound();
+    }
+
     public function test_settings_upsert_and_branding_use_key_value_records(): void
     {
         $this->actingAs($this->admin());

@@ -27,8 +27,9 @@ const isValidImageUrl = (url: string): boolean => {
 
 const PremiumFooter = () => {
   const { t, isRTL } = useLanguage();
-  const [logoUrl, setLogoUrl] = useState("");
+
   const {get:getSetting}=useSiteSettings();
+  const logoUrl = getSetting('footer_logo_url') || getSetting('logo_url');
   const settings = contactDetails(getSetting);
   const { get: policy } = usePageContent('legal');
   const [partners, setPartners] = useState<any[]>([]);
@@ -40,18 +41,6 @@ const PremiumFooter = () => {
 
   const loadSettings = async () => {
     try {
-      // Load logo
-      const { data: logoData } = await api
-        .from("site_settings")
-        .select("setting_value")
-      .eq("setting_key", "logo_url")
-        .limit(1)
-        .single();
-
-      if (logoData?.setting_value) {
-        setLogoUrl(logoData.setting_value);
-      }
-
       // Load partners
       const { data: partnersData, error: partnersError } = await api
         .from("partners")

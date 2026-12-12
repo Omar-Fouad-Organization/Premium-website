@@ -12,7 +12,6 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import AdminRedirect from "@/components/AdminRedirect";
 import PublicTrackingBoundary from '@/components/PublicTrackingBoundary';
 import PublicCmsBranding from "@/components/PublicCmsBranding";
-import FaviconLoader from "@/components/FaviconLoader";
 import PremiumIndex from "./pages/PremiumIndex";
 const PublishedPolicy = lazy(() => import('./pages/PublishedPolicy'));
 const PremiumAbout = lazy(() => import('./pages/PremiumAbout'));
@@ -56,7 +55,6 @@ const App = () => {
         <BrowserRouter>
           <SEOProvider>
         <PublicTrackingBoundary>
-        <FaviconLoader />
         <PublicCmsBranding />
         <Toaster />
         <Sonner />
