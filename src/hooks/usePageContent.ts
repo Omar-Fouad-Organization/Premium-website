@@ -1,3 +1,4 @@
+import {pages} from '@/lib/edition.json';
 import { useEffect, useState } from "react";
 import { api } from "@/integrations/api/client";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -12,7 +13,7 @@ interface PageContent {
 }
 
 export const usePageContent = (pageName: string) => {
-  const [content, setContent] = useState<Record<string, string>>({});
+  const [result, setResult] = useState<{page:string; rows:PageContent[]}>();
   const [loading, setLoading] = useState(true);
   const { language } = useLanguage();
 
@@ -20,7 +21,7 @@ export const usePageContent = (pageName: string) => {
     let current = true;
     void loadContent(() => current);
     return () => { current = false; };
-  }, [pageName, language]);
+  }, [pageName]);
 
   const loadContent = async (isCurrent: () => boolean) => {
     setLoading(true);
@@ -30,25 +31,27 @@ export const usePageContent = (pageName: string) => {
       .eq("page_name", pageName);
 
     if (!isCurrent()) return;
-    if (!error && data) {
-      const contentMap: Record<string, string> = {};
-      data.forEach((item: PageContent) => {
-        const value = language === "ar" && item.content_value_ar
-          ? item.content_value_ar
-          : item.content_value;
-        contentMap[item.section_name + '.' + item.content_key] = value;
-        contentMap[item.section_name + '_' + item.content_key] = value;
-        // Bare keys are available only when unambiguous within this page.
-        if (data.filter((other: PageContent) => other.content_key === item.content_key).length === 1) {
-          contentMap[item.content_key] = value;
-        }
-      });
-      setContent(contentMap);
-    } else {
-      setContent({});
-    }
+    setResult({page:pageName,rows:error ? [] : data || []});
     setLoading(false);
   };
+
+  // Derive both fallback and saved values in this render, including on a language switch.
+  const content:Record<string,string> = {};
+  const defaults:Record<string,Record<string,string[]>> = pages;
+  for (const [key,pair] of Object.entries(defaults[pageName] || {})) {
+    content[key] = pair[language === 'ar' ? 1 : 0];
+  }
+  const rows = result?.page === pageName ? result.rows : [];
+  for (const item of rows) {
+    const value = language === 'ar' ? item.content_value_ar : item.content_value;
+    if (value?.trim()) content[item.section_name + '.' + item.content_key] = value;
+  }
+  const keys = Object.keys(content);
+  for (const key of keys) {
+    const bare = key.slice(key.indexOf('.')+1);
+    content[key.replace('.', '_')] = content[key];
+    if (keys.filter(other=>other.endsWith('.'+bare)).length === 1) content[bare] = content[key];
+  }
 
   const get = (key: string, fallback: string = "") => {
     return content[key] || fallback;

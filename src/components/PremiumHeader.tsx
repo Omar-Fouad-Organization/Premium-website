@@ -105,12 +105,12 @@ const PremiumHeader = () => {
       <div className="container-premium">
         <div className={`flex items-center justify-between h-24 md:h-28 py-4`}>
           {/* Logo */}
-          <Link to="/" onClick={() => setIsMenuOpen(false)} aria-label="Green Life Expo" className="flex items-center">
+          <Link to="/" onClick={() => setIsMenuOpen(false)} aria-label={isRTL?"جرين لايف إكسبو":"Green Life Expo"} className="flex items-center">
             <BrandLogo src={logoUrl} className="h-20 md:h-24" />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className={`hidden lg:flex items-center gap-8`}>
+          <nav className={`hidden 2xl:flex items-center gap-4`}>
             {navItems.map((item) => (
               <Link
                 key={item.path}
@@ -145,7 +145,7 @@ const PremiumHeader = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="2xl:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               ref={trigger}
               aria-expanded={isMenuOpen}
@@ -163,7 +163,7 @@ const PremiumHeader = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav id="expo-menu" onClick={event => { if ((event.target as Element).closest("a")) setIsMenuOpen(false); }} className="lg:hidden py-4 border-t border-gray-200">
+          <nav id="expo-menu" onClick={event => { if ((event.target as Element).closest("a")) setIsMenuOpen(false); }} className="2xl:hidden max-h-[75dvh] overflow-y-auto py-4 border-t border-gray-200">
             <div className="flex flex-col gap-4">
               <ContextualAction mobile />
               {navItems.map((item) => (

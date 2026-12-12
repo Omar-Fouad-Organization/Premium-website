@@ -1,3 +1,4 @@
+import {Action,exhibit} from '@/components/Edition';
 import { toast } from 'sonner';
 import {responsivePhoto,type PhotoSource} from '@/lib/responsivePhotos';
 import { useState, useEffect } from "react";
@@ -43,6 +44,9 @@ const BlogDetail = () => {
     }
   }, [slug]);
 
+  const cta = slug==='prepare-your-brand-for-an-exhibition'?[exhibit,isRTL?'ناقش المشاركة كعارض':'Discuss exhibiting']:
+    slug==='buyer-checklist-product-suppliers'?['/register/buyer',isRTL?'معلومات للمشترين':'Buyer information']:
+    slug==='exhibition-follow-up-plan'?['/exhibitors',isRTL?'خطّط لمشاركتك':'Plan your participation']:null;
   const loadBlog = async (isCurrent: () => boolean) => {
     setBlog(null);
     setRelatedBlogs([]);
@@ -139,12 +143,12 @@ const BlogDetail = () => {
         <PremiumHeader />
         <div className="pt-32 pb-20 text-center">
           <div className="container-premium">
-            <h1 className="text-4xl font-bold mb-4">Blog Not Found</h1>
-            <p className="text-muted-foreground mb-8">The blog post you're looking for doesn't exist.</p>
+            <h1 className="text-4xl font-bold mb-4">{isRTL?'المقال غير متاح':'Article unavailable'}</h1>
+            <p className="text-muted-foreground mb-8">{isRTL?'تعذّر عرض المقال.':'This article could not be displayed.'}</p>
             <Button asChild>
               <Link to="/blog">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Back to Blog
+                {isRTL?'العودة إلى المقالات':'Back to Insights'}
               </Link>
             </Button>
           </div>
@@ -166,7 +170,7 @@ const BlogDetail = () => {
             <Button variant="ghost" asChild className="mb-6">
               <Link to="/blog">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                {language === "ar" ? "العودة إلى المدونة" : "Back to Blog"}
+                {language === "ar" ? "العودة إلى المقالات" : "Back to Insights"}
               </Link>
             </Button>
 
@@ -222,13 +226,14 @@ const BlogDetail = () => {
       <section className="pb-20">
         <div className="container-premium">
           <div className="max-w-4xl mx-auto">
-            <div className="prose prose-lg max-w-none">
+            <div className="prose prose-lg max-w-none [&_p]:mb-6">
               <div
                 className="text-muted-foreground leading-relaxed"
                 dangerouslySetInnerHTML={{
                   __html: language === "ar" && blog.content_ar ? blog.content_ar : blog.content
                 }}
               />
+              {cta&&<Action to={cta[0]}>{cta[1]}</Action>}
             </div>
           </div>
         </div>

@@ -69,7 +69,7 @@ const PremiumFooter = () => {
           <div className="lg:col-span-4 space-y-4">
             <BrandLogo src={logoUrl} className="h-32 md:h-40" />
             <p className="text-primary-foreground/80 leading-relaxed max-w-sm">
-              {t("footer_description", "Egypt's leading platform for sustainable living, organic products, and green innovation.")}
+              {t("footer_organizer")}<br/>{t("footer_description", "Green Life Expo is a planned exhibition in Cairo for natural products, healthier lifestyles and more sustainable everyday choices.")}
             </p>
             <div className={`flex gap-4 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
               {settings.social_facebook && (
@@ -160,7 +160,7 @@ const PremiumFooter = () => {
           {/* Contact */}
           <div className="lg:col-span-4">
             <h3 className="font-semibold text-lg mb-8">{t("footer_get_in_touch", "Get in Touch")}</h3>
-            {!(settings.contact_address || settings.contact_phone || settings.contact_email) && <Link to={'/contact?scrollToForm=true'}>{isRTL ? 'أرسل رسالة' : 'Send a message'}</Link>}
+            {!(settings.contact_address || settings.contact_phone || settings.contact_email) && <Link to={'/contact?scrollToForm=true'}>{isRTL ? 'تواصل معنا' : 'Contact'}</Link>}
             <ul className="space-y-5">
               {settings.contact_address && (<li className={`flex items-start gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0 text-primary-foreground/60" />
@@ -176,7 +176,7 @@ const PremiumFooter = () => {
               </li>)}
               {settings.contact_email && (<li className={`flex items-center gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <Mail className="h-5 w-5 flex-shrink-0 text-primary-foreground/60" />
-                <a href={`mailto:${settings.contact_email}`} className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
+                <a dir="ltr" href={`mailto:${settings.contact_email}`} className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
                   {settings.contact_email}
                 </a>
               </li>)}

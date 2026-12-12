@@ -1,3 +1,4 @@
+import {translations as defaults} from '@/lib/edition.json';
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { api } from "@/integrations/api/client";
 
@@ -22,7 +23,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguageState] = useState<Language>("en");
+  const [language, setLanguageState] = useState<Language>(()=>{try{return localStorage.getItem('preferred_language')==='ar'?'ar':'en'}catch{return 'en'}});
   const [translations, setTranslations] = useState<Translation[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -88,8 +89,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   const t = (key: string, fallback?: string): string => {
     const translation = translations.find((t) => t.translation_key === key);
-    if (!translation) return fallback || key;
-    return (language === "ar" ? translation.arabic_text : translation.english_text) || translation.english_text || fallback || key;
+    const copy = (defaults as Record<string,string[]>)[key];
+    return (language === "ar" ? translation?.arabic_text : translation?.english_text) || copy?.[language==='ar'?1:0] || fallback || key;
   };
 
   const isRTL = language === "ar";

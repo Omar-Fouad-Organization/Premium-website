@@ -1,3 +1,4 @@
+import {excludedPages} from '@/lib/publicSeo';
 import { publicSeo, shareLogo, origin } from '@/lib/publicSeo';
 import { configuredBrandImage } from '@/lib/brandAssets';
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
@@ -26,14 +27,14 @@ interface SEOContextType {
 }
 
 const defaultSEOData: SEOData = {
-  meta_title: "Green Life Expo - Egypt's Leading Go Green & Healthy Living Expo",
-  meta_description: "Egypt's premier exhibition for sustainable living, organic products, and green innovation. Join us for the ultimate green lifestyle experience.",
+  meta_title: publicSeo('/')!.name,
+  meta_description: publicSeo('/')!.description,
   meta_keywords: "green life expo, sustainable living, organic products, healthy lifestyle, egypt expo, green innovation",
-  og_title: "Green Life Expo - Egypt's Leading Go Green & Healthy Living Expo",
-  og_description: "Egypt's premier exhibition for sustainable living, organic products, and green innovation. Join us for the ultimate green lifestyle experience.",
+  og_title: publicSeo('/')!.name,
+  og_description: publicSeo('/')!.description,
   og_image: shareLogo,
-  twitter_title: "Green Life Expo - Egypt's Leading Go Green & Healthy Living Expo",
-  twitter_description: "Egypt's premier exhibition for sustainable living, organic products, and green innovation.",
+  twitter_title: publicSeo('/')!.name,
+  twitter_description: publicSeo('/')!.description,
   twitter_image: shareLogo,
   canonical_url: typeof window !== 'undefined' ? window.location.origin : '',
 };
@@ -169,14 +170,38 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const page = pathname.replace(/\/+$/, '') || '/';
     const data = publicSeo(page, language === 'ar', seoData.og_image);
     let schema = document.getElementById('public-schema');
+    if (/^\/blog\/[^/]+$/.test(page)) {
+      let current=true;
+      schema?.remove();
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
+      updateMetaTag('robots','noindex, follow');
+      const listing=publicSeo('/blog',language==='ar')!;
+      const setArticle=(title:string,description:string)=>applyMetaTags({...seoData,meta_title:title,meta_description:description,og_title:title,og_description:description,twitter_title:title,twitter_description:description});
+      setArticle(listing.name,listing.description);
+      api.from('blogs').select('*').eq('slug',page.slice(6)).eq('is_published',true).single().then(({data:post})=>{
+        if(!current||!post)return;
+        const ar=language==='ar';
+        setArticle(ar?post.title_ar+' | جرين لايف إكسبو':post.title+' | Green Life Expo',ar?post.excerpt_ar:post.excerpt);
+      });
+      return ()=>{current=false};
+    }
+    const excluded = excludedPages[page];
+    if (!data) updateMetaTag('robots','noindex, nofollow');
+    else if (data) document.querySelector('meta[name="robots"]')?.remove();
     if (!data) {
       schema?.remove();
       document.querySelector('link[rel="canonical"]')?.remove();
       document.querySelector('meta[property="og:url"]')?.remove();
       applyMetaTags(defaultSEOData);
+      if (excluded) {
+        document.title = excluded[language==='ar'?2:0];
+        updateMetaTag('description', excluded[language==='ar'?3:1]);
+        document.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]').forEach(node=>node.remove());
+      }
       return;
     }
-    if (page === '/') {
+    if (page === '/' && !loading) {
       data.name = seoData.meta_title;
       data.description = seoData.meta_description;
       Object.assign(data.graph['@graph'][2], {name:data.name, description:data.description});
@@ -197,7 +222,7 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       document.head.appendChild(schema);
     }
     schema.textContent = JSON.stringify(data.graph).replace(/</g, '\\u003c');
-  }, [pathname, language, seoData]);
+  }, [pathname, language, seoData, loading]);
 
   return (
     <SEOContext.Provider value={{ seoData, loading, updateMetaTags, refreshSEOData }}>

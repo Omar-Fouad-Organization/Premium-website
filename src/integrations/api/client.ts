@@ -1,7 +1,7 @@
 // Same-origin Laravel API. Authentication lives in an HttpOnly session cookie.
 export interface User { id: number; email: string; name: string; role: string }
 export interface Session { user: User }
-type ApiError = { message: string };
+type ApiError = { message: string; status?: number };
 type Result = { data: any; error: ApiError | null; count?: number };
 let csrfToken: string | null = null;
 let csrfRequest: Promise<string> | null = null;
@@ -49,7 +49,7 @@ async function performRequest(path: string, method = 'GET', body?: unknown, retr
       return request(path, method, body, false);
     }
     const result = await response.json();
-    if (!response.ok) return { data: null, error: { message: result.message || 'Request failed.' } };
+    if (!response.ok) return { data: null, error: { status: response.status, message: result.message || 'Request failed.' } };
     return { data: Object.prototype.hasOwnProperty.call(result, 'data') ? result.data : result, count: result.count, error: null };
   } catch (error) {
     return { data: null, error: { message: error instanceof Error ? error.message : 'API unavailable.' } };

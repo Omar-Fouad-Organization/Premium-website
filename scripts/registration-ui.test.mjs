@@ -3,9 +3,9 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 test('public design tokens, shared UI, header and footer remain unchanged',()=>{
  const base='bf649ff691e476b27d1b08dcd43ee6e18b97868e';
  const files=execFileSync('git',['ls-tree','-r','--name-only',base,'src'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(p=>p.endsWith('.css')||p.startsWith('src/components/ui/')||['src/components/PremiumHeader.tsx','src/components/PremiumFooter.tsx'].includes(p));
- for(const p of files){const current=fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),original=execFileSync('git',['show',base+':'+p],{encoding:'utf8'}).replaceAll('\r\n','\n');if(p==='src/index.css'){assert.equal(current,original.replace("@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');\n",''),'Only the reviewed remote font import may be removed');}else if(p==='src/components/PremiumFooter.tsx'){assert.equal(createHash('sha256').update(current).digest('hex'),'bc1a7d7c6aa1ae8a7e717354fcde415bec4500d432ca38ba92e25376b5bb0ea9','Unreviewed multilingual footer change');assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));}else if(p==='src/components/PremiumHeader.tsx'){
+ for(const p of files){const current=fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),original=execFileSync('git',['show',base+':'+p],{encoding:'utf8'}).replaceAll('\r\n','\n');if(p==='src/index.css'){assert.equal(current,original.replace("@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');\n",''),'Only the reviewed remote font import may be removed');}else if(p==='src/components/PremiumFooter.tsx'){assert.equal(createHash('sha256').update(current).digest('hex'),'d2c7ec2549d51e9cbe105ba9d4fb130d178e27850234aa95cc5e4f252a1f9897','Unreviewed multilingual footer change');assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));}else if(p==='src/components/PremiumHeader.tsx'){
   // Pin the reviewed responsive header and keep the original navigation routes.
-      assert.equal(createHash('sha256').update(current).digest('hex'),'46726b3cf1cad5d578405301810f072f04bc05bfcb696eb57b4186c179fcb5bf',p);
+      assert.equal(createHash('sha256').update(current).digest('hex'),'60f559499c2620f6683d28e0c58f2463c30159f04363bc1cf3d9a54c7cf418f6',p);
       assert.deepEqual(current.match(/path: "[^"]+"/g), original.match(/path: "[^"]+"/g));
  }else assert.equal(current,original,p);}
 });
@@ -20,5 +20,5 @@ test('public and server inquiry types include speaker without converting visitor
  assert.match(fs.readFileSync('backend/config/cms.php','utf8'),/visitor,speaker,media/);
 });
 test('visitor page publishes no hard-coded obsolete dates or attendance counts',()=>{
- const page=fs.readFileSync('src/pages/PremiumVisitors.tsx','utf8');assert.doesNotMatch(page,/2025|2028|500\+|50\+/);assert.match(page,/approvedDates/);assert.match(page,/useVisitorAvailability/);assert.match(page,/registrationEnabled && <Button/);
+ const page=fs.readFileSync('src/pages/PremiumVisitors.tsx','utf8');assert.doesNotMatch(page,/2025|2028|500\+|50\+/);assert.match(page,/dates\.join/);assert.match(page,/useVisitorAvailability/);assert.match(page,/open\?\x27\/register\/visitor\x27:ask/);
 });
