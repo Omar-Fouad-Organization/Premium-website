@@ -12,25 +12,21 @@ const PremiumContent = () => {
       icon: Mic,
       title: "Expert Keynotes",
       description: "Industry leaders share insights on sustainability trends, market opportunities, and green innovation",
-      duration: "45-60 minutes",
     },
     {
       icon: Users,
       title: "Panel Discussions",
       description: "Multi-stakeholder conversations addressing critical challenges in the green economy",
-      duration: "60-90 minutes",
     },
     {
       icon: BookOpen,
       title: "Workshops & Masterclasses",
       description: "Hands-on learning sessions for practical business applications and skill development",
-      duration: "90-120 minutes",
     },
     {
       icon: Award,
       title: "Innovation Showcases",
       description: "Startups and innovators present breakthrough sustainable solutions and technologies",
-      duration: "30-45 minutes",
     },
   ];
 
@@ -45,28 +41,10 @@ const PremiumContent = () => {
     "Climate Action & Environmental Policy",
   ];
 
-  const speakers = [
-    {
-      name: "Industry Pioneers",
-      description: "CEOs and founders of leading sustainable businesses",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80",
-    },
-    {
-      name: "Policy Makers",
-      description: "Government officials and regulatory authorities",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80",
-    },
-    {
-      name: "Academic Experts",
-      description: "Researchers and professors in sustainability fields",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80",
-    },
-    {
-      name: "Innovation Leaders",
-      description: "Entrepreneurs and tech innovators driving green solutions",
-      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80",
-    },
-  ];
+  const speakers = [1, 2, 3, 4].map(i => ({
+    name: get('speakers.name_' + i), description: get('speakers.description_' + i),
+    image: get('speakers.image_' + i),
+  })).filter(speaker => speaker.name && speaker.description && /^(?:https:\/\/|\/(?!\/))/.test(speaker.image));
 
   return (
     <div className="min-h-screen bg-background">
@@ -78,7 +56,7 @@ const PremiumContent = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8">
               <Calendar className="h-4 w-4" />
-              <span>50+ Sessions • 100+ Expert Speakers</span>
+              <span>Exhibition Program</span>
             </div>
             
             <h1 className="text-premium-heading mb-6">
@@ -112,10 +90,10 @@ const PremiumContent = () => {
                 </div>
                 <h3 className="text-xl font-semibold mb-3">{type.title}</h3>
                 <p className="text-muted-foreground mb-4">{type.description}</p>
-                <div className="flex items-center justify-center gap-2 text-sm text-primary">
+                {get("program.duration_" + (index+1)) && <div className="flex items-center justify-center gap-2 text-sm text-primary">
                   <Clock className="h-4 w-4" />
-                  <span>{type.duration}</span>
-                </div>
+                  <span>{get("program.duration_" + (index+1))}</span>
+                </div>}
               </div>
             ))}
           </div>
@@ -156,7 +134,7 @@ const PremiumContent = () => {
         </div>
       </section>
 
-      {/* Speakers */}
+      {speakers.length > 0 && (
       <section className="section-premium bg-white">
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -183,7 +161,7 @@ const PremiumContent = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section>)}
 
       {/* Educational Mission */}
       <section className="section-premium bg-primary text-primary-foreground">
@@ -198,16 +176,16 @@ const PremiumContent = () => {
 
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center">
-                <div className="text-5xl font-bold mb-2">50+</div>
+                <div className="text-5xl font-bold mb-2"><Mic className={'mx-auto'} aria-hidden /></div>
                 <div className="text-primary-foreground/80">Expert Sessions</div>
               </div>
               <div className="text-center">
-                <div className="text-5xl font-bold mb-2">100+</div>
+                <div className="text-5xl font-bold mb-2"><Users className={'mx-auto'} aria-hidden /></div>
                 <div className="text-primary-foreground/80">Industry Speakers</div>
               </div>
               <div className="text-center">
-                <div className="text-5xl font-bold mb-2">20+</div>
-                <div className="text-primary-foreground/80">Hours of Content</div>
+                <div className="text-5xl font-bold mb-2"><BookOpen className={'mx-auto'} aria-hidden /></div>
+                <div className="text-primary-foreground/80">Practical Workshops</div>
               </div>
             </div>
           </div>
@@ -222,18 +200,18 @@ const PremiumContent = () => {
               Join the Conversation
             </h2>
             <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-              Register now to access our full content program and connect with the brightest minds in sustainability.
+              Explore visitor information or contact the organizer about speaking opportunities.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Button size="lg" asChild className="btn-premium btn-premium-primary group">
                 <Link to="/visitors">
-                  Register as Visitor
+                  Plan Your Visit
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="btn-premium btn-premium-outline">
-                <Link to="/contact?scrollToForm=true">Become a Speaker</Link>
+                <Link to="/contact?type=speaker&scrollToForm=true">Become a Speaker</Link>
               </Button>
             </div>
           </div>

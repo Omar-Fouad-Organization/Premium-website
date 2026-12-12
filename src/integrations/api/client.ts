@@ -19,7 +19,10 @@ async function csrf(): Promise<string> {
 
 const publicReads = new Map<string, Promise<Result>>();
 export async function request(path: string, method = 'GET', body?: unknown, retry = true): Promise<Result> {
-  const admin = window.location.pathname.startsWith('/admin/') || window.location.hash.startsWith('#/admin/');
+  const route = window.location.pathname === '/' && window.location.hash.startsWith('#/')
+    ? window.location.hash.slice(1).split(/[?#]/, 1)[0]
+    : window.location.pathname;
+  const admin = route.startsWith('/admin/') && !/^\/admin\/login\/?$/.test(route);
   if (method === 'GET' && path.startsWith('/resources/') && admin) path = path.replace('/resources/', '/admin/resources/');
   // Coalesce only public reads already in flight. No persistent CMS/authentication cache.
   if (method === 'GET' && path.startsWith('/resources/')) {

@@ -1,73 +1,37 @@
 import {useSiteSettings} from '@/hooks/useSiteSettings';
 import RegistrationForm from "@/components/RegistrationForm";
-import { useState, useEffect } from "react";
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { contactDetails, venueMap } from '@/lib/venueDetails';
 import PremiumHeader from "@/components/PremiumHeader";
 import PremiumFooter from "@/components/PremiumFooter";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
-import { api } from "@/integrations/api/client";
-import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle } from "lucide-react";
 import { usePageContent } from "@/hooks/usePageContent";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const PremiumContact = () => {
-  const { get, loading } = usePageContent("contact");
-  const { t, isRTL } = useLanguage();
-
-  // Scroll to top of page on load if coming from a redirect
+  const { get } = usePageContent("contact");
+  const { isRTL } = useLanguage();
+  const { search } = useLocation();
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('scrollToForm') === 'true') {
-      // Scroll to the very top of the page
-      const scrollToTop = () => {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      };
+    if (new URLSearchParams(search).get('scrollToForm') !== 'true') return;
+    const frame = requestAnimationFrame(() => document.getElementById('contact-form')?.scrollIntoView({block: 'start'}));
+    return () => cancelAnimationFrame(frame);
+  }, [search]);
 
-      // Try immediately
-      scrollToTop();
-
-      // Clear the URL parameter after scrolling
-      setTimeout(() => {
-        const newUrl = window.location.pathname + window.location.hash;
-        window.history.replaceState({}, document.title, newUrl);
-      }, 1000);
-    }
-  }, []);
-
-  const {get:getSetting}=useSiteSettings();
-  const contactSettings={contact_email:getSetting("contact_email","info@greenlifeexpo.com"),contact_phone:getSetting("contact_phone","+20 123 456 7890"),contact_address:getSetting("contact_address","Cairo International Convention Center, El Nasr Road, Nasr City, Cairo, Egypt")};
-  const mapSettings={map_embed_url:getSetting("map_embed_url",""),event_location:getSetting("event_location","Cairo International Convention Center"),map_latitude:getSetting("map_latitude","30.0444"),map_longitude:getSetting("map_longitude","31.2357"),map_zoom:getSetting("map_zoom","15")};
-
+  const {get:getSetting} = useSiteSettings();
+  const contactSettings = contactDetails(getSetting);
+  const mapSource = venueMap(getSetting);
   const contactInfo = [
-    {
-      icon: Mail,
-      title: "Email Us",
-      details: contactSettings.contact_email ? [contactSettings.contact_email] : ["info@greenlifeexpo.com"],
-    },
-    {
-      icon: Phone,
-      title: "Call Us",
-      details: contactSettings.contact_phone ? [contactSettings.contact_phone] : ["+20 123 456 7890"],
-    },
-    {
-      icon: MapPin,
-      title: "Visit Us",
-      details: contactSettings.contact_address ? contactSettings.contact_address.split(",").map((s: string) => s.trim()) : ["Cairo International Convention Center", "El Nasr Road, Nasr City, Cairo, Egypt"],
-    },
-  ];
+    {icon: Mail, title: isRTL ? 'البريد الإلكتروني' : 'Email Us', details: [contactSettings.contact_email], href: 'mailto:' + contactSettings.contact_email},
+    {icon: Phone, title: isRTL ? 'اتصل بنا' : 'Call Us', details: [contactSettings.contact_phone], href: 'tel:' + contactSettings.contact_phone.replace(/[^+\d]/g, '')},
+    {icon: MapPin, title: isRTL ? 'العنوان' : 'Visit Us', details: contactSettings.contact_address.split(',').map(s => s.trim()), href: ''},
+  ].filter(info => info.details.some(Boolean));
 
   const trustSignals = [
-    "Response within 24 hours",
-    "Dedicated account manager",
-    "Custom solutions available",
-    "Flexible partnership terms",
+    isRTL ? "معلومات الأجنحة" : "Booth options and availability",
+    isRTL ? "فرص الرعاية" : "Sponsorship opportunities",
+    isRTL ? "معلومات التسجيل" : "Registration support",
   ];
 
   return (
@@ -90,7 +54,7 @@ const PremiumContact = () => {
       </section>
 
       {/* Contact Form & Info */}
-      <section id="contact-form" className="section-premium bg-white" style={{ scrollMarginTop: '2rem' }}>
+      <section id="contact-form" className="section-premium bg-white" style={{ scrollMarginTop: '7rem' }}>
         <div className="container-premium">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Contact Form */}
@@ -98,7 +62,7 @@ const PremiumContact = () => {
               <div className="card-premium">
                 <h2 className="text-2xl font-semibold mb-6">{get("form_title", "Send Us a Message")}</h2>
 
-                <RegistrationForm kind="contact"/>
+                <RegistrationForm key={search} kind="contact"/>
               </div>
             </div>
 
@@ -113,7 +77,7 @@ const PremiumContact = () => {
                   <div className="space-y-2">
                     {info.details.map((detail, idx) => (
                       <p key={idx} className="text-sm text-muted-foreground">
-                        {detail}
+                        {info.href ? <a dir="ltr" href={info.href}>{detail}</a> : detail}
                       </p>
                     ))}
                   </div>
@@ -122,7 +86,7 @@ const PremiumContact = () => {
 
               {/* Trust Signals */}
               <div className="card-premium bg-primary/5">
-                <h3 className="font-semibold mb-4">Why Contact Us?</h3>
+                <h3 className="font-semibold mb-4">{isRTL ? 'كيف يمكننا مساعدتك؟' : 'How can we help?'}</h3>
                 <ul className="space-y-3">
                   {trustSignals.map((signal, index) => (
                     <li key={index} className="flex items-start gap-3 text-sm">
@@ -137,7 +101,7 @@ const PremiumContact = () => {
         </div>
       </section>
 
-      {/* Map Section */}
+      {mapSource && (
       <section className="section-premium bg-muted/30">
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-12">
@@ -145,13 +109,14 @@ const PremiumContact = () => {
               Find Us
             </h2>
             <p className="text-lg text-muted-foreground">
-              {mapSettings.event_location || contactSettings.contact_address}
+              {getSetting('event_location', contactSettings.contact_address)}
             </p>
           </div>
 
           <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
             <iframe
-              src={mapSettings.map_embed_url || `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.6789!2d${mapSettings.map_longitude}!3d${mapSettings.map_latitude}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z${btoa(mapSettings.map_latitude + ',' + mapSettings.map_longitude)}!5e0!3m2!1sen!2seg!4v${Date.now()}&zoom=${mapSettings.map_zoom || 15}`}
+              src={mapSource}
+              title={isRTL ? "موقع المعرض" : "Exhibition location"}
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -161,7 +126,7 @@ const PremiumContact = () => {
             />
           </div>
         </div>
-      </section>
+      </section>)}
 
       <PremiumFooter />
     </div>

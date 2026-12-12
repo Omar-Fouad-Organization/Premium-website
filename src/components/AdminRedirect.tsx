@@ -5,7 +5,6 @@ const AdminRedirect = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log('✅ Admin redirect component loaded, navigating to login...');
     // Use setTimeout to ensure the component is fully mounted
     const timer = setTimeout(() => {
       navigate('/admin/login', { replace: true });
@@ -23,9 +22,9 @@ const AdminRedirect = () => {
         <p className="text-sm text-gray-500 mb-4">
           If you're not redirected automatically,{' '}
           <a 
-            href="#/admin/login" 
+            href="/admin/login"
             className="text-primary hover:underline"
-            onClick={() => navigate('/admin/login', { replace: true })}
+            onClick={event => { event.preventDefault(); navigate('/admin/login', { replace: true }); }}
           >
             click here to go to admin login
           </a>

@@ -14,7 +14,9 @@ import PublicTrackingBoundary from '@/components/PublicTrackingBoundary';
 import PublicCmsBranding from "@/components/PublicCmsBranding";
 import FaviconLoader from "@/components/FaviconLoader";
 import PremiumIndex from "./pages/PremiumIndex";
+const PublishedPolicy = lazy(() => import('./pages/PublishedPolicy'));
 const PremiumAbout = lazy(() => import('./pages/PremiumAbout'));
+const PremiumFloorPlan = lazy(() => import('./pages/PremiumFloorPlan'));
 const PremiumExhibitors = lazy(() => import('./pages/PremiumExhibitors'));
 const PremiumSponsors = lazy(() => import('./pages/PremiumSponsors'));
 const PremiumSectors = lazy(() => import('./pages/PremiumSectors'));
@@ -41,18 +43,11 @@ const AdminUsers = lazy(() => import('./pages/admin/Users'));
 const AdminLanguage = lazy(() => import('./pages/admin/Language'));
 const AdminBlogs = lazy(() => import('./pages/admin/Blogs'));
 const AdminPartners = lazy(() => import('./pages/admin/Partners'));
-const PhotoTest = lazy(() => import('./pages/PhotoTest'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-import { isLocalDemoAvailable } from "@/lib/localDemo";
 
 
 
 const App = () => {
-  // Isolated preview: never mount authentication or live-data providers.
-  if (isLocalDemoAvailable() && window.location.pathname === "/admin/demo") {
-    return <BrowserRouter><Suspense fallback={null}><Routes><Route path="/admin/demo" element={<AdminDashboard demo />} /><Route path="*" element={<Navigate to="/admin/login" replace />} /></Routes></Suspense></BrowserRouter>;
-  }
-
   return (
   <ErrorBoundary>
 
@@ -73,16 +68,19 @@ const App = () => {
             <Route path="/" element={<PremiumIndex />} />
             <Route path="/about" element={<PremiumAbout />} />
             <Route path="/exhibitors" element={<PremiumExhibitors />} />
+            <Route path="/floor-plan" element={<PremiumFloorPlan />} />
             <Route path="/sponsors" element={<PremiumSponsors />} />
             <Route path="/sectors" element={<PremiumSectors />} />
             <Route path="/content" element={<PremiumContent />} />
             <Route path="/blog" element={<PremiumBlog />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
             <Route path="/visitors" element={<PremiumVisitors />} />
-            <Route path="/register/buyer" element={<PremiumRegistration kind="buyer"/>}/>
-            <Route path="/register/visitor" element={<PremiumRegistration kind="visitor"/>}/>
-            <Route path="/registration-status" element={<PremiumRegistration kind="status"/>}/>
+            <Route path="/register/buyer" element={<PremiumRegistration key="buyer" kind="buyer"/>}/>
+            <Route path="/register/visitor" element={<PremiumRegistration key="visitor" kind="visitor"/>}/>
+            <Route path="/registration-status" element={<PremiumRegistration key="status" kind="status"/>}/>
             <Route path="/visitor-ticket" element={<VisitorTicket/>}/>
+            <Route path="/privacy" element={<PublishedPolicy kind="privacy" />} />
+            <Route path="/terms" element={<PublishedPolicy kind="terms" />} />
             <Route path="/contact" element={<PremiumContact />} />
 
             {/* Admin Routes */}
@@ -103,9 +101,6 @@ const App = () => {
             <Route path="/admin/language" element={<AdminLanguage />} />
             <Route path="/admin/blogs" element={<AdminBlogs />} />
             <Route path="/admin/partners" element={<AdminPartners />} />
-
-            {/* Test Routes */}
-            <Route path="/photo-test" element={<PhotoTest />} />
 
             {/* Admin redirects for common paths */}
             <Route path="/admin/" element={<Navigate to="/admin/login" replace />} />

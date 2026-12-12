@@ -39,11 +39,9 @@ const PremiumAbout = () => {
     },
   ];
 
-  const milestones = [
-    { year: "2024", title: "Platform Launch", description: "Established as Egypt's premier green living exhibition" },
-    { year: "2025", title: "Regional Expansion", description: "Expanding reach across Middle East and North Africa" },
-    { year: "2026", title: "International Recognition", description: "Becoming a globally recognized sustainability platform" },
-  ];
+  const milestones = [1, 2, 3].map(i => ({
+    year: get('milestones.year_' + i), title: get('milestones.title_' + i), description: get('milestones.description_' + i),
+  })).filter(entry => entry.year && entry.title && entry.description);
 
   return (
     <div className="min-h-screen bg-background">
@@ -168,23 +166,23 @@ const PremiumAbout = () => {
 
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <div>
-                <div className="text-4xl font-bold mb-2">15+</div>
-                <div className="text-primary-foreground/80">Countries Represented</div>
+                <div className="text-4xl font-bold mb-2"><Globe className={'mx-auto'} aria-hidden /></div>
+                <div className="text-primary-foreground/80">International Partnerships</div>
               </div>
               <div>
-                <div className="text-4xl font-bold mb-2">$2B+</div>
+                <div className="text-4xl font-bold mb-2"><TrendingUp className={'mx-auto'} aria-hidden /></div>
                 <div className="text-primary-foreground/80">Market Opportunity</div>
               </div>
               <div>
-                <div className="text-4xl font-bold mb-2">100M+</div>
-                <div className="text-primary-foreground/80">Regional Consumers</div>
+                <div className="text-4xl font-bold mb-2"><Users className={'mx-auto'} aria-hidden /></div>
+                <div className="text-primary-foreground/80">Regional Connections</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Journey & Milestones */}
+      {milestones.length > 0 && (
       <section className="section-premium bg-white">
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -214,7 +212,7 @@ const PremiumAbout = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section>)}
 
       {/* Commitment */}
       <section className="section-premium bg-muted/30">

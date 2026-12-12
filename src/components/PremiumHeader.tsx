@@ -1,3 +1,4 @@
+import ContextualAction from '@/components/ContextualAction';
 import BrandLogo from "@/components/BrandLogo";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -91,6 +92,7 @@ const PremiumHeader = () => {
 
           {/* Language Switcher & Mobile Menu Button */}
           <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <ContextualAction />
             {/* Language Switcher Button */}
             <Button
               variant="outline"
@@ -123,6 +125,7 @@ const PremiumHeader = () => {
         {isMenuOpen && (
           <nav className="lg:hidden py-6 border-t border-gray-200">
             <div className="flex flex-col gap-4">
+              <ContextualAction mobile />
               {navItems.map((item) => (
                 <Link
                   key={item.path}

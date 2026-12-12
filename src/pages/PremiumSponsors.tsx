@@ -1,4 +1,4 @@
-import { publicStatisticVisible } from '@/lib/publicStatistics';
+import { publishedHighlights } from '@/lib/publicStatistics';
 import {useEffect, useState} from 'react';
 import {api} from '@/integrations/api/client';
 import {sponsorCards, type SponsorCard} from '@/lib/sponsorCards';
@@ -30,7 +30,7 @@ const PremiumSponsors = () => {
     {
       icon: Camera,
       title: "Premium Media Exposure",
-      description: "Gain visibility across  media partners, digital platforms, and industry publications reaching millions of stakeholders.",
+      description: "Gain visibility across media partners, digital platforms, and industry publications for your target audience.",
     },
     {
       icon: Users,
@@ -108,12 +108,7 @@ const PremiumSponsors = () => {
     },
   ];
 
-  const stats = [
-    { number: "50M+", label: "Media Impressions", sublabel: "Across all channels" },
-    { number: "TBA", label: "Engaged Attendees", sublabel: "Quality over quantity" },
-    { number: "TBA", label: "Media Mentions", sublabel: "Regional & international" },
-    { number: "TBA", label: "C-Suite Attendance", sublabel: "Decision-maker access" },
-  ];
+  const highlights = publishedHighlights(get);
 
   return (
     <div className="min-h-screen bg-background">
@@ -133,7 +128,7 @@ const PremiumSponsors = () => {
             </h1>
             
             <p className="text-xl text-muted-foreground leading-relaxed mb-12 max-w-3xl mx-auto">
-              {get("sponsors_page_subtitle", "Align your brand with the green economy movement. Demonstrate leadership, enhance ESG credentials, and connect with millions of sustainability-conscious stakeholders.")}
+              {get("sponsors_page_subtitle", "Align your brand with the green economy movement. Demonstrate leadership, enhance ESG credentials, and connect with sustainability professionals.")}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -154,16 +149,16 @@ const PremiumSponsors = () => {
             </div>
           </div>
 
-          {/* Stats */}
+          {highlights.length > 0 && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-20 max-w-5xl mx-auto">
-            {stats.filter(stat => publicStatisticVisible(stat.label)).map((stat, index) => (
+            {highlights.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">{stat.number}</div>
+                <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">{stat.title}</div>
                 <div className="text-base font-semibold text-foreground mb-1">{stat.label}</div>
                 <div className="text-sm text-muted-foreground">{stat.sublabel}</div>
               </div>
             ))}
-          </div>
+          </div>)}
         </div>
       </section>
 
@@ -194,14 +189,14 @@ const PremiumSponsors = () => {
       </section>
 
       {/* Sponsorship Levels */}
-      <section id="packages" className="section-premium bg-muted/30">
+      <section id="packages" style={{scrollMarginTop: '7rem'}} className="section-premium bg-muted/30">
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-premium-heading mb-6">
               Partnership Levels
             </h2>
             <p className="text-lg text-muted-foreground">
-              Choose the partnership level that aligns with your strategic objectives and brand ambitions.
+              {sponsorshipLevels.length ? 'Choose a partnership level that fits your objectives.' : 'Contact our team for current sponsorship options and pricing.'}
             </p>
           </div>
 
@@ -277,7 +272,7 @@ const PremiumSponsors = () => {
             {customOpportunities.map((opportunity, index) => {
               const IconComponent = opportunity.icon;
               return (
-                <div key={index} className="card-premium hover-lift group cursor-pointer">
+                <Link key={index} to="/contact?type=sponsor&scrollToForm=true" className="card-premium hover-lift group cursor-pointer">
                   <div className={`w-16 h-16 rounded-2xl ${opportunity.bgColor} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                     <IconComponent className={`h-8 w-8 ${opportunity.color}`} />
                   </div>
@@ -285,7 +280,7 @@ const PremiumSponsors = () => {
                     {opportunity.title}
                   </h3>
                   <p className="text-muted-foreground">{opportunity.description}</p>
-                </div>
+                </Link>
               );
             })}
           </div>
@@ -362,10 +357,10 @@ const PremiumSponsors = () => {
 
             <div className="order-1 lg:order-2">
               <h2 className="text-premium-heading mb-6">
-                Unparalleled Media Exposure
+                Media Opportunities
               </h2>
               <p className="text-lg text-muted-foreground mb-8">
-                Leverage our extensive media network to amplify your brand message and reach millions of stakeholders across multiple channels.
+                Discuss the media channels and audiences that matter to your brand.
               </p>
               
               <div className="space-y-6">
@@ -384,7 +379,7 @@ const PremiumSponsors = () => {
                     <Globe className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-1">50M+ Impressions</h3>
+                    <h3 className="font-semibold mb-1">Media Campaigns</h3>
                     <p className="text-sm text-muted-foreground">Across social media, digital platforms, and traditional media</p>
                   </div>
                 </div>
@@ -423,7 +418,7 @@ const PremiumSponsors = () => {
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="btn-premium border-2 border-white text-white hover:bg-white hover:text-primary">
-                <a href="mailto:partnerships@greenlifeexpo.com">Contact Partnership Team</a>
+                <Link to="/contact?type=sponsor&scrollToForm=true">Contact Partnership Team</Link>
               </Button>
             </div>
 
