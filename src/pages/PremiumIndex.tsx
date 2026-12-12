@@ -115,7 +115,7 @@ const PremiumIndex = () => {
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-muted/30 to-background">
         <div className="container-premium">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8 animate-slide-up">
+            <div className="space-y-8 animate-slide-up" style={{visibility: loading || settingsLoading ? 'hidden' : undefined}}>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
                 <Calendar className="h-4 w-4" />
                 <span>{[dates.join(' / '), location].filter(Boolean).join(' • ') || (isRTL ? 'جرين لايف إكسبو' : 'Green Life Expo')}</span>

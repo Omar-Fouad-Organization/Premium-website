@@ -27,7 +27,7 @@ const isValidImageUrl = (url: string): boolean => {
 
 const PremiumFooter = () => {
   const { t, isRTL } = useLanguage();
-  const [logoUrl, setLogoUrl] = useState("/images/green_life_expo_logo_variations_20251225134629_1.webp");
+  const [logoUrl, setLogoUrl] = useState("");
   const {get:getSetting}=useSiteSettings();
   const settings = contactDetails(getSetting);
   const { get: policy } = usePageContent('legal');

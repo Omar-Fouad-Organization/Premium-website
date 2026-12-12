@@ -12,6 +12,13 @@ export function isBundledLogoSheet(value: string): boolean {
   catch { return false; }
 }
 
+export function configuredBrandImage(value: string): string {
+  const source = publicBrandImage(value, '');
+  if (!source || isBundledLogoSheet(source)) return '';
+  const path = new URL(source, 'https://public.invalid').pathname;
+  return /^\/(?:favicon\.ico|images\/green-life-logo-sheet-\d+\.webp)$/i.test(path) ? '' : source;
+}
+
 export function faviconMime(value: string): string | undefined {
   try {
     const extension = new URL(value, 'https://public.invalid').pathname.split('.').pop()?.toLowerCase();

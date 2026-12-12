@@ -10,7 +10,7 @@ import { api } from "@/integrations/api/client";
 const PremiumHeader = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [logoUrl, setLogoUrl] = useState("/images/green_life_expo_logo_variations_20251225134629_1.webp");
+  const [logoUrl, setLogoUrl] = useState("");
   const location = useLocation();
   const { language, setLanguage, t, isRTL } = useLanguage();
 
@@ -69,7 +69,7 @@ const PremiumHeader = () => {
       <div className="container-premium">
         <div className={`flex items-center justify-between h-24 md:h-28 py-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <Link to="/" aria-label="Green Life Expo" className="flex items-center">
             <BrandLogo src={logoUrl} className="h-20 md:h-24" />
           </Link>
 
