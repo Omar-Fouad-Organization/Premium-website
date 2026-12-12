@@ -26,6 +26,10 @@ class PublicRegistrationController extends Controller
             'payload'=>'required|array','website_url'=>'nullable|string|max:0','started_at'=>'required|integer']);
         abort_unless(time()-$v['started_at']>=2 && time()-$v['started_at']<=7200,422,'Please reload the form and try again.');
         $payload=$v['payload'];
+        // Exhibitor enquiries cover the reply only. Reject promotional opt-ins on this route.
+        if ($v['type'] === 'exhibitor') {
+            abort_unless(in_array($payload['marketing_consent'] ?? null, [false, 0, '0'], true), 422, 'Marketing consent is not supported for exhibitor enquiries.');
+        }
         // Consent time is server-owned. Retry integrity excludes this generated timestamp.
         unset($payload['consented_at']);
         $inputHash=IntakePayload::hash(['type'=>$v['type'],'payload'=>$payload]);
