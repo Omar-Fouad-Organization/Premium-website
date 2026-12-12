@@ -9,9 +9,7 @@ import { ArrowRight, Users, TrendingUp, Award, Globe, CheckCircle, Calendar, Map
 import { usePageContent } from "@/hooks/usePageContent";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { usePageSEO } from "@/hooks/usePageSEO";
 import { usePhotos } from "@/hooks/usePhotos";
-import { useSEO } from '@/contexts/SEOContext';
 
 const PremiumIndex = () => {
   const { get, loading } = usePageContent("home");
@@ -19,22 +17,9 @@ const PremiumIndex = () => {
   const { isRTL } = useLanguage();
   const { dates } = useVisitorAvailability();
   const location = getSetting("event_location", getSetting("hero_location"));
-  const { seoData } = useSEO();
   const { getPhotoUrl, getPhotoProps, getPhotoAlt, loading: photosLoading, refetch: refreshPhotos } = usePhotos('home');
 
-  // Apply SEO for homepage
-  usePageSEO({
-    title: seoData.meta_title,
-    description: seoData.meta_description,
-    keywords: seoData.meta_keywords,
-    ogTitle: seoData.og_title,
-    ogDescription: seoData.og_description,
-    ogImage: seoData.og_image,
-    twitterTitle: seoData.twitter_title,
-    twitterDescription: seoData.twitter_description,
-    twitterImage: seoData.twitter_image,
-    canonicalUrl: seoData.canonical_url,
-  });
+
 
   const sectors = [
     {

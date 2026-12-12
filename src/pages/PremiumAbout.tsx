@@ -2,20 +2,14 @@ import PremiumHeader from "@/components/PremiumHeader";
 import PremiumFooter from "@/components/PremiumFooter";
 import { Target, Eye, TrendingUp, Globe, Users, Award } from "lucide-react";
 import { usePageContent } from "@/hooks/usePageContent";
-import { usePageSEO } from "@/hooks/usePageSEO";
 import { usePhotos } from "@/hooks/usePhotos";
 
 const PremiumAbout = () => {
   const { get, loading } = usePageContent("about");
   const { getPhotoUrl, getPhotoProps, getPhotoAlt } = usePhotos('about');
-  
-  // Apply SEO for about page
-  usePageSEO({
-    title: "About Green Life Expo - Egypt's Premier Sustainable Living Exhibition",
-    description: "Learn about Green Life Expo, Egypt's leading platform for sustainable living, organic products, and green innovation. Discover our mission and vision.",
-    keywords: "about green life expo, sustainable exhibition egypt, green innovation platform, organic products expo"
-  });
-  
+
+
+
   const values = [
     {
       icon: Target,
@@ -54,7 +48,7 @@ const PremiumAbout = () => {
             <h1 className="text-premium-heading mb-6">
               {get("about_page_title", "Building Egypt's Green Economy Platform")}
             </h1>
-            
+
             <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
               {get("about_page_subtitle", "Green Life Expo exists to bridge the gap between sustainable innovation and market adoption, creating a thriving ecosystem where green businesses flourish and conscious consumers discover solutions for healthier, more sustainable living.")}
             </p>
@@ -155,11 +149,11 @@ const PremiumAbout = () => {
             <div className="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-8">
               <Globe className="h-10 w-10" />
             </div>
-            
+
             <h2 className="text-4xl lg:text-5xl font-semibold mb-6">
               Regional Leadership, Global Impact
             </h2>
-            
+
             <p className="text-xl text-primary-foreground/90 leading-relaxed mb-12">
               Our ambition extends beyond Egypt. We're building a platform that positions the Middle East as a global leader in sustainable innovation, attracting international businesses, investors, and thought leaders to our region.
             </p>
@@ -221,11 +215,11 @@ const PremiumAbout = () => {
             <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-8">
               <Award className="h-10 w-10 text-primary" />
             </div>
-            
+
             <h2 className="text-premium-heading mb-6">
               Our Commitment to Excellence
             </h2>
-            
+
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
               We are committed to maintaining the highest standards of professionalism, integrity, and quality in everything we do. Every exhibitor, sponsor, and visitor deserves an exceptional experience that delivers real value and lasting impact.
             </p>

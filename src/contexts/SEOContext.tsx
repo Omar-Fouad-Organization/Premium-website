@@ -1,3 +1,5 @@
+import { publicSeo, shareLogo, origin } from '@/lib/publicSeo';
+import { configuredBrandImage } from '@/lib/brandAssets';
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import { api } from '@/integrations/api/client';
 import { useLocation } from 'react-router-dom';
@@ -29,10 +31,10 @@ const defaultSEOData: SEOData = {
   meta_keywords: "green life expo, sustainable living, organic products, healthy lifestyle, egypt expo, green innovation",
   og_title: "Green Life Expo - Egypt's Leading Go Green & Healthy Living Expo",
   og_description: "Egypt's premier exhibition for sustainable living, organic products, and green innovation. Join us for the ultimate green lifestyle experience.",
-  og_image: "/images/green_life_expo_logo_variations_20251225134629_1.webp",
+  og_image: shareLogo,
   twitter_title: "Green Life Expo - Egypt's Leading Go Green & Healthy Living Expo",
   twitter_description: "Egypt's premier exhibition for sustainable living, organic products, and green innovation.",
-  twitter_image: "/images/green_life_expo_logo_variations_20251225134629_1.webp",
+  twitter_image: shareLogo,
   canonical_url: typeof window !== 'undefined' ? window.location.origin : '',
 };
 
@@ -44,12 +46,14 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [loading, setLoading] = useState(true);
   const { language } = useLanguage();
 
+  const version = useRef(0);
   const loadSEOData = async () => {
+    const request = ++version.current;
     try {
       const { data, error } = await api
         .from('site_settings')
-        .select('setting_key, setting_value')
-        .eq('category', 'seo');
+        .select('setting_key, setting_value');
+      if (request !== version.current) return;
 
       if (error) {
         console.error('Error loading SEO data:', error);
@@ -67,17 +71,25 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (seoSettings[key + '_ar']) seoSettings[key] = seoSettings[key + '_ar'];
         }
       }
+      const logo = configuredBrandImage(seoSettings.logo_url) || shareLogo;
+      const preview = (value:string) => {
+        const asset = new URL(configuredBrandImage(value) || logo, origin);
+        return asset.protocol === 'https:' && !asset.username && !asset.password ? asset.href : shareLogo;
+      };
+      const home = publicSeo('/', language === 'ar')!;
+      const localize = (key:string, fallback:string) =>
+        language === 'ar' ? seoSettings[key+'_ar'] || fallback : seoSettings[key] || fallback;
       // Map database settings to SEO data
       const newSeoData: SEOData = {
-        meta_title: seoSettings.meta_title || defaultSEOData.meta_title,
-        meta_description: seoSettings.meta_description || defaultSEOData.meta_description,
+        meta_title: localize('meta_title', home.name),
+        meta_description: localize('meta_description', home.description),
         meta_keywords: seoSettings.meta_keywords || defaultSEOData.meta_keywords,
         og_title: seoSettings.og_title || seoSettings.meta_title || defaultSEOData.og_title,
         og_description: seoSettings.og_description || seoSettings.meta_description || defaultSEOData.og_description,
-        og_image: seoSettings.og_image || defaultSEOData.og_image,
+        og_image: preview(seoSettings.og_image),
         twitter_title: seoSettings.twitter_title || seoSettings.meta_title || defaultSEOData.twitter_title,
         twitter_description: seoSettings.twitter_description || seoSettings.meta_description || defaultSEOData.twitter_description,
-        twitter_image: seoSettings.twitter_image || seoSettings.og_image || defaultSEOData.twitter_image,
+        twitter_image: preview(seoSettings.twitter_image || seoSettings.og_image),
         canonical_url: seoSettings.canonical_url || defaultSEOData.canonical_url,
       };
 
@@ -85,7 +97,7 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch (error) {
       console.error('Error in loadSEOData:', error);
     } finally {
-      setLoading(false);
+      if (request === version.current) setLoading(false);
     }
   };
 
@@ -149,27 +161,43 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   useEffect(() => {
-    // Never include session, ticket or campaign parameters in shared URLs.
-    const page = pathname.replace(/\/+$/, '') || '/';
-    if (!/^\/(?:about|exhibitors|sponsors|sectors|content|visitors|contact|blog(?:\/[a-z0-9-]+)?)?$/.test(page)) {
-      document.querySelector('link[rel="canonical"]')?.remove();
-      document.querySelector('meta[property="og:url"]')?.remove();
-      return;
-    }
-    const url = window.location.origin + page;
-    updateLinkTag('canonical', url);
-    updateMetaTag('og:url', url, 'property');
-  }, [pathname]);
-
-  useEffect(() => {
     loadSEOData();
+    return () => { version.current++; };
   }, [language]);
 
   useEffect(() => {
-    if (!loading) {
-      applyMetaTags(seoData);
+    const page = pathname.replace(/\/+$/, '') || '/';
+    const data = publicSeo(page, language === 'ar', seoData.og_image);
+    let schema = document.getElementById('public-schema');
+    if (!data) {
+      schema?.remove();
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
+      applyMetaTags(defaultSEOData);
+      return;
     }
-  }, [seoData, loading]);
+    if (page === '/') {
+      data.name = seoData.meta_title;
+      data.description = seoData.meta_description;
+      Object.assign(data.graph['@graph'][2], {name:data.name, description:data.description});
+    }
+    const home = page === '/' && language === 'en';
+    applyMetaTags({...seoData, meta_title:data.name, meta_description:data.description,
+      og_title:home ? seoData.og_title : data.name, og_description:home ? seoData.og_description : data.description,
+      twitter_title:home ? seoData.twitter_title : data.name, twitter_description:home ? seoData.twitter_description : data.description});
+    updateLinkTag('canonical', data.url);
+    updateMetaTag('og:url', data.url, 'property');
+    updateMetaTag('og:locale', data.locale, 'property');
+    updateMetaTag('og:site_name', 'Green Life Expo', 'property');
+    updateMetaTag('twitter:card', 'summary');
+    if (!schema) {
+      schema = document.createElement('script');
+      schema.id = 'public-schema';
+      schema.setAttribute('type','application/ld+json');
+      document.head.appendChild(schema);
+    }
+    schema.textContent = JSON.stringify(data.graph).replace(/</g, '\\u003c');
+  }, [pathname, language, seoData]);
 
   return (
     <SEOContext.Provider value={{ seoData, loading, updateMetaTags, refreshSEOData }}>
