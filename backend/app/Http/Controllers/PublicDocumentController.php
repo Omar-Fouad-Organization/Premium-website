@@ -158,6 +158,11 @@ final class PublicDocumentController
         $parts = preg_split('~(?=<h2 id=)~', $html, 2);
         $intro = $parts[0];
         $html = $parts[1] ?? '';
+        if ($path === '/') {
+            // Keep the long-form sections in the response, with their original anchor targets.
+            $html = preg_replace_callback('~<h2 id="(section-[23])">(.*?)</h2>(.*?)(?=<h2 id=|$)~s',
+                fn ($m) => !in_array(substr_count($m[3], '<h3>'), [4, 6], true) ? $m[0] : '<details id="'.$m[1].'"><summary>'.$m[2].'</summary>'.$m[3].'</details>', $html);
+        }
         $cards = $path === '/blog' ? $this->published()->get(['slug','title','title_ar','excerpt','excerpt_ar','category','category_ar','published_date','author','author_ar','content','content_ar']) : [];
         $main = view('editorial',compact('ar','key','post','heading','intro','html','contents','prefix','suffix','cards','path'))->render();
         $template = base_path('../dist/index.html');

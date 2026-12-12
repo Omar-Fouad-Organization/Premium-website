@@ -16,6 +16,7 @@
 @endif
 </div>
 </section>
+@if ($path==='/')<div id="home-choices"></div>@endif
 <div class="guide-body">
 @if(count($contents)>=4)
 <nav aria-label="{{ $ar?'في هذه الصفحة':'On this page' }}">

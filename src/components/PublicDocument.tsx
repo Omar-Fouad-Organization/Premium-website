@@ -1,3 +1,4 @@
+import {HomeChoices} from './Edition';
 import {useEffect, useState} from 'react';
 import {createPortal} from 'react-dom';
 import PremiumHeader from './PremiumHeader';
@@ -63,6 +64,7 @@ export default function PublicDocument(){
    }
  },[]);
  return <><PremiumHeader/>
+ {slot('home-choices',<HomeChoices/>)}
  {slot('enquiry',<RegistrationForm kind="contact"/>)}
  {slot('visitor-state',<VisitorState/>)}
  {slot('guide-search',<GuideFilters/>)}

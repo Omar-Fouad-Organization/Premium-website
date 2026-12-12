@@ -24,4 +24,12 @@ document.addEventListener('click',event=>{
  }
 },true);
 
+function revealHomeSection(){
+ if(!document.getElementById('home-choices'))return;
+ const target=document.getElementById(location.hash.slice(1));
+ if(target instanceof HTMLDetailsElement){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',revealHomeSection);
+revealHomeSection();
+
 createRoot(document.getElementById("root")!).render(<App />);
