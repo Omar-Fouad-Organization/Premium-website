@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import {responsivePhoto,type PhotoSource} from '@/lib/responsivePhotos';
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
@@ -36,11 +37,15 @@ const BlogDetail = () => {
 
   useEffect(() => {
     if (slug) {
-      loadBlog();
+      let active = true;
+      void loadBlog(() => active);
+      return () => { active = false; };
     }
   }, [slug]);
 
-  const loadBlog = async () => {
+  const loadBlog = async (isCurrent: () => boolean) => {
+    setBlog(null);
+    setRelatedBlogs([]);
     setLoading(true);
 
     // Load the main blog
@@ -51,6 +56,7 @@ const BlogDetail = () => {
       .eq("is_published", true)
       .single();
 
+    if (!isCurrent()) return;
     if (blogError) {
       console.error("Error loading blog:", blogError);
       setLoading(false);
@@ -60,7 +66,7 @@ const BlogDetail = () => {
     setBlog(blogData);
 
     // Load related blogs (same category, excluding current blog)
-    if (blogData) {
+    if (blogData?.category) {
       const { data: relatedData } = await api
         .from("blogs")
         .select("*")
@@ -70,6 +76,7 @@ const BlogDetail = () => {
         .limit(3)
         .order("published_date", { ascending: false });
 
+      if (!isCurrent()) return;
       setRelatedBlogs(relatedData || []);
     }
 
@@ -77,6 +84,7 @@ const BlogDetail = () => {
   };
 
   const formatDate = (dateString: string) => {
+    if (!dateString || !Number.isFinite(Date.parse(dateString))) return "";
     const date = new Date(dateString);
     return language === "ar"
       ? date.toLocaleDateString("ar-EG", {
@@ -95,8 +103,8 @@ const BlogDetail = () => {
     if (navigator.share && blog) {
       try {
         await navigator.share({
-          title: language === "ar" ? blog.title_ar : blog.title,
-          text: language === "ar" ? blog.excerpt_ar : blog.excerpt,
+          title: language === "ar" && blog.title_ar ? blog.title_ar : blog.title,
+          text: language === "ar" && blog.excerpt_ar ? blog.excerpt_ar : blog.excerpt,
           url: window.location.href,
         });
       } catch (error) {
@@ -104,7 +112,12 @@ const BlogDetail = () => {
       }
     } else {
       // Fallback: copy to clipboard
-      navigator.clipboard.writeText(window.location.href);
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.success(isRTL ? 'تم نسخ الرابط' : 'Link copied');
+      } catch {
+        toast.error(isRTL ? 'انسخ الرابط من شريط العنوان' : 'Copy the link from your address bar');
+      }
     }
   };
 
@@ -159,19 +172,19 @@ const BlogDetail = () => {
 
             {/* Category Badge */}
             <Badge className="mb-4">
-              {language === "ar" ? blog.category_ar : blog.category}
+              {language === "ar" && blog.category_ar ? blog.category_ar : blog.category}
             </Badge>
 
             {/* Title */}
             <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-              {language === "ar" ? blog.title_ar : blog.title}
+              {language === "ar" && blog.title_ar ? blog.title_ar : blog.title}
             </h1>
 
             {/* Meta Information */}
             <div className="flex flex-wrap items-center gap-6 text-muted-foreground mb-8">
               <div className="flex items-center gap-2">
                 <User className="h-4 w-4" />
-                <span>{language === "ar" ? blog.author_ar : blog.author}</span>
+                <span>{language === "ar" && blog.author_ar ? blog.author_ar : blog.author}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
@@ -185,26 +198,25 @@ const BlogDetail = () => {
 
             {/* Excerpt */}
             <p className="text-xl text-muted-foreground leading-relaxed">
-              {language === "ar" ? blog.excerpt_ar : blog.excerpt}
+              {language === "ar" && blog.excerpt_ar ? blog.excerpt_ar : blog.excerpt}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Cover Image */}
-      <section className="pb-12">
+      {blog.cover_image_url && <section className="pb-12">
         <div className="container-premium">
           <div className="max-w-4xl mx-auto">
             <div className="aspect-video rounded-2xl overflow-hidden shadow-xl">
               <img decoding="async"
                 {...responsivePhoto(blog.cover_image_url, blog.responsive_cover_sources, '(min-width: 1024px) 896px, 100vw')}
-                alt={language === "ar" ? blog.title_ar : blog.title}
+                alt={language === "ar" && blog.title_ar ? blog.title_ar : blog.title}
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Blog Content */}
       <section className="pb-20">
@@ -240,35 +252,35 @@ const BlogDetail = () => {
                   >
                     <div className="card-premium hover-lift group">
                       {/* Cover Image */}
-                      <div className="aspect-video overflow-hidden rounded-t-lg">
+                      {relatedBlog.cover_image_url && <div className="aspect-video overflow-hidden rounded-t-lg">
                         <img loading="lazy" decoding="async"
                           {...responsivePhoto(relatedBlog.cover_image_url, relatedBlog.responsive_cover_sources, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')}
-                          alt={language === "ar" ? relatedBlog.title_ar : relatedBlog.title}
+                          alt={language === "ar" && relatedBlog.title_ar ? relatedBlog.title_ar : relatedBlog.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                      </div>
+                      </div>}
 
                       <div className="p-6">
                         {/* Category Badge */}
                         <Badge className="mb-3">
-                          {language === "ar" ? relatedBlog.category_ar : relatedBlog.category}
+                          {language === "ar" && relatedBlog.category_ar ? relatedBlog.category_ar : relatedBlog.category}
                         </Badge>
 
                         {/* Title */}
                         <h3 className="text-lg font-semibold mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                          {language === "ar" ? relatedBlog.title_ar : relatedBlog.title}
+                          {language === "ar" && relatedBlog.title_ar ? relatedBlog.title_ar : relatedBlog.title}
                         </h3>
 
                         {/* Excerpt */}
                         <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                          {language === "ar" ? relatedBlog.excerpt_ar : relatedBlog.excerpt}
+                          {language === "ar" && relatedBlog.excerpt_ar ? relatedBlog.excerpt_ar : relatedBlog.excerpt}
                         </p>
 
                         {/* Meta */}
                         <div className="flex items-center justify-between text-xs text-muted-foreground">
                           <div className="flex items-center gap-1">
                             <User className="h-3 w-3" />
-                            <span>{language === "ar" ? relatedBlog.author_ar : relatedBlog.author}</span>
+                            <span>{language === "ar" && relatedBlog.author_ar ? relatedBlog.author_ar : relatedBlog.author}</span>
                           </div>
                           <div className="flex items-center gap-1">
                             <Calendar className="h-3 w-3" />

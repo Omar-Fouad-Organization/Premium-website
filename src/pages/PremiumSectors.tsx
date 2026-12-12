@@ -16,7 +16,7 @@ const PremiumSectors = () => {
       description: "Premium organic products, healthy nutrition, and sustainable food solutions",
       whoExhibits: "Organic farms, food processors, healthy beverage brands, nutrition companies, organic retailers",
       whoVisits: "Health-conscious consumers, retailers, distributors, F&B buyers, wellness centers",
-      marketValue: "$500M+ market opportunity in Egypt's organic food sector",
+      marketValue: "Introduce organic products to retailers and food service buyers",
       image: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&auto=format&fit=crop&q=80",
     },
     {
@@ -27,7 +27,7 @@ const PremiumSectors = () => {
       description: "Natural health products, fitness solutions, and holistic wellness services",
       whoExhibits: "Natural supplement brands, fitness equipment, wellness centers, holistic practitioners, health tech",
       whoVisits: "Wellness enthusiasts, gyms, health practitioners, lifestyle consumers, corporate wellness buyers",
-      marketValue: "15M+ health and wellness market participants in Egypt",
+      marketValue: "Explore partnerships with wellness providers and gyms",
       image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&auto=format&fit=crop&q=80",
     },
     {
@@ -38,7 +38,7 @@ const PremiumSectors = () => {
       description: "Eco-friendly products, green technologies, and sustainable lifestyle solutions",
       whoExhibits: "Eco-product manufacturers, green tech companies, sustainable brands, zero-waste solutions",
       whoVisits: "Eco-conscious consumers, green building developers, sustainability officers, retailers",
-      marketValue: "$2B+ sustainable products market in Egypt",
+      marketValue: "Meet distributors of reusable and low-waste products",
       image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&auto=format&fit=crop&q=80",
     },
     {
@@ -49,7 +49,7 @@ const PremiumSectors = () => {
       description: "Organic cosmetics, natural skincare, and eco-conscious personal care",
       whoExhibits: "Natural cosmetics brands, organic skincare, eco-beauty products, sustainable packaging",
       whoVisits: "Beauty consumers, salons, spas, retailers, beauty influencers, distributors",
-      marketValue: "Fast-growing segment with 40% annual growth in natural beauty",
+      marketValue: "Connect with salons and retailers sourcing natural beauty products",
       image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&auto=format&fit=crop&q=80",
     },
     {
@@ -60,7 +60,7 @@ const PremiumSectors = () => {
       description: "Renewable energy, clean tech innovations, and environmental solutions",
       whoExhibits: "Solar companies, clean tech startups, energy efficiency solutions, environmental tech",
       whoVisits: "Government entities, corporations, investors, developers, tech adopters",
-      marketValue: "$10B+ renewable energy and clean tech sector in Egypt",
+      marketValue: "Discuss energy efficiency with developers and corporate buyers",
       image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&auto=format&fit=crop&q=80",
     },
     {
@@ -71,7 +71,7 @@ const PremiumSectors = () => {
       description: "Sustainable fashion, organic textiles, and ethical clothing brands",
       whoExhibits: "Sustainable fashion brands, organic textile manufacturers, ethical clothing, upcycled fashion",
       whoVisits: "Fashion consumers, boutiques, retailers, fashion buyers, sustainability advocates",
-      marketValue: "Growing demand for sustainable fashion in Middle East market",
+      marketValue: "Meet buyers interested in sustainable fashion and textiles",
       image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&auto=format&fit=crop&q=80",
     },
   ];

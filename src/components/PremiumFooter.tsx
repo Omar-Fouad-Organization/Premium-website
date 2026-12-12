@@ -1,3 +1,5 @@
+import { contactDetails } from '@/lib/venueDetails';
+import { usePageContent } from '@/hooks/usePageContent';
 import {useSiteSettings} from '@/hooks/useSiteSettings';
 import BrandLogo from "@/components/BrandLogo";
 import { useEffect, useState } from "react";
@@ -27,15 +29,8 @@ const PremiumFooter = () => {
   const { t, isRTL } = useLanguage();
   const [logoUrl, setLogoUrl] = useState("/images/green_life_expo_logo_variations_20251225134629_1.webp");
   const {get:getSetting}=useSiteSettings();
-  const defaults = {
-    contact_address: "Cairo International Exhibition Center, El Nasr Road, Nasr City, Cairo, Egypt",
-    contact_phone: "+20 123 456 7890",
-    contact_email: "info@greenlifeexpo.com",
-    social_facebook: "",
-    social_instagram: "",
-    social_linkedin: "",
-  };
-  const settings=Object.fromEntries(Object.entries(defaults).map(([key,fallback])=>[key,getSetting(key,fallback)]));
+  const settings = contactDetails(getSetting);
+  const { get: policy } = usePageContent('legal');
   const [partners, setPartners] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -176,25 +171,26 @@ const PremiumFooter = () => {
           {/* Contact */}
           <div className="lg:col-span-4">
             <h3 className="font-semibold text-lg mb-8">{t("footer_get_in_touch", "Get in Touch")}</h3>
+            {!(settings.contact_address || settings.contact_phone || settings.contact_email) && <Link to={'/contact?scrollToForm=true'}>{isRTL ? 'أرسل رسالة' : 'Send a message'}</Link>}
             <ul className="space-y-5">
-              <li className={`flex items-start gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
+              {settings.contact_address && (<li className={`flex items-start gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0 text-primary-foreground/60" />
                 <span className="text-primary-foreground/80">
                   {settings.contact_address}
                 </span>
-              </li>
-              <li className={`flex items-center gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
+              </li>)}
+              {settings.contact_phone && (<li className={`flex items-center gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <Phone className="h-5 w-5 flex-shrink-0 text-primary-foreground/60" />
-                <a href={`tel:${settings.contact_phone.replace(/\s/g, '')}`} className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
+                <a dir="ltr" href={`tel:${settings.contact_phone.replace(/[^+\d]/g, '')}`} className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
                   {settings.contact_phone}
                 </a>
-              </li>
-              <li className={`flex items-center gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
+              </li>)}
+              {settings.contact_email && (<li className={`flex items-center gap-3 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <Mail className="h-5 w-5 flex-shrink-0 text-primary-foreground/60" />
                 <a href={`mailto:${settings.contact_email}`} className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
                   {settings.contact_email}
                 </a>
-              </li>
+              </li>)}
             </ul>
           </div>
         </div>
@@ -256,12 +252,12 @@ const PremiumFooter = () => {
           <div className={`flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground ${isRTL ? 'md:flex-row-reverse' : ''}`}>
             <p>&copy; {new Date().getFullYear()} Green Life Expo. {t("footer_rights", "All rights reserved")}</p>
             <div className={`flex gap-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
-              <Link to="/privacy" className="hover:text-primary-foreground transition-colors">
-                {t("footer_privacy", "Privacy Policy")}
-              </Link>
-              <Link to="/terms" className="hover:text-primary-foreground transition-colors">
-                {t("footer_terms", "Terms of Service")}
-              </Link>
+              {policy('privacy.body').trim() && (<Link to="/privacy" className="hover:text-primary-foreground transition-colors">
+                {t("footer_privacy", isRTL ? "سياسة الخصوصية" : "Privacy Policy")}
+              </Link>)}
+              {policy('terms.body').trim() && (<Link to="/terms" className="hover:text-primary-foreground transition-colors">
+                {t("footer_terms", isRTL ? "شروط الاستخدام" : "Terms of Service")}
+              </Link>)}
             </div>
           </div>
         </div>

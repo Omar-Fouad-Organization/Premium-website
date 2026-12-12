@@ -217,7 +217,7 @@ const AdminUsers = () => {
                   type="email"
                   value={newUser.email}
                   onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                  placeholder="admin@greenlifeexpo.com"
+                  placeholder="Email address"
                 />
               </div>
               <div className="space-y-2">

@@ -1,23 +1,22 @@
 import { useEffect, useState } from "react";
 import AdminLayout from "@/components/admin/AdminLayout";
-import DemoLayout from "@/components/admin/DemoLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api } from "@/integrations/api/client";
 import { Package, HelpCircle, Mail, TrendingUp, Users, Calendar, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
-const AdminDashboard = ({ demo = false }: { demo?: boolean }) => {
+const AdminDashboard = () => {
   const [stats, setStats] = useState({
-    packages: demo ? 8 : 0,
-    faqs: demo ? 24 : 0,
-    submissions: demo ? 126 : 0,
-    newSubmissions: demo ? 12 : 0,
+    packages: 0,
+    faqs: 0,
+    submissions: 0,
+    newSubmissions: 0,
   });
 
   useEffect(() => {
-    if (!demo) loadStats();
-  }, [demo]);
+    void loadStats();
+  }, []);
 
   const loadStats = async () => {
     const [packagesRes, faqsRes, submissionsRes, newSubmissionsRes] = await Promise.all([
@@ -80,7 +79,7 @@ const AdminDashboard = ({ demo = false }: { demo?: boolean }) => {
     },
     {
       title: "Page Content",
-      description: "Edit content for all 8 pages",
+      description: "Edit published website content",
       icon: Users,
       link: "/admin/content",
       color: "bg-gradient-to-br from-secondary to-secondary/80",
@@ -101,10 +100,8 @@ const AdminDashboard = ({ demo = false }: { demo?: boolean }) => {
     },
   ];
 
-  const Layout = demo ? DemoLayout : AdminLayout;
-
   return (
-    <Layout>
+    <AdminLayout>
       <div className="space-y-8">
         {/* Header */}
         <div className="bg-gradient-to-r from-primary to-primary/80 rounded-2xl p-8 text-white shadow-xl">
@@ -142,7 +139,7 @@ const AdminDashboard = ({ demo = false }: { demo?: boolean }) => {
           <h2 className="text-2xl font-bold mb-6">Quick Actions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {quickActions.map((action, index) => (
-              <Link key={index} to={demo ? "/admin/demo" : action.link} aria-disabled={demo || undefined} onClick={demo ? (event) => event.preventDefault() : undefined}>
+              <Link key={index} to={action.link}>
                 <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-200 hover:-translate-y-1 cursor-pointer h-full">
                   <CardContent className="p-6">
                     <div className={`${action.color} w-12 h-12 rounded-xl flex items-center justify-center mb-4 shadow-lg`}>
@@ -226,12 +223,12 @@ const AdminDashboard = ({ demo = false }: { demo?: boolean }) => {
             <div className="mt-6 pt-6 border-t">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium">Need help?</p>
-                  <p className="text-xs text-muted-foreground">Check the documentation or contact support</p>
+                  <p className="text-sm font-medium">Check the public website</p>
+                  <p className="text-xs text-muted-foreground">Review the published content in a new tab</p>
                 </div>
                 <Button asChild variant="outline">
-                  <a href="https://github.com/omarfouad01/premium-website" target="_blank" rel="noopener noreferrer">
-                    View Documentation
+                  <a href="/" target="_blank" rel="noopener noreferrer">
+                    View Website
                   </a>
                 </Button>
               </div>
@@ -239,7 +236,7 @@ const AdminDashboard = ({ demo = false }: { demo?: boolean }) => {
           </CardContent>
         </Card>
       </div>
-    </Layout>
+    </AdminLayout>
   );
 };
 

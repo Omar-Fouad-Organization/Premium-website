@@ -17,15 +17,19 @@ export const usePageContent = (pageName: string) => {
   const { language } = useLanguage();
 
   useEffect(() => {
-    loadContent();
+    let current = true;
+    void loadContent(() => current);
+    return () => { current = false; };
   }, [pageName, language]);
 
-  const loadContent = async () => {
+  const loadContent = async (isCurrent: () => boolean) => {
+    setLoading(true);
     const { data, error } = await api
       .from("page_content")
       .select("*")
       .eq("page_name", pageName);
 
+    if (!isCurrent()) return;
     if (!error && data) {
       const contentMap: Record<string, string> = {};
       data.forEach((item: PageContent) => {
@@ -40,6 +44,8 @@ export const usePageContent = (pageName: string) => {
         }
       });
       setContent(contentMap);
+    } else {
+      setContent({});
     }
     setLoading(false);
   };

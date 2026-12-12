@@ -1,5 +1,6 @@
+import { useVisitorAvailability } from '@/hooks/useVisitorAvailability';
 import AudienceJourneys from '@/components/AudienceJourneys';
-import { publicStatisticVisible } from '@/lib/publicStatistics';
+import { publishedHighlights } from '@/lib/publicStatistics';
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
 import PremiumFooter from "@/components/PremiumFooter";
@@ -15,7 +16,9 @@ import { useSEO } from '@/contexts/SEOContext';
 const PremiumIndex = () => {
   const { get, loading } = usePageContent("home");
   const { get: getSetting, loading: settingsLoading } = useSiteSettings();
-  const { t } = useLanguage();
+  const { isRTL } = useLanguage();
+  const { dates } = useVisitorAvailability();
+  const location = getSetting("event_location", getSetting("hero_location"));
   const { seoData } = useSEO();
   const { getPhotoUrl, getPhotoProps, getPhotoAlt, loading: photosLoading, refetch: refreshPhotos } = usePhotos('home');
 
@@ -101,12 +104,7 @@ const PremiumIndex = () => {
     },
   ];
 
-  const stats = [
-    { number: "TBA", label: "Exhibitors" },
-    { number: "TBA", label: "Visitors" },
-    { number: "TBA", label: "Expert Speakers" },
-    { number: "TBA", label: "Countries" },
-  ];
+  const highlights = publishedHighlights(get);
 
   return (
     <div className="min-h-screen bg-background">
@@ -120,7 +118,7 @@ const PremiumIndex = () => {
             <div className="space-y-8 animate-slide-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
                 <Calendar className="h-4 w-4" />
-                <span>Dates to be announced • {getSetting("hero_location", "Cairo, Egypt")}</span>
+                <span>{[dates.join(' / '), location].filter(Boolean).join(' • ') || (isRTL ? 'جرين لايف إكسبو' : 'Green Life Expo')}</span>
               </div>
 
               <h1 className="text-premium-heading">
@@ -143,15 +141,15 @@ const PremiumIndex = () => {
                 </Button>
               </div>
 
-              {/* Stats */}
+              {highlights.length > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-border">
-                {stats.filter(stat => publicStatisticVisible(stat.label)).map((stat, index) => (
+                {highlights.map((stat, index) => (
                   <div key={index} className="text-center sm:text-left">
-                    <div className="text-3xl font-bold text-primary">{stat.number}</div>
+                    <div className="text-3xl font-bold text-primary">{stat.title}</div>
                     <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
                   </div>
                 ))}
-              </div>
+              </div>)}
             </div>
 
             <div className="relative">
@@ -333,7 +331,7 @@ const PremiumIndex = () => {
 
               <Button size="lg" variant="outline" asChild className="btn-premium btn-premium-outline">
                 <Link to="/content">
-                  View Full Program
+                  Explore the Program
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>

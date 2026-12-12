@@ -30,11 +30,16 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     initializeLanguage();
   }, []);
 
+  const savedLanguage = () => {
+    try { return localStorage.getItem('preferred_language'); }
+    catch { return null; }
+  };
+
   const initializeLanguage = async () => {
     // Fetch independent translations while the default language is resolved.
     const translationsReady = loadTranslations();
     // Check localStorage first for user preference
-    const savedLang = localStorage.getItem("preferred_language") as Language;
+    const savedLang = savedLanguage();
 
     if (savedLang && (savedLang === "en" || savedLang === "ar")) {
       setLanguageState(savedLang);
@@ -47,7 +52,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
         .eq("setting_key", "site_language")
         .single();
 
-      if (data?.setting_value) {
+      if ((data?.setting_value === 'ar' || data?.setting_value === 'en') && !savedLanguage()) {
         const dbLang = data.setting_value as Language;
         setLanguageState(dbLang);
         applyLanguage(dbLang);
@@ -77,13 +82,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     applyLanguage(lang);
-    localStorage.setItem("preferred_language", lang);
+    try { localStorage.setItem("preferred_language", lang); }
+    catch { /* The active page still switches in privacy-restricted browsers. */ }
   };
 
   const t = (key: string, fallback?: string): string => {
     const translation = translations.find((t) => t.translation_key === key);
     if (!translation) return fallback || key;
-    return language === "ar" ? translation.arabic_text : translation.english_text;
+    return (language === "ar" ? translation.arabic_text : translation.english_text) || translation.english_text || fallback || key;
   };
 
   const isRTL = language === "ar";

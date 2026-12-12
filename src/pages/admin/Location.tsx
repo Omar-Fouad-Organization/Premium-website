@@ -1,3 +1,4 @@
+import { venueMap } from '@/lib/venueDetails';
 import { useEffect, useState } from "react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/integrations/api/client";
 import { useToast } from "@/hooks/use-toast";
-import { MapPin, Save, Info, Map, Navigation } from "lucide-react";
+import { MapPin, Save, Info, Map } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const AdminLocation = () => {
@@ -18,8 +19,8 @@ const AdminLocation = () => {
   const [settings, setSettings] = useState({
     event_location: "",
     contact_address: "",
-    map_latitude: "30.0444",
-    map_longitude: "31.2357",
+    map_latitude: "",
+    map_longitude: "",
     map_zoom: "15",
     map_marker_title: "",
     map_embed_url: "",
@@ -61,6 +62,15 @@ const AdminLocation = () => {
   };
 
   const handleSave = async () => {
+    const customMap = settings.map_embed_url.trim();
+    if (customMap && !venueMap(key => key === 'map_embed_url' ? customMap : '')) {
+      toast({title: 'Use a valid HTTPS Google Maps embed URL', variant: 'destructive'});
+      return;
+    }
+    if ((settings.map_latitude || settings.map_longitude) && !fromCoordinates) {
+      toast({title: 'Enter both latitude and longitude within their valid ranges', variant: 'destructive'});
+      return;
+    }
     setSaving(true);
     try {
       const updates = Object.entries(settings).map(([key, value]) => ({
@@ -113,39 +123,10 @@ const AdminLocation = () => {
     return descriptions[key] || key;
   };
 
-  const handleMapClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-    // Convert click position to approximate coordinates
-    // This is a simplified conversion - for production, you'd want a proper map library
-    const centerLat = parseFloat(settings.map_latitude) || 30.0444;
-    const centerLng = parseFloat(settings.map_longitude) || 31.2357;
-    const zoom = parseFloat(settings.map_zoom) || 15;
-
-    // Calculate offset from center (simplified)
-    const pixelOffsetX = x - rect.width / 2;
-    const pixelOffsetY = y - rect.height / 2;
-
-    // Convert to degrees (rough approximation)
-    const degreesPerPixel = 0.01 / Math.pow(2, zoom - 10);
-    const newLng = centerLng + (pixelOffsetX * degreesPerPixel);
-    const newLat = centerLat - (pixelOffsetY * degreesPerPixel);
-
-    setSettings(prev => ({
-      ...prev,
-      map_latitude: newLat.toFixed(6),
-      map_longitude: newLng.toFixed(6)
-    }));
-  };
-
+  const preview = venueMap((key) => settings[key as keyof typeof settings] || '');
+  const fromCoordinates = venueMap((key) => key === 'map_embed_url' ? '' : settings[key as keyof typeof settings] || '');
   const generateGoogleMapsEmbed = () => {
-    const { map_latitude, map_longitude, map_zoom } = settings;
-    if (map_latitude && map_longitude) {
-      const embedUrl = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453!2d${map_longitude}!3d${map_latitude}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z${btoa(map_latitude + ',' + map_longitude)}!5e0!3m2!1sen!2seg!4v${Date.now()}&zoom=${map_zoom || 15}`;
-      setSettings(prev => ({ ...prev, map_embed_url: embedUrl }));
-    }
+    if (fromCoordinates) setSettings(prev => ({ ...prev, map_embed_url: fromCoordinates }));
   };
 
   if (loading) {
@@ -192,7 +173,7 @@ const AdminLocation = () => {
                   onChange={(e) =>
                     setSettings({ ...settings, event_location: e.target.value })
                   }
-                  placeholder="e.g., Cairo International Convention Center"
+                  placeholder="Venue name"
                 />
               </div>
 
@@ -235,55 +216,14 @@ const AdminLocation = () => {
               <Alert>
                 <Info className="h-4 w-4" />
                 <AlertDescription>
-                  Click anywhere on the map below to move the pin to that location. The coordinates will update automatically.
+                  Enter the verified venue coordinates or paste its Google Maps embed URL. An explicit URL takes priority over coordinates.
                 </AlertDescription>
               </Alert>
 
-              {/* Interactive Map Container */}
               <div className="w-full h-64 bg-gray-100 rounded-lg border relative overflow-hidden">
-                <div
-                  className="w-full h-full cursor-crosshair relative"
-                  onClick={handleMapClick}
-                >
-                  {/* Google Maps iframe as background */}
-                  <iframe
-                    src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453!2d${settings.map_longitude}!3d${settings.map_latitude}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z${btoa((settings.map_latitude || '30.0444') + ',' + (settings.map_longitude || '31.2357'))}!5e0!3m2!1sen!2seg!4v${Date.now()}&zoom=${settings.map_zoom || 15}`}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0, pointerEvents: 'none' }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Location Map"
-                  ></iframe>
-
-                  {/* Transparent clickable overlay */}
-                  <div className="absolute inset-0 bg-transparent hover:bg-blue-500 hover:bg-opacity-10 transition-colors" />
-
-                  {/* Center pin indicator */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-                    <div className="relative">
-                      <MapPin className="h-8 w-8 text-red-500 drop-shadow-lg animate-bounce" />
-                      <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-red-500 rounded-full opacity-30"></div>
-                    </div>
-                  </div>
-
-                  {/* Coordinates display */}
-                  <div className="absolute bottom-2 left-2 bg-white bg-opacity-95 px-3 py-2 rounded-lg shadow-lg border">
-                    <p className="text-xs font-medium text-gray-700">
-                      📍 Lat: {parseFloat(settings.map_latitude || '0').toFixed(4)}<br/>
-                      📍 Lng: {parseFloat(settings.map_longitude || '0').toFixed(4)}
-                    </p>
-                  </div>
-
-                  {/* Click instruction */}
-                  <div className="absolute top-2 left-2 bg-blue-500 text-white px-3 py-2 rounded-lg shadow-lg">
-                    <p className="text-xs font-medium flex items-center gap-1">
-                      <Navigation className="h-3 w-3" />
-                      Click to move pin
-                    </p>
-                  </div>
-                </div>
+                {preview ? <iframe src={preview} width="100%" height="100%" allowFullScreen
+                  loading="lazy" referrerPolicy="no-referrer" title="Location Map" />
+                  : <p className="p-6 text-muted-foreground">Add a location to preview the map.</p>}
               </div>
 
               {/* Manual Coordinates */}
@@ -298,7 +238,7 @@ const AdminLocation = () => {
                     onChange={(e) =>
                       setSettings({ ...settings, map_latitude: e.target.value })
                     }
-                    placeholder="30.0444"
+                    min="-90" max="90"
                   />
                 </div>
                 <div className="space-y-2">
@@ -311,7 +251,7 @@ const AdminLocation = () => {
                     onChange={(e) =>
                       setSettings({ ...settings, map_longitude: e.target.value })
                     }
-                    placeholder="31.2357"
+                    min="-180" max="180"
                   />
                 </div>
               </div>
@@ -333,6 +273,7 @@ const AdminLocation = () => {
 
               <Button
                 onClick={generateGoogleMapsEmbed}
+                disabled={!fromCoordinates}
                 variant="outline"
                 className="w-full"
               >
@@ -342,58 +283,6 @@ const AdminLocation = () => {
             </CardContent>
           </Card>
         </div>
-
-        {/* Quick Location Presets */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Quick Location Presets</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Button
-                variant="outline"
-                onClick={() => setSettings(prev => ({
-                  ...prev,
-                  map_latitude: "30.0626",
-                  map_longitude: "31.2497",
-                  event_location: "Cairo International Convention Center",
-                  map_marker_title: "Cairo International Convention Center"
-                }))}
-              >
-                <MapPin className="h-4 w-4 mr-2" />
-                Cairo Convention Center
-              </Button>
-
-              <Button
-                variant="outline"
-                onClick={() => setSettings(prev => ({
-                  ...prev,
-                  map_latitude: "30.0444",
-                  map_longitude: "31.2357",
-                  event_location: "Downtown Cairo",
-                  map_marker_title: "Downtown Cairo"
-                }))}
-              >
-                <MapPin className="h-4 w-4 mr-2" />
-                Downtown Cairo
-              </Button>
-
-              <Button
-                variant="outline"
-                onClick={() => setSettings(prev => ({
-                  ...prev,
-                  map_latitude: "30.0131",
-                  map_longitude: "31.2089",
-                  event_location: "New Cairo",
-                  map_marker_title: "New Cairo"
-                }))}
-              >
-                <MapPin className="h-4 w-4 mr-2" />
-                New Cairo
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
 
         {/* Map Embed URL */}
         <Card>
@@ -417,8 +306,7 @@ const AdminLocation = () => {
             <Alert>
               <Info className="h-4 w-4" />
               <AlertDescription>
-                The embed URL is automatically generated from your coordinates. You can also paste a custom Google Maps embed URL here.
-                To get a custom URL: Go to Google Maps → Find location → Share → Embed a map → Copy HTML.
+                Use Generate Embed URL above or paste only the source address from your Google Maps embed code.
               </AlertDescription>
             </Alert>
           </CardContent>

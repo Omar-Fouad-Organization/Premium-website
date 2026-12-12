@@ -1,35 +1,23 @@
 import PublicFaqs from '@/components/PublicFaqs';
 import {usePageContent} from '@/hooks/usePageContent';
-import { useState, useEffect } from "react";
+import { useVisitorAvailability } from '@/hooks/useVisitorAvailability';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
 import PremiumFooter from "@/components/PremiumFooter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, MapPin, Clock, Ticket, Users, Mic, ShoppingBag, CheckCircle, XCircle } from "lucide-react";
-import { request } from "@/integrations/api/client";
-import { api } from "@/integrations/api/client";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent } from "@/components/ui/card";
 
 const PremiumVisitors = () => {
   const {get} = usePageContent("visitors");
   const { language } = useLanguage();
-  const [registrationEnabled, setRegistrationEnabled] = useState(false);
-  const [approvedDates, setApprovedDates] = useState<string[]>([]);
-  const [closedMessage, setClosedMessage] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    loadRegistrationSettings();
-  }, [language]);
-
-  const loadRegistrationSettings = async () => {
-    const {data,error}=await request('/registrations/controls');
-    setRegistrationEnabled(!error && data?.controls?.visitor?.open===true);
-    setApprovedDates(data?.controls?.visitor?.dates||[]);
-    setClosedMessage(language==='ar'?'التسجيل مغلق أو لم يفتح بعد. يرجى العودة لاحقاً.':'Visitor registration is closed or not yet open. Please check back later.');
-    setLoading(false);
-  };
+  const { get: setting } = useSiteSettings();
+  const { open: registrationEnabled, dates: approvedDates, loading } = useVisitorAvailability();
+  const closedMessage = language === 'ar' ? 'التسجيل مغلق أو لم يفتح بعد. يرجى العودة لاحقاً.' : 'Visitor registration is closed or not yet open. Please check back later.';
+  const location = setting('event_location', setting('hero_location'));
+  const hours = get('schedule.hours');
 
   const highlights = [
     {
@@ -49,43 +37,16 @@ const PremiumVisitors = () => {
     },
     {
       icon: Ticket,
-      title: "Exclusive Offers",
-      description: "Access special discounts and promotions from exhibitors",
+      title: "Product Discovery",
+      description: "Explore products and discuss their uses with exhibitors",
     },
   ];
 
-  const schedule = [
-    {
-      day: "Day 1",
-      date: approvedDates[0] || "Date to be announced",
-      highlights: [
-        "Opening Ceremony & Keynote",
-        "Exhibition Floor Opens",
-        "Sustainability Panel Discussions",
-        "Networking Reception",
-      ],
-    },
-    {
-      day: "Day 2",
-      date: approvedDates[1] || "Date to be announced",
-      highlights: [
-        "Expert Workshops",
-        "Innovation Showcases",
-        "Business Matchmaking Sessions",
-        "Evening Networking Event",
-      ],
-    },
-    {
-      day: "Day 3",
-      date: approvedDates[2] || "Date to be announced",
-      highlights: [
-        "Final Day Exhibitions",
-        "Closing Keynote",
-        "Awards Ceremony",
-        "Farewell Networking",
-      ],
-    },
-  ];
+  const schedule = approvedDates.map((date, index) => ({
+    day: (language === 'ar' ? 'اليوم ' : 'Day ') + (index + 1),
+    date,
+    highlights: get('schedule.' + date).split('\n').map(s => s.trim()).filter(Boolean),
+  }));
 
   return (
     <div className="min-h-screen bg-background">
@@ -141,16 +102,16 @@ const PremiumVisitors = () => {
                 <div className="font-semibold mb-1">Dates</div>
                 <div className="text-sm text-muted-foreground">{approvedDates.length?approvedDates.join(' / '):'Dates to be announced'}</div>
               </div>
-              <div className="card-premium text-center">
+              {location && <div className="card-premium text-center">
                 <MapPin className="h-8 w-8 text-primary mx-auto mb-3" />
                 <div className="font-semibold mb-1">Location</div>
-                <div className="text-sm text-muted-foreground">Cairo International Convention Center</div>
-              </div>
-              <div className="card-premium text-center">
+                <div className="text-sm text-muted-foreground">{location}</div>
+              </div>}
+              {hours && <div className="card-premium text-center">
                 <Clock className="h-8 w-8 text-primary mx-auto mb-3" />
                 <div className="font-semibold mb-1">Hours</div>
-                <div className="text-sm text-muted-foreground">Hours to be announced</div>
-              </div>
+                <div className="text-sm text-muted-foreground">{hours}</div>
+              </div>}
             </div>
           </div>
         </div>
@@ -183,14 +144,14 @@ const PremiumVisitors = () => {
       </section>
 
       {/* Schedule */}
-      <section id="schedule" className="section-premium bg-muted/30">
+      <section id="schedule" style={{scrollMarginTop:"7rem"}} className="section-premium bg-muted/30">
         <div className="container-premium">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-premium-heading mb-6">
               Green Innovation Program
             </h2>
             <p className="text-lg text-muted-foreground">
-              Each day offers unique experiences, learning opportunities, and networking events.
+              {schedule.length ? (language === 'ar' ? 'مواعيد الزيارة المعتمدة' : 'Approved visit dates') : (language === 'ar' ? 'سيُعلن المنظم مواعيد الزيارة هنا عند اعتمادها.' : 'Visit dates will appear here once confirmed by the organizer.')}
             </p>
           </div>
 
@@ -252,9 +213,9 @@ const PremiumVisitors = () => {
                 <div className="flex gap-4">
                   <CheckCircle className="h-6 w-6 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="text-xl font-semibold mb-2">Exclusive Offers</h3>
+                    <h3 className="text-xl font-semibold mb-2">Product Discovery</h3>
                     <p className="text-primary-foreground/80">
-                      Access special discounts, promotions, and product launches available only at the expo.
+                      Compare products and learn about their materials and uses directly from exhibitors.
                     </p>
                   </div>
                 </div>
@@ -284,25 +245,25 @@ const PremiumVisitors = () => {
               Check registration availability and approved event details before planning your visit.
             </p>
 
-            <Button size="lg" asChild className="btn-premium btn-premium-primary group">
+            {registrationEnabled && <Button size="lg" asChild className="btn-premium btn-premium-primary group">
               <Link to="/register/visitor">
                 Visitor Registration
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
-            </Button>
+            </Button>}
 
             <div className="mt-12 flex items-center justify-center gap-8 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <CheckCircle className="h-5 w-5 text-primary" />
-                <span>Entry details to be announced</span>
+                <span><Link to="/registration-status">{language === "ar" ? "متابعة التسجيل" : "Manage registration"}</Link></span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="h-5 w-5 text-primary" />
-                <span>All Ages Welcome</span>
+                <span><Link to="/contact?type=visitor_interest&scrollToForm=true">{language === "ar" ? "استفسار عن الزيارة" : "Visitor enquiries"}</Link></span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="h-5 w-5 text-primary" />
-                <span>Family Friendly</span>
+                <span><Link to="/sectors">{language === "ar" ? "القطاعات" : "Explore sectors"}</Link></span>
               </div>
             </div>
           </div>
