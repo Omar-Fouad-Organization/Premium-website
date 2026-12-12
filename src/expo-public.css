@@ -1,0 +1,76 @@
+/* Public navigation. Keep CMS colours and the existing page grid. */
+[data-expo-header] {
+  --bar: 76px;
+  background: rgb(255 255 255 / 97%);
+  border-bottom: 1px solid hsl(var(--border) / .7);
+}
+[data-expo-header] .container-premium > div:first-child {
+  height: var(--bar);
+  padding-block: 0;
+  gap: 12px;
+}
+[data-expo-header] .container-premium > div > a:first-child { min-width: 0; }
+[data-expo-header] a[aria-label] > span {
+  width: min(42vw, 204px);
+  height: 58px;
+}
+[data-expo-header] .container-premium > div > div { gap: 8px; }
+[data-expo-header] button { min-height: 44px; }
+[data-expo-header] nav a { display: flex; align-items: center; min-height: 44px; }
+[data-expo-header] nav:not(#expo-menu) { gap: clamp(14px, 1.7vw, 28px); }
+[data-expo-header] nav:not(#expo-menu) a[aria-current] {
+  box-shadow: inset 0 -2px hsl(var(--primary));
+}
+#expo-menu {
+  max-height: calc(100dvh - var(--bar) - 4px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+#expo-menu > div { gap: 4px; }
+#expo-menu a[aria-current] { font-weight: 700; }
+[data-expo-header] :focus-visible, [data-expo-home] a:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+body:has([data-expo-header]) :is([id], a, button, input, textarea, select) { scroll-margin-top: 110px; }
+[data-expo-intro] {
+  padding-block: 106px 42px;
+  background: linear-gradient(140deg,hsl(var(--primary) / .065),hsl(var(--background)) 76%);
+}
+[data-expo-intro] .grid:first-child { gap: 32px; }
+[data-expo-intro] .space-y-8 > * + * { margin-top: 20px; }
+[data-expo-intro] h1 {
+  font-size: clamp(2.1rem,4.2vw,3.65rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  font-weight: 700;
+}
+[data-expo-intro] p { font-size: clamp(1.05rem,1.45vw,1.25rem); line-height: 1.6; text-wrap: pretty; }
+[data-expo-intro] .btn-premium { min-height: 48px; height: auto; white-space: normal; text-align: center; }
+[data-expo-intro] .btn-premium-outline { border-color: hsl(var(--primary) / .45); box-shadow: none; }
+[data-expo-home] .section-premium { padding-block: clamp(44px,5vw,80px); }
+[data-expo-home] #participation-journeys-title { text-wrap: balance; }
+.expo-choice { transition: border-color .18s, box-shadow .18s; }
+.expo-choice:is(:hover,:focus-visible) {
+  border-color: hsl(var(--primary) / .55);
+  box-shadow: 0 10px 30px hsl(var(--primary) / .1);
+}
+@media (min-width: 1024px) {
+  [data-expo-header] { --bar: 92px; }
+  [data-expo-header] a[aria-label] > span { width: clamp(194px,19vw,262px); height: 70px; }
+  [data-expo-intro] { padding-block: 148px 68px; }
+  [data-expo-intro] .grid:first-child { gap: 52px; }
+  [data-expo-intro] .space-y-8 > * + * { margin-top: 26px; }
+}
+@media (max-width: 374px) {
+  [data-expo-header] .container-premium { padding-inline: 14px; }
+  [data-expo-header] button svg + span { font-size: 13px; }
+  [data-expo-header] button:has(span) svg { display:none; }
+}
+:lang(ar) [data-expo-intro] h1 { line-height: 1.42; letter-spacing: normal; }
+@media (prefers-reduced-motion: reduce) {
+  [data-expo-home] *, [data-expo-header] * { animation: none !important; transition: none !important; }
+}
+[data-expo-intro] .shadow-2xl { box-shadow: 0 14px 32px rgb(0 0 0 / 12%); }
+:lang(ar) [data-expo-intro] .btn-premium svg { transform: rotate(180deg); margin-inline: .5rem 0; }

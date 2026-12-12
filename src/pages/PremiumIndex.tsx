@@ -107,12 +107,12 @@ const PremiumIndex = () => {
   const highlights = publishedHighlights(get);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div data-expo-home="" className="min-h-screen bg-background">
       <PremiumHeader />
 
       <main>
       {/* Hero Section */}
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-muted/30 to-background">
+      <section data-expo-intro="" className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-muted/30 to-background">
         <div className="container-premium">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8 animate-slide-up" style={{visibility: loading || settingsLoading ? 'hidden' : undefined}}>

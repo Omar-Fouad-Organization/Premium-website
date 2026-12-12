@@ -14,13 +14,9 @@ test('public styles, layout components and design configuration remain identical
       assert.equal(createHash('sha256').update(current).digest('hex'),'200ec65358297171729658811597b934757351105498583ba01ea64e5b6e8dd9','Unreviewed multilingual footer source change');
       assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));
     }else if(p==='src/components/PremiumHeader.tsx'){
-      // Allow the reviewed CTA, empty initial logo and accessible home link.
-      const expected="import ContextualAction from '@/components/ContextualAction';\n"+original
-        .replace('useState("/images/green_life_expo_logo_variations_20251225134629_1.webp")','useState("")')
-        .replace('<Link to="/" className="flex items-center">','<Link to="/" aria-label="Green Life Expo" className="flex items-center">')
-        .replace('            {/* Language Switcher Button */}','            <ContextualAction />\n            {/* Language Switcher Button */}')
-        .replace('            <div className="flex flex-col gap-4">','            <div className="flex flex-col gap-4">\n              <ContextualAction mobile />');
-      assert.equal(current,expected,p);
+      // Pin the reviewed responsive header and keep the original navigation routes.
+      assert.equal(createHash('sha256').update(current).digest('hex'),'46726b3cf1cad5d578405301810f072f04bc05bfcb696eb57b4186c179fcb5bf',p);
+      assert.deepEqual(current.match(/path: "[^"]+"/g), original.match(/path: "[^"]+"/g));
     }else assert.equal(current,original,p);
   }
 });
