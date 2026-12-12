@@ -18,6 +18,54 @@ final class PublicDocumentController
         '/sectors/natural-beauty-personal-care' => 'beauty',
     ];
 
+    // Editorial recommendations use CMS keys. Article titles and eligibility are resolved at request time.
+    private const NEXT = [
+        'home' => ['blog','content','exhibition-follow-up-plan'],
+        'about' => ['visitors','content'],
+        'exhibitors' => ['blog','about'],
+        'sponsors' => ['about','content'],
+        'visitors' => ['food','beauty'],
+        'contact' => ['exhibitors','sponsors','visitors'],
+        'content' => ['visitors','blog','sectors'],
+        'sectors' => ['buyer-checklist-product-suppliers','prepare-your-brand-for-an-exhibition'],
+        'food' => ['prepare-your-brand-for-an-exhibition','sponsors'],
+        'beauty' => ['prepare-your-brand-for-an-exhibition','sponsors'],
+        'blog' => ['exhibitors','visitors','sectors'],
+        'prepare-your-brand-for-an-exhibition' => ['food','beauty'],
+        'buyer-checklist-product-suppliers' => ['food','beauty'],
+        'exhibition-follow-up-plan' => ['buyer-checklist-product-suppliers','sponsors'],
+    ];
+
+    private function nextLinks(string $key, string $suffix, string &$html): array
+    {
+        $targets = self::NEXT[$key] ?? [];
+        $paths = array_flip(self::PAGES);
+        $labels = DB::table('page_content')->whereIn('page_name',array_intersect($targets,self::PAGES))
+            ->where('section_name','editorial')->whereIn('content_key',['heading','body'])
+            ->whereRaw("TRIM(content_value{$suffix}) <> ''")
+            ->selectRaw("page_name, MAX(CASE WHEN content_key='heading' THEN content_value{$suffix} END) AS label")
+            ->groupBy('page_name')->havingRaw('COUNT(DISTINCT content_key) = 2')->pluck('label','page_name')->all();
+
+        // Check inline guide references in one batch too, so a withdrawn translation leaves readable text.
+        $pattern = '~<a\\b[^>]*\\shref="/(?:ar/)?blog/([a-z0-9-]+)(?:[?#][^"]*)?"[^>]*>(.*?)</a>~s';
+        preg_match_all($pattern,$html,$matches);
+        $slugs = array_unique(array_merge(array_diff($targets,self::PAGES),$matches[1]));
+        $posts = $slugs ? $this->published()->whereIn('slug',$slugs)
+            ->whereRaw("TRIM(content{$suffix}) <> '' AND TRIM(title{$suffix}) <> ''")
+            ->pluck('title'.$suffix,'slug')->all() : [];
+        $html = preg_replace_callback($pattern,fn ($m) => isset($posts[$m[1]]) ? $m[0] : $m[2],$html);
+
+        $links = [];
+        foreach ($targets as $target) {
+            $path = $paths[$target] ?? '/blog/'.$target;
+            $label = $labels[$target] ?? $posts[$target] ?? null;
+            if ($label && !preg_match('~href="/(?:ar/)?'.preg_quote(ltrim($path,'/'),'~').'["?#]~',$html)) {
+                $links[$path] = $label;
+            }
+        }
+        return $links;
+    }
+
     private function published(): \Illuminate\Database\Query\Builder
     {
         return DB::table('blogs')->where('is_published', true)
@@ -101,6 +149,7 @@ final class PublicDocumentController
             ['@type'=>match ($path) {'/about'=>'AboutPage','/blog','/sectors'=>'CollectionPage',default=>'WebPage'},
              '@id'=>$url.'#page','url'=>$url,'name'=>$title,'description'=>$description,'image'=>$image,'inLanguage'=>$lang,'isPartOf'=>['@id'=>$site]],
         ];
+        $crumbs = [];
         if ($path !== '/') {
             $crumbs = [['@type'=>'ListItem','position'=>1,'name'=>$ar?'جرين لايف إكسبو':'Green Life Expo','item'=>self::ORIGIN.$prefix.'/']];
             if ($article || str_starts_with($path,'/sectors/')) {
@@ -140,6 +189,7 @@ final class PublicDocumentController
         if ($ar) {
             $html = preg_replace('~href="/(?!(?:ar|api|ERP|storage|portal|admin)(?:/|"))~','href="/ar/',$html);
         }
+        $next = $this->nextLinks($key, $suffix, $html);
         $anchors = match ($key) {
             'sectors'=>['natural-food','herbs-spices','natural-beauty','botanical-oils','everyday-products','home-interiors'],
             'visitors'=>['explore','trade-buyers','prepare','schedule'],
@@ -164,7 +214,7 @@ final class PublicDocumentController
                 fn ($m) => !in_array(substr_count($m[3], '<h3>'), [4, 6], true) ? $m[0] : '<details id="'.$m[1].'"><summary>'.$m[2].'</summary>'.$m[3].'</details>', $html);
         }
         $cards = $path === '/blog' ? $this->published()->get(['slug','title','title_ar','excerpt','excerpt_ar','category','category_ar','published_date','author','author_ar','content','content_ar']) : [];
-        $main = view('editorial',compact('ar','key','post','heading','intro','html','contents','prefix','suffix','cards','path'))->render();
+        $main = view('editorial',compact('crumbs','next','ar','key','post','heading','intro','html','contents','prefix','suffix','cards','path'))->render();
         $template = base_path('../dist/index.html');
         if (!is_file($template)) {
             $template = resource_path('views/document-shell.html');

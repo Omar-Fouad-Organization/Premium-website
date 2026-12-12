@@ -34,3 +34,7 @@
 #home-choices .home-choices>section:first-child{background:hsl(var(--muted)/.3)}
 #home-choices .home-choices>section:last-child{background:hsl(var(--background))}
 #home-choices article:focus-within{outline:2px solid hsl(var(--primary));outline-offset:4px}
+.guide nav.guide-trail{align-items:baseline;gap:.25rem .65rem;padding:0;background:transparent;font-size:.93rem;color:hsl(var(--muted-foreground))}
+.guide-trail [aria-current]{min-width:0}
+.guide nav.guide-next{margin-top:2.5rem;display:grid;gap:.65rem;text-align:start}
+.guide .guide-next a{padding-block:.4rem;border-top:1px solid hsl(var(--border))}

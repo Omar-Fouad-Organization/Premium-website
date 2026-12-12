@@ -56,7 +56,7 @@ const App = () => {
 
       <AuthProvider>
         <LanguageProvider>
-        <BrowserRouter basename={arabicPath?"/ar":"/"}>
+        <BrowserRouter basename={arabicPath?"/ar/":"/"}>
           {editorial ? <><PublicCmsBranding/><PublicDocument/></> : (
           <SEOProvider>
         <PublicTrackingBoundary>
