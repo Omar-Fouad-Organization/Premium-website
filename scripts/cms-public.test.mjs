@@ -13,6 +13,12 @@ test('public styles, layout components and design configuration remain identical
     if(p==='src/index.css'){assert.equal(current,original.replace("@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');\n",''),'Only the reviewed remote font import may be removed');}else if(p==='src/components/PremiumFooter.tsx'){
       assert.equal(createHash('sha256').update(current).digest('hex'),'173f23585f0d42e328a716f59f2a16f41da138d97e5c3dc0d067d326043f25ed','Unreviewed multilingual footer source change');
       assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));
+    }else if(p==='src/components/PremiumHeader.tsx'){
+      // Owner-approved additions: contextual CTA components only; original navigation/classes remain byte-locked.
+      const expected="import ContextualAction from '@/components/ContextualAction';\n"+original
+        .replace('            {/* Language Switcher Button */}','            <ContextualAction />\n            {/* Language Switcher Button */}')
+        .replace('            <div className="flex flex-col gap-4">','            <div className="flex flex-col gap-4">\n              <ContextualAction mobile />');
+      assert.equal(current,expected,p);
     }else assert.equal(current,original,p);
   }
 });

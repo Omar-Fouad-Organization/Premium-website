@@ -1,3 +1,5 @@
+import FloorplanInvitation from '@/components/FloorplanInvitation';
+import PublicFaqs from '@/components/PublicFaqs';
 import { publicStatisticVisible, SHOW_PUBLIC_VISITOR_STATISTICS } from '@/lib/publicStatistics';
 import {usePageContent} from '@/hooks/usePageContent';
 import { Link } from "react-router-dom";
@@ -340,6 +342,8 @@ const PremiumExhibitors = () => {
         </div>
       </section>
 
+      <FloorplanInvitation />
+      <PublicFaqs audience="exhibitor" />
       <PremiumFooter />
     </div>
   );

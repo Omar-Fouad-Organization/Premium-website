@@ -15,6 +15,7 @@ import PublicCmsBranding from "@/components/PublicCmsBranding";
 import FaviconLoader from "@/components/FaviconLoader";
 import PremiumIndex from "./pages/PremiumIndex";
 const PremiumAbout = lazy(() => import('./pages/PremiumAbout'));
+const PremiumFloorPlan = lazy(() => import('./pages/PremiumFloorPlan'));
 const PremiumExhibitors = lazy(() => import('./pages/PremiumExhibitors'));
 const PremiumSponsors = lazy(() => import('./pages/PremiumSponsors'));
 const PremiumSectors = lazy(() => import('./pages/PremiumSectors'));
@@ -73,6 +74,7 @@ const App = () => {
             <Route path="/" element={<PremiumIndex />} />
             <Route path="/about" element={<PremiumAbout />} />
             <Route path="/exhibitors" element={<PremiumExhibitors />} />
+            <Route path="/floor-plan" element={<PremiumFloorPlan />} />
             <Route path="/sponsors" element={<PremiumSponsors />} />
             <Route path="/sectors" element={<PremiumSectors />} />
             <Route path="/content" element={<PremiumContent />} />

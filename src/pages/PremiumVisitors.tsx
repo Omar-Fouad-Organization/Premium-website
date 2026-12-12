@@ -1,3 +1,4 @@
+import PublicFaqs from '@/components/PublicFaqs';
 import {usePageContent} from '@/hooks/usePageContent';
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -308,6 +309,7 @@ const PremiumVisitors = () => {
         </div>
       </section>
 
+      <PublicFaqs audience="visitor" />
       <PremiumFooter />
     </div>
   );

@@ -1,3 +1,4 @@
+import AudienceJourneys from '@/components/AudienceJourneys';
 import { publicStatisticVisible } from '@/lib/publicStatistics';
 import { Link } from "react-router-dom";
 import PremiumHeader from "@/components/PremiumHeader";
@@ -165,6 +166,8 @@ const PremiumIndex = () => {
           </div>
         </div>
       </section>
+
+      <AudienceJourneys />
 
       {/* Value Proposition */}
       <section className="section-premium bg-white">

@@ -9,6 +9,7 @@ import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '@/compo
 import {Checkbox} from '@/components/ui/checkbox';
 import {request} from '@/integrations/api/client';
 import {useLanguage} from '@/contexts/LanguageContext';
+import {boothEnquiryMessage} from '@/lib/publicFloorplan';
 
 export type RegistrationControl={open:boolean;dates:string[];timezone:string;policy_version:string;version:number;privacy_notice_en:string;privacy_notice_ar:string};
 export type RegistrationConfiguration={exhibition_id:number;exhibition_name:string;site:string;ticket_dates_required?:boolean;controls:Record<string,RegistrationControl>};
@@ -19,13 +20,15 @@ export default function RegistrationForm({kind='contact'}:{kind?:'contact'|'buye
  const [type,setType]=useState(kind==='contact'?(choices.some(c=>c[0]===params.get('type'))?params.get('type')!:'general'):kind);
  const [config,setConfig]=useState<RegistrationConfiguration|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
  const [fields,setFields]=useState<Record<string,string>>({name:'',email:'',company:'',job_title:'',country:'',country_code:'',phone:'',message:'',city:'',department:'',website:'',classification:'',interests:'',sourcing_interests:'',origin_markets:'',purchasing_requirements:'',supporting_information:'',visit_date:''});
+ const messageEdited=useRef(false);
+ useEffect(()=>{if(kind==='contact'&&!messageEdited.current)setFields(old=>({...old,message:boothEnquiryMessage(params,isRTL)}));},[kind,params,isRTL]);
  const [consent,setConsent]=useState(false),[marketing,setMarketing]=useState(false),[trap,setTrap]=useState('');
  const [receipt,setReceipt]=useState<{id:string;receipt_token:string|null;status:string}|null>(null);
  const attempt=useRef({key:crypto.randomUUID(),started:Math.floor(Date.now()/1000)});
  const load=async()=>{setLoading(true);setError('');const result=await request('/registrations/controls');if(result.error){setConfig(null);setError(tr('Registration is closed or not yet available. Please try later.','التسجيل مغلق أو غير متاح حالياً. يرجى المحاولة لاحقاً.'));}else{setConfig(result.data);}setLoading(false);};
  useEffect(()=>{void load();},[]);
  const control=config?.controls[['buyer','visitor','exhibitor','sponsor'].includes(type)?type:'general'];
- const change=(key:string,value:string)=>setFields(old=>({...old,[key]:value}));
+ const change=(key:string,value:string)=>{if(key==='message')messageEdited.current=true;setFields(old=>({...old,[key]:value}));};
  const field=(key:string,en:string,ar:string,required=false,inputType='text')=><div className="space-y-2" key={key}><Label htmlFor={'registration-'+key}>{tr(en,ar)}{required?' *':''}</Label><Input id={'registration-'+key} type={inputType} value={fields[key]} onChange={e=>change(key,e.target.value)} required={required} maxLength={key==='website'?2048:255}/></div>;
  const area=(key:string,en:string,ar:string,required=false)=><div className="space-y-2" key={key}><Label htmlFor={'registration-'+key}>{tr(en,ar)}{required?' *':''}</Label><Textarea id={'registration-'+key} value={fields[key]} onChange={e=>change(key,e.target.value)} required={required} maxLength={key==='message'?10000:4000}/></div>;
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(!control?.open)return;setBusy(true);setError('');
