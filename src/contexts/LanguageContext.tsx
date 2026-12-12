@@ -23,7 +23,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguageState] = useState<Language>(()=>{try{return localStorage.getItem('preferred_language')==='ar'?'ar':'en'}catch{return 'en'}});
+  const [language, setLanguageState] = useState<Language>(()=>location.pathname.startsWith('/ar/')?'ar':'en');
   const [translations, setTranslations] = useState<Translation[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -31,37 +31,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     initializeLanguage();
   }, []);
 
-  const savedLanguage = () => {
-    try { return localStorage.getItem('preferred_language'); }
-    catch { return null; }
-  };
-
   const initializeLanguage = async () => {
-    // Fetch independent translations while the default language is resolved.
-    const translationsReady = loadTranslations();
-    // Check localStorage first for user preference
-    const savedLang = savedLanguage();
-
-    if (savedLang && (savedLang === "en" || savedLang === "ar")) {
-      setLanguageState(savedLang);
-      applyLanguage(savedLang);
-    } else {
-      // Load default from database
-      const { data } = await api
-        .from("site_settings")
-        .select("setting_value")
-        .eq("setting_key", "site_language")
-        .single();
-
-      if ((data?.setting_value === 'ar' || data?.setting_value === 'en') && !savedLanguage()) {
-        const dbLang = data.setting_value as Language;
-        setLanguageState(dbLang);
-        applyLanguage(dbLang);
-      }
-    }
-
-    // Load translations
-    await translationsReady;
+    applyLanguage(language);
+    await loadTranslations();
     setLoading(false);
   };
 

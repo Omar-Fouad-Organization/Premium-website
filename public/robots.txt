@@ -3,5 +3,8 @@ Allow: /
 Disallow: /api/
 Disallow: /ERP/api/
 Disallow: /storage/
+Allow: /storage/premium_logos/
+Allow: /storage/premium_photos/
+Allow: /storage/partner_logos/
 
 Sitemap: https://greenlife-expo.com/sitemap.xml

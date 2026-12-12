@@ -5,7 +5,7 @@ test('public design tokens, shared UI, header and footer remain unchanged',()=>{
  const files=execFileSync('git',['ls-tree','-r','--name-only',base,'src'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(p=>p.endsWith('.css')||p.startsWith('src/components/ui/')||['src/components/PremiumHeader.tsx','src/components/PremiumFooter.tsx'].includes(p));
  for(const p of files){const current=fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),original=execFileSync('git',['show',base+':'+p],{encoding:'utf8'}).replaceAll('\r\n','\n');if(p==='src/index.css'){assert.equal(current,original.replace("@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');\n",''),'Only the reviewed remote font import may be removed');}else if(p==='src/components/PremiumFooter.tsx'){assert.equal(createHash('sha256').update(current).digest('hex'),'d2c7ec2549d51e9cbe105ba9d4fb130d178e27850234aa95cc5e4f252a1f9897','Unreviewed multilingual footer change');assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));}else if(p==='src/components/PremiumHeader.tsx'){
   // Pin the reviewed responsive header and keep the original navigation routes.
-      assert.equal(createHash('sha256').update(current).digest('hex'),'60f559499c2620f6683d28e0c58f2463c30159f04363bc1cf3d9a54c7cf418f6',p);
+      assert.equal(createHash('sha256').update(current).digest('hex'),'21c7f71950661b97bf99ee75a730e2e542557776543e198af078f4f5498ea3ef',p);
       assert.deepEqual(current.match(/path: "[^"]+"/g), original.match(/path: "[^"]+"/g));
  }else assert.equal(current,original,p);}
 });

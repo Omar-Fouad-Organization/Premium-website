@@ -15,7 +15,7 @@ test('public styles, layout components and design configuration remain identical
       assert.deepEqual(current.match(/className="[^"]*"/g),original.match(/className="[^"]*"/g));
     }else if(p==='src/components/PremiumHeader.tsx'){
       // Pin the reviewed responsive header and keep the original navigation routes.
-      assert.equal(createHash('sha256').update(current).digest('hex'),'60f559499c2620f6683d28e0c58f2463c30159f04363bc1cf3d9a54c7cf418f6',p);
+      assert.equal(createHash('sha256').update(current).digest('hex'),'21c7f71950661b97bf99ee75a730e2e542557776543e198af078f4f5498ea3ef',p);
       assert.deepEqual(current.match(/path: "[^"]+"/g), original.match(/path: "[^"]+"/g));
     }else assert.equal(current,original,p);
   }

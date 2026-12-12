@@ -1,3 +1,7 @@
+import PublicDocument from './components/PublicDocument';
+import './components/guides.css';
+const editorial=document.getElementById('public-document');
+const arabicPath=location.pathname.startsWith('/ar/');
 import { lazy, Suspense } from "react";
 const VisitorTicket = lazy(() => import('./pages/VisitorTicket'));
 import { Toaster } from "@/components/ui/toaster";
@@ -52,7 +56,8 @@ const App = () => {
 
       <AuthProvider>
         <LanguageProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={arabicPath?"/ar":"/"}>
+          {editorial ? <><PublicCmsBranding/><PublicDocument/></> : (
           <SEOProvider>
         <PublicTrackingBoundary>
         <PublicCmsBranding />
@@ -109,7 +114,7 @@ const App = () => {
           </Routes>
         </Suspense>
         </PublicTrackingBoundary>
-          </SEOProvider>
+          </SEOProvider>)}
         </BrowserRouter>
       </LanguageProvider>
     </AuthProvider>

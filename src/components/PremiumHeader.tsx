@@ -12,7 +12,7 @@ const PremiumHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [logoUrl, setLogoUrl] = useState("");
   const location = useLocation();
-  const { language, setLanguage, t, isRTL } = useLanguage();
+  const { language, t, isRTL } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -89,10 +89,7 @@ const PremiumHeader = () => {
     };
   }, [isMenuOpen]);
 
-  const toggleLanguage = () => {
-    const newLang = language === "en" ? "ar" : "en";
-    setLanguage(newLang);
-  };
+  const alternate=(isRTL?'':'/ar')+location.pathname+location.search+location.hash;
 
   return (
     <header ref={header} data-expo-header=""
@@ -134,13 +131,13 @@ const PremiumHeader = () => {
             <Button
               variant="outline"
               size="sm"
-              onClick={toggleLanguage}
+              asChild
               className="flex items-center gap-2 hover:bg-primary hover:text-white transition-colors"
             >
-              <Languages className="h-4 w-4" />
+              <a href={alternate} lang={isRTL?'en':'ar'} hrefLang={isRTL?'en':'ar'}><Languages className="h-4 w-4" />
               <span className="font-semibold">
                 {language === "en" ? "العربية" : "English"}
-              </span>
+              </span></a>
             </Button>
 
             {/* Mobile Menu Button */}

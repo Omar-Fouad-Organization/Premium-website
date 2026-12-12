@@ -742,8 +742,8 @@
         "يجري إعداد مخطط المعرض"
       ],
       "plan.empty_description": [
-        "We will publish the exhibition layout once finalized. In the meantime, tell the team about your preferred space and display requirements.",
-        "سننشر مخطط المعرض بعد استكماله. وحتى ذلك الحين، أخبر الفريق بالمساحة المفضلة ومتطلبات عرض منتجاتك."
+        "The floor plan will be published once finalized. You can discuss your products, preferred area and display requirements with the team while planning is underway.",
+        "سننشر مخطط المعرض عند اكتماله. يمكنك في أثناء الإعداد مناقشة منتجاتك والمساحة المفضلة ومتطلبات العرض مع الفريق."
       ],
       "plan.contact": [
         "Discuss space requirements",
@@ -969,8 +969,8 @@
       "خطّط لزيارتك"
     ],
     "nav_blog": [
-      "Insights",
-      "المقالات"
+      "Guides",
+      "الأدلة والمقالات"
     ],
     "nav_contact": [
       "Contact",
@@ -981,8 +981,8 @@
       "البرنامج"
     ],
     "footer_description": [
-      "Green Life Expo is a planned exhibition in Cairo for natural products, healthier lifestyles and more sustainable everyday choices.",
-      "جرين لايف إكسبو معرض مخطط له في القاهرة للمنتجات الطبيعية وأنماط الحياة الصحية والاختيارات اليومية الأكثر استدامة."
+      "Green Life Expo is a natural and organic products exhibition planned for Cairo in 2028, covering food, beauty, botanical products and more sustainable everyday living.",
+      "جرين لايف إكسبو معرض للمنتجات الطبيعية والعضوية، يُخطط لإقامته في القاهرة عام 2028، ويشمل الأغذية والتجميل والمنتجات النباتية والاختيارات اليومية الأكثر استدامة."
     ],
     "footer_participate": [
       "Participate",

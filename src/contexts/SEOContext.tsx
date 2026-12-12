@@ -170,22 +170,6 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const page = pathname.replace(/\/+$/, '') || '/';
     const data = publicSeo(page, language === 'ar', seoData.og_image);
     let schema = document.getElementById('public-schema');
-    if (/^\/blog\/[^/]+$/.test(page)) {
-      let current=true;
-      schema?.remove();
-      document.querySelector('link[rel="canonical"]')?.remove();
-      document.querySelector('meta[property="og:url"]')?.remove();
-      updateMetaTag('robots','noindex, follow');
-      const listing=publicSeo('/blog',language==='ar')!;
-      const setArticle=(title:string,description:string)=>applyMetaTags({...seoData,meta_title:title,meta_description:description,og_title:title,og_description:description,twitter_title:title,twitter_description:description});
-      setArticle(listing.name,listing.description);
-      api.from('blogs').select('*').eq('slug',page.slice(6)).eq('is_published',true).single().then(({data:post})=>{
-        if(!current||!post)return;
-        const ar=language==='ar';
-        setArticle(ar?post.title_ar+' | جرين لايف إكسبو':post.title+' | Green Life Expo',ar?post.excerpt_ar:post.excerpt);
-      });
-      return ()=>{current=false};
-    }
     const excluded = excludedPages[page];
     if (!data) updateMetaTag('robots','noindex, nofollow');
     else if (data) document.querySelector('meta[name="robots"]')?.remove();
