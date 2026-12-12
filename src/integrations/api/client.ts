@@ -1,7 +1,7 @@
 // Same-origin Laravel API. Authentication lives in an HttpOnly session cookie.
 export interface User { id: number; email: string; name: string; role: string }
 export interface Session { user: User }
-type ApiError = { message: string };
+type ApiError = { message: string; status?: number };
 type Result = { data: any; error: ApiError | null; count?: number };
 let csrfToken: string | null = null;
 let csrfRequest: Promise<string> | null = null;
@@ -19,7 +19,10 @@ async function csrf(): Promise<string> {
 
 const publicReads = new Map<string, Promise<Result>>();
 export async function request(path: string, method = 'GET', body?: unknown, retry = true): Promise<Result> {
-  const admin = window.location.pathname.startsWith('/admin/') || window.location.hash.startsWith('#/admin/');
+  const route = window.location.pathname === '/' && window.location.hash.startsWith('#/')
+    ? window.location.hash.slice(1).split(/[?#]/, 1)[0]
+    : window.location.pathname;
+  const admin = route.startsWith('/admin/') && !/^\/admin\/login\/?$/.test(route);
   if (method === 'GET' && path.startsWith('/resources/') && admin) path = path.replace('/resources/', '/admin/resources/');
   // Coalesce only public reads already in flight. No persistent CMS/authentication cache.
   if (method === 'GET' && path.startsWith('/resources/')) {
@@ -46,7 +49,7 @@ async function performRequest(path: string, method = 'GET', body?: unknown, retr
       return request(path, method, body, false);
     }
     const result = await response.json();
-    if (!response.ok) return { data: null, error: { message: result.message || 'Request failed.' } };
+    if (!response.ok) return { data: null, error: { status: response.status, message: result.message || 'Request failed.' } };
     return { data: Object.prototype.hasOwnProperty.call(result, 'data') ? result.data : result, count: result.count, error: null };
   } catch (error) {
     return { data: null, error: { message: error instanceof Error ? error.message : 'API unavailable.' } };

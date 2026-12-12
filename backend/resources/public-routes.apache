@@ -1,0 +1,17 @@
+# Insert after the ACME exception and before the host's generic HTTP redirect.
+# Canonical public URLs only. Leave challenges, ERP, APIs, portals and form submissions alone.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{HTTP_HOST} ^(?:www\.)?greenlife-expo\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^((?:ar/)?(?:about|visitors|exhibitors|sponsors|sectors|content|contact|blog|(?:blog|sectors)/[a-z0-9-]+)?|sitemap\.xml|robots\.txt)$ https://greenlife-expo.com/$1 [R=301,END]
+
+# Replace the host's existing robots header inside mod_headers, then replace
+# the two marketing HTML rewrites with the rules below after API/ERP routing.
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive" "expr=%{THE_REQUEST} !~ m#^(GET|HEAD) /((ar/)?((about|visitors|exhibitors|sponsors|sectors|content|contact|blog|(blog|sectors)/[a-z0-9-]+))?|sitemap\.xml|storage/(premium_logos|premium_photos|partner_logos)/[A-Za-z0-9._-]+\.(png|webp|jpg|jpeg|gif|ico)) HTTP/#"
+# Public CMS documents. Laravel checks the publication state on every request.
+RewriteRule ^ar$ /ar/ [R=301,END]
+RewriteRule ^((?:ar/)?(?:about|visitors|exhibitors|sponsors|sectors|content|contact|blog|(?:blog|sectors)/[a-z0-9-]+))/$ /$1 [R=301,END]
+RewriteRule ^(?:(?:ar/)?(?:about|visitors|exhibitors|sponsors|sectors|content|contact|blog|(?:blog|sectors)/[a-z0-9-]+)?|sitemap\.xml)$ index.php [END]
+RewriteRule ^ar/(floor-plan|registration-status|register/(buyer|visitor))$ index.html [END]
+RewriteRule ^(?:ar/)?(?:blog|sectors)/ - [R=404,END]

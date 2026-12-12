@@ -17,5 +17,9 @@ test('only overlapping public CMS reads coalesce; subsequent reads are fresh and
  const oldWindow=globalThis.window,oldFetch=globalThis.fetch;globalThis.window={location:{pathname:'/',hash:''}};let count=0,release;globalThis.fetch=async()=>{count++;await new Promise(r=>release=r);return {ok:true,status:200,json:async()=>({data:[{value:count}]})};};
  try{const {request}=await moduleFrom('src/integrations/api/client.ts');const a=request('/resources/site_settings'),b=request('/resources/site_settings');assert.equal(count,1);release();assert.deepEqual(await a,await b);const c=request('/resources/site_settings');assert.equal(count,2);release();await c;
  let urls=[];globalThis.fetch=async url=>{urls.push(url);return {ok:true,status:200,json:async()=>({data:[]})};};window.location.pathname='/admin/settings';await Promise.all([request('/resources/site_settings'),request('/resources/site_settings')]);assert.deepEqual(urls,['/api/admin/resources/site_settings','/api/admin/resources/site_settings']);urls=[];await Promise.all([request('/auth/me'),request('/auth/me')]);assert.equal(urls.length,2);
+ for(const [pathname,hash] of [['/admin/login',''],['/admin/login/',''],['/','#/admin/login?next=dashboard'],['/about','#/admin/settings']]){
+   urls=[];window.location={pathname,hash};await request('/resources/site_settings');
+   assert.deepEqual(urls,['/api/resources/site_settings']);
+ }
  }finally{globalThis.window=oldWindow;globalThis.fetch=oldFetch;}
 });

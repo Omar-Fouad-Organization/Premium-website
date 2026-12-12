@@ -1,3 +1,4 @@
+import {usePageContent} from '@/hooks/usePageContent';
 import {responsivePhoto,type PhotoSource} from '@/lib/responsivePhotos';
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -30,6 +31,8 @@ interface Blog {
 
 const PremiumBlog = () => {
   const { language, t } = useLanguage();
+  const {get}=usePageContent('blog');
+  const [failed,setFailed]=useState(false);
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [filteredBlogs, setFilteredBlogs] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,6 +54,7 @@ const PremiumBlog = () => {
       .eq("is_published", true)
       .order("published_date", { ascending: false });
 
+    setFailed(!!error);
     if (!error && data) {
       setBlogs(data);
       setFilteredBlogs(data);
@@ -64,8 +68,8 @@ const PremiumBlog = () => {
     // Filter by search query
     if (searchQuery) {
       filtered = filtered.filter((blog) => {
-        const title = language === "ar" ? blog.title_ar : blog.title;
-        const excerpt = language === "ar" ? blog.excerpt_ar : blog.excerpt;
+        const title = language === "ar" && blog.title_ar ? blog.title_ar : blog.title;
+        const excerpt = language === "ar" && blog.excerpt_ar ? blog.excerpt_ar : blog.excerpt;
         const searchLower = searchQuery.toLowerCase();
         return (
           title?.toLowerCase().includes(searchLower) ||
@@ -83,11 +87,12 @@ const PremiumBlog = () => {
   };
 
   const getCategories = () => {
-    const categories = blogs.map((blog) => blog.category);
+    const categories = blogs.map((blog) => blog.category).filter(Boolean);
     return ["all", ...Array.from(new Set(categories))];
   };
 
   const formatDate = (dateString: string) => {
+    if (!dateString || !Number.isFinite(Date.parse(dateString))) return "";
     const date = new Date(dateString);
     return date.toLocaleDateString(language === "ar" ? "ar-EG" : "en-US", {
       year: "numeric",
@@ -97,9 +102,9 @@ const PremiumBlog = () => {
   };
 
   const getCategoryName = (category: string) => {
-    if (category === "all") return language === "ar" ? "الكل" : "All";
+    if (category === "all") return language === "ar" ? "جميع المقالات" : "All articles";
     const blog = blogs.find((b) => b.category === category);
-    return language === "ar" ? blog?.category_ar : blog?.category;
+    return language === "ar" && blog?.category_ar ? blog.category_ar : blog?.category;
   };
 
   return (
@@ -112,17 +117,15 @@ const PremiumBlog = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
               <BookOpen className="h-4 w-4" />
-              <span>{t("blog")}</span>
+              <span>{t("nav_blog")}</span>
             </div>
 
             <h1 className="text-premium-heading mb-6">
-              {language === "ar" ? "مدونة الحياة الخضراء" : "Green Life Blog"}
+              {get('blog_page_title')}
             </h1>
 
             <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-              {language === "ar"
-                ? "اكتشف أحدث الأفكار والنصائح والقصص حول الحياة المستدامة والابتكار الأخضر"
-                : "Discover the latest insights, tips, and stories about sustainable living and green innovation"}
+              {get('blog_page_subtitle')}
             </p>
           </div>
         </div>
@@ -150,6 +153,15 @@ const PremiumBlog = () => {
                 {getCategories().map((category) => (
                   <Badge
                     key={category}
+                    role="button"
+                    aria-pressed={selectedCategory === category}
+                    tabIndex={0}
+                    onKeyDown={event => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setSelectedCategory(category);
+                      }
+                    }}
                     variant={selectedCategory === category ? "default" : "outline"}
                     className="cursor-pointer px-4 py-2"
                     onClick={() => setSelectedCategory(category)}
@@ -169,7 +181,7 @@ const PremiumBlog = () => {
               <div className="text-center py-16">
                 <BookOpen className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
                 <p className="text-xl text-muted-foreground">
-                  {language === "ar" ? "لم يتم العثور على مقالات" : "No blog posts found"}
+                  {failed?(language==='ar'?'تعذّر تحميل المقالات.':'Could not load articles.'):blogs.length?(language==='ar'?'لا توجد نتائج':'No matching articles'):<>{get('empty.heading')}<br/>{get('empty.body')}</>}
                 </p>
               </div>
             ) : (
@@ -181,35 +193,35 @@ const PremiumBlog = () => {
                   >
                     <Link to={`/blog/${blog.slug}`}>
                       {/* Cover Image */}
-                      <div className="aspect-video overflow-hidden">
+                      {blog.cover_image_url && <div className="aspect-video overflow-hidden">
                         <img loading="lazy" decoding="async"
                           {...responsivePhoto(blog.cover_image_url, blog.responsive_cover_sources, '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')}
-                          alt={language === "ar" ? blog.title_ar : blog.title}
+                          alt={language === "ar" && blog.title_ar ? blog.title_ar : blog.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                      </div>
+                      </div>}
 
                       <CardContent className="p-6">
                         {/* Category Badge */}
                         <Badge className="mb-3">
-                          {language === "ar" ? blog.category_ar : blog.category}
+                          {language === "ar" && blog.category_ar ? blog.category_ar : blog.category}
                         </Badge>
 
                         {/* Title */}
-                        <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                          {language === "ar" ? blog.title_ar : blog.title}
-                        </h3>
+                        <h2 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
+                          {language === "ar" && blog.title_ar ? blog.title_ar : blog.title}
+                        </h2>
 
                         {/* Excerpt */}
-                        <p className="text-muted-foreground mb-4 line-clamp-3">
-                          {language === "ar" ? blog.excerpt_ar : blog.excerpt}
+                        <p className="text-muted-foreground mb-4 ">
+                          {language === "ar" && blog.excerpt_ar ? blog.excerpt_ar : blog.excerpt}
                         </p>
 
                         {/* Meta Info */}
                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
                           <div className="flex items-center gap-1">
                             <User className="h-4 w-4" />
-                            <span>{language === "ar" ? blog.author_ar : blog.author}</span>
+                            <span>{language === "ar" && blog.author_ar ? blog.author_ar : blog.author}</span>
                           </div>
                           <div className="flex items-center gap-1">
                             <Calendar className="h-4 w-4" />
@@ -219,7 +231,7 @@ const PremiumBlog = () => {
 
                         {/* Read More */}
                         <div className="flex items-center gap-2 text-primary font-medium mt-4 group-hover:gap-3 transition-all">
-                          <span>{language === "ar" ? "اقرأ المزيد" : "Read More"}</span>
+                          <span>{language === "ar" ? "اقرأ المقال" : "Read article"}</span>
                           <ArrowRight className="h-4 w-4" />
                         </div>
                       </CardContent>

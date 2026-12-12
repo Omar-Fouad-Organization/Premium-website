@@ -1,6 +1,7 @@
+import ContextualAction from '@/components/ContextualAction';
 import BrandLogo from "@/components/BrandLogo";
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { Link, useLocation, useNavigationType } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Languages } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -9,9 +10,9 @@ import { api } from "@/integrations/api/client";
 const PremiumHeader = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [logoUrl, setLogoUrl] = useState("/images/green_life_expo_logo_variations_20251225134629_1.webp");
+  const [logoUrl, setLogoUrl] = useState("");
   const location = useLocation();
-  const { language, setLanguage, t, isRTL } = useLanguage();
+  const { language, t, isRTL } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,15 +51,48 @@ const PremiumHeader = () => {
     { name: t("nav_contact", "Contact"), path: "/contact" },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const trigger = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const navigation = useNavigationType();
+  const isActive = (path: string) => location.pathname === path ||
+    (path === '/blog' && location.pathname.startsWith('/blog/'));
 
-  const toggleLanguage = () => {
-    const newLang = language === "en" ? "ar" : "en";
-    setLanguage(newLang);
-  };
+  useEffect(() => {
+    setIsMenuOpen(false);
+    if (navigation === 'PUSH' && !location.hash && !location.search) {
+      window.scrollTo({top: 0, behavior: 'instant'});
+    }
+  }, [location.key, navigation]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const closeOutside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setIsMenuOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        trigger.current?.focus();
+      }
+    };
+    const desktop = matchMedia('(min-width: 1024px)');
+    const close = () => setIsMenuOpen(false);
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('pointerdown', closeOutside);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('pointerdown', closeOutside);
+    };
+  }, [isMenuOpen]);
+
+  const alternate=(isRTL?'':'/ar')+location.pathname+location.search+location.hash;
 
   return (
-    <header
+    <header ref={header} data-expo-header=""
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? "bg-white/95 backdrop-blur-md shadow-md"
@@ -66,18 +100,19 @@ const PremiumHeader = () => {
       }`}
     >
       <div className="container-premium">
-        <div className={`flex items-center justify-between h-24 md:h-28 py-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+        <div className={`flex items-center justify-between h-24 md:h-28 py-4`}>
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <Link to="/" onClick={() => setIsMenuOpen(false)} aria-label={isRTL?"جرين لايف إكسبو":"Green Life Expo"} className="flex items-center">
             <BrandLogo src={logoUrl} className="h-20 md:h-24" />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className={`hidden lg:flex items-center gap-8 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          <nav className={`hidden 2xl:flex items-center gap-4`}>
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
+                aria-current={isActive(item.path) ? "page" : undefined}
                 className={`text-sm font-medium transition-colors hover:text-primary ${
                   isActive(item.path)
                     ? "text-primary"
@@ -90,25 +125,29 @@ const PremiumHeader = () => {
           </nav>
 
           {/* Language Switcher & Mobile Menu Button */}
-          <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          <div className={`flex items-center gap-4`}>
+            <ContextualAction />
             {/* Language Switcher Button */}
             <Button
               variant="outline"
               size="sm"
-              onClick={toggleLanguage}
+              asChild
               className="flex items-center gap-2 hover:bg-primary hover:text-white transition-colors"
             >
-              <Languages className="h-4 w-4" />
+              <a href={alternate} lang={isRTL?'en':'ar'} hrefLang={isRTL?'en':'ar'}><Languages className="h-4 w-4" />
               <span className="font-semibold">
                 {language === "en" ? "العربية" : "English"}
-              </span>
+              </span></a>
             </Button>
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="2xl:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
+              ref={trigger}
+              aria-expanded={isMenuOpen}
+              aria-controls={isMenuOpen ? "expo-menu" : undefined}
+              aria-label={isRTL ? "قائمة التنقل" : "Toggle menu"}
             >
               {isMenuOpen ? (
                 <X className="h-6 w-6 text-gray-700" />
@@ -121,13 +160,14 @@ const PremiumHeader = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className="lg:hidden py-6 border-t border-gray-200">
+          <nav id="expo-menu" onClick={event => { if ((event.target as Element).closest("a")) setIsMenuOpen(false); }} className="2xl:hidden max-h-[75dvh] overflow-y-auto py-4 border-t border-gray-200">
             <div className="flex flex-col gap-4">
+              <ContextualAction mobile />
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  onClick={() => setIsMenuOpen(false)}
+                  aria-current={isActive(item.path) ? "page" : undefined}
                   className={`text-base font-medium transition-colors hover:text-primary px-4 py-2 rounded-lg ${
                     isActive(item.path)
                       ? "text-primary bg-primary/5"

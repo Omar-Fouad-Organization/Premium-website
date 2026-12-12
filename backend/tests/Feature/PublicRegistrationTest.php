@@ -56,6 +56,26 @@ class PublicRegistrationTest extends TestCase
         $i['idempotency_key']=Str::uuid()->toString();$this->registrationPost('submit',$i)->assertCreated();
         $this->assertDatabaseCount('public_submissions',2);$this->assertDatabaseCount('submission_outbox',2);
     }
+    public function test_ticket_actions_require_an_eligible_receipt_and_delivery_requires_approved_mail(): void
+    {
+        config(['visitor_tickets.enabled' => true, 'visitor_tickets.delivery_enabled' => false]);
+        $this->getJson('/api/registrations/controls')->assertOk()
+            ->assertJsonPath('data.ticket_dates_required', true)
+            ->assertJsonPath('data.ticket_email_available', false);
+        $input = $this->input();
+        $input['payload']['visit_date'] = '2027-01-02';
+        $receipt = $this->registrationPost('submit', $input)->assertCreated()->json('data');
+        $proof = ['id' => $receipt['id'], 'token' => $receipt['receipt_token']];
+        $this->registrationPost('status', $proof)->assertOk()
+            ->assertJsonPath('data.ticket_available', true)
+            ->assertJsonPath('data.ticket_email_available', false);
+        $this->registrationPost('withdraw', $proof)->assertOk();
+        $this->registrationPost('status', $proof)->assertOk()->assertJsonPath('data.ticket_available', false);
+        $enquiry = $this->registrationPost('submit', $this->input('exhibitor'))->assertCreated()->json('data');
+        $this->registrationPost('status', ['id' => $enquiry['id'], 'token' => $enquiry['receipt_token']])
+            ->assertOk()->assertJsonPath('data.ticket_available', false);
+    }
+
     public function test_closed_controls_reject_submissions_and_invalid_dates(): void
     {
         $this->open=false;$this->registrationPost('submit',$this->input())->assertForbidden();$this->assertDatabaseCount('public_submissions',0);

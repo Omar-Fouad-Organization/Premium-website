@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/portal.php';
 
+Route::get('/faviscon', \App\Http\Controllers\PublicFaviconController::class);
+
 // Web middleware provides session cookies and CSRF protection for the React SPA.
 Route::prefix('api')->group(function () {
     Route::get('/cms-public-config', fn () => response()->json(['branding_enabled' => (bool) config('cms_gateway.public_bindings_enabled')])->header('Cache-Control', 'no-store'));
@@ -20,7 +22,9 @@ Route::prefix('api')->group(function () {
     Route::match(['GET', 'POST', 'PATCH', 'PUT', 'DELETE'], '/resources/{resource}', [ResourceController::class, 'handle'])->middleware('throttle:cms-api');
 });
 
-Route::get('/', fn () => response()->json(['service' => 'Green Life Expo Laravel API']));
+Route::get('/sitemap.xml', [\App\Http\Controllers\PublicDocumentController::class,'sitemap']);
+Route::get('/{document?}', [\App\Http\Controllers\PublicDocumentController::class,'show'])
+    ->where('document','(?:ar(?:/|$))?(?:(?:about|visitors|exhibitors|sponsors|sectors|content|contact|blog)|(?:blog|sectors)/[a-z0-9-]+)?');
 Route::get('/storage/{path}', function (string $path) {
     // Portable local previews need no Windows symlink privileges.
     abort_if(str_contains($path, '..') || str_contains($path, '\\'), 404);

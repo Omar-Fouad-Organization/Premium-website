@@ -1,0 +1,1012 @@
+{
+  "pages": {
+    "edition": {
+      "event.status": [
+        "Planned for 2028 · Cairo, Egypt",
+        "مخطط له في 2028 · القاهرة، مصر"
+      ],
+      "event.detail": [
+        "A three-day exhibition planned within January–April 2028. Exact dates will be announced.",
+        "معرض لمدة ثلاثة أيام، يُخطط لإقامته خلال الفترة من يناير إلى أبريل 2028. ستُعلن المواعيد الدقيقة لاحقًا."
+      ]
+    },
+    "home": {
+      "hero.title": [
+        "Put your natural products in front of new buyers.",
+        "قدّم منتجاتك الطبيعية لمشترين جدد."
+      ],
+      "hero.subtitle": [
+        "A planned three-day exhibition in Cairo for brands across natural food, herbs, beauty, botanical oils and products for more sustainable everyday living. Explore opportunities to exhibit, source products and build new business connections.",
+        "معرض لمدة ثلاثة أيام يُخطط لإقامته في القاهرة، ويجمع مجالات الأغذية الطبيعية والأعشاب والتجميل والزيوت النباتية ومنتجات الحياة اليومية الأكثر استدامة. تعرّف على فرص عرض منتجاتك والبحث عن موردين وبناء علاقات تجارية جديدة."
+      ],
+      "audience.heading": [
+        "Find your place at Green Life Expo",
+        "اختر طريقة مشاركتك في جرين لايف إكسبو"
+      ],
+      "audience.name1": [
+        "Exhibitors",
+        "العارضون"
+      ],
+      "audience.body1": [
+        "Present your products and discuss a space that suits your display and business goals.",
+        "قدّم منتجاتك وناقش مساحة تناسب طريقة عرضها وأهداف شركتك."
+      ],
+      "audience.cta1": [
+        "Explore exhibiting",
+        "تعرّف على المشاركة كعارض"
+      ],
+      "audience.name2": [
+        "Trade buyers",
+        "المشترون التجاريون"
+      ],
+      "audience.body2": [
+        "Explore product categories and tell us what your business is looking to source.",
+        "استكشف فئات المنتجات وأخبرنا بالمنتجات التي ترغب شركتك في شرائها."
+      ],
+      "audience.cta2": [
+        "Buyer information",
+        "معلومات للمشترين"
+      ],
+      "audience.name3": [
+        "Sponsors",
+        "الرعاة"
+      ],
+      "audience.body3": [
+        "Discuss a brand presence around the sectors and audiences relevant to your business.",
+        "ناقش حضور علامتك ضمن القطاعات والجمهور المناسبين لنشاطك."
+      ],
+      "audience.cta3": [
+        "Explore sponsorship",
+        "استكشف فرص الرعاية"
+      ],
+      "audience.name4": [
+        "Visitors",
+        "الزوار"
+      ],
+      "audience.body4": [
+        "Learn about the planned event and find the latest visiting and registration information.",
+        "تعرّف على المعرض المخطط له واطّلع على مستجدات الزيارة والتسجيل."
+      ],
+      "audience.cta4": [
+        "Plan your visit",
+        "خطّط لزيارتك"
+      ],
+      "sectors.title": [
+        "Discover the product sectors",
+        "اكتشف قطاعات المنتجات"
+      ],
+      "sectors.description": [
+        "From food and botanical ingredients to personal care and everyday products, explore the categories at the centre of Green Life Expo.",
+        "من الأغذية والمكونات النباتية إلى العناية الشخصية والمنتجات اليومية، تعرّف على الفئات التي يركز عليها جرين لايف إكسبو."
+      ],
+      "sectors.cta": [
+        "Explore the sectors",
+        "استكشف القطاعات"
+      ],
+      "value_prop.title": [
+        "Give people a closer look at your products",
+        "امنح جمهورك فرصة للتعرّف على منتجاتك عن قرب"
+      ],
+      "value_prop.description": [
+        "Explain what you make, how it can be used and how your business works with buyers. Build your participation around clear commercial objectives.",
+        "وضّح ما تقدمه، واستخدامات منتجاتك، وطريقة تعاون شركتك مع المشترين. خطّط لمشاركتك حول أهداف تجارية واضحة."
+      ],
+      "value_prop.cta": [
+        "Plan your participation",
+        "خطّط لمشاركتك"
+      ],
+      "buyer.title": [
+        "Sourcing products for your business?",
+        "تبحث عن منتجات لنشاطك التجاري؟"
+      ],
+      "buyer.description": [
+        "Whether you buy for retail, distribution, hospitality or another business, tell us which categories matter to you. Explore buyer participation and the information available for the planned edition.",
+        "سواء كنت تشتري للتجزئة أو التوزيع أو الضيافة أو نشاط تجاري آخر، أخبرنا بالفئات التي تهمك. تعرّف على مشاركة المشترين والمعلومات المتاحة للدورة المخطط لها."
+      ],
+      "buyer.cta": [
+        "Explore buyer participation",
+        "تعرّف على مشاركة المشترين"
+      ],
+      "programme.title": [
+        "Conversations around products and business",
+        "حوارات حول المنتجات والأعمال"
+      ],
+      "programme.description": [
+        "The programme is being developed around product presentation, retail readiness and everyday sustainable choices. Confirmed sessions and contributors will be published as arrangements are finalized.",
+        "يجري إعداد البرنامج حول عرض المنتجات والاستعداد للتعامل مع تجار التجزئة والاختيارات اليومية الأكثر استدامة. ستُنشر الجلسات وأسماء المشاركين تباعًا عند تأكيدها."
+      ],
+      "programme.cta": [
+        "View programme information",
+        "اطّلع على معلومات البرنامج"
+      ],
+      "organizer.title": [
+        "Organized by Space for Organizing",
+        "من تنظيم Space for Organizing"
+      ],
+      "organizer.description": [
+        "Space for Organizing is developing Green Life Expo as a meeting place for businesses and audiences interested in natural products and healthier, more sustainable living.",
+        "تعمل Space for Organizing على تطوير جرين لايف إكسبو كملتقى للشركات والجمهور المهتم بالمنتجات الطبيعية والحياة الصحية والأكثر استدامة."
+      ],
+      "organizer.cta": [
+        "About the Expo",
+        "عن المعرض"
+      ],
+      "closing.title": [
+        "Let’s discuss your participation",
+        "لنتحدث عن مشاركتك"
+      ],
+      "closing.description": [
+        "Tell us what you make, whom you want to reach and what you would like to achieve at Green Life Expo.",
+        "أخبرنا بما تقدمه، والجمهور الذي تستهدفه، وما ترغب في تحقيقه من المشاركة في جرين لايف إكسبو."
+      ],
+      "closing.cta": [
+        "Enquire about exhibiting",
+        "استفسر عن المشاركة"
+      ],
+      "closing.secondary": [
+        "Discuss sponsorship",
+        "ناقش فرص الرعاية"
+      ]
+    },
+    "about": {
+      "hero.about_page_title": [
+        "About Green Life Expo",
+        "عن جرين لايف إكسبو"
+      ],
+      "hero.about_page_subtitle": [
+        "Green Life Expo is a planned exhibition in Cairo bringing together the products, businesses and conversations behind natural and healthier living. It connects our focus on natural foods, herbs, beauty, oils and everyday products with practical opportunities to discover brands and discuss business.",
+        "جرين لايف إكسبو معرض مخطط له في القاهرة، يجمع المنتجات والشركات والحوارات المرتبطة بالحياة الطبيعية والصحية. يركز على الأغذية الطبيعية والأعشاب والتجميل والزيوت والمنتجات اليومية، ويتيح مساحة للتعرّف على العلامات التجارية ومناقشة فرص الأعمال."
+      ],
+      "mission.mission_section_title": [
+        "What we are building",
+        "ما نعمل على تقديمه"
+      ],
+      "mission.mission_description": [
+        "We are preparing a three-day event where brands can explain their products, businesses can explore potential suppliers and visitors can learn directly from participating companies. Our aim is a clear, useful experience built around the needs of each audience.",
+        "نعمل على إعداد معرض لمدة ثلاثة أيام، تستطيع فيه العلامات التجارية تقديم منتجاتها، والشركات استكشاف موردين محتملين، والزوار التعرّف على المنتجات مباشرة من الشركات المشاركة. هدفنا تجربة واضحة ومفيدة تراعي احتياجات كل جمهور."
+      ],
+      "vision.vision_section_title": [
+        "Our purpose",
+        "هدفنا"
+      ],
+      "vision.vision_description": [
+        "To create a focused setting for product discovery, informed conversations and relevant business connections across natural and sustainable everyday products.",
+        "توفير مساحة متخصصة لاكتشاف المنتجات، وتبادل المعلومات، وبناء علاقات تجارية مناسبة في مجالات المنتجات الطبيعية والمنتجات اليومية الأكثر استدامة."
+      ],
+      "values.values_section_title": [
+        "How we approach the event",
+        "أسلوبنا في تنظيم المعرض"
+      ],
+      "values.value_1_title": [
+        "Clarity",
+        "الوضوح"
+      ],
+      "values.value_1_desc": [
+        "Explain participation options, event status and what each offer includes.",
+        "توضيح خيارات المشاركة وحالة الإعداد للمعرض وما يشمله كل عرض."
+      ],
+      "values.value_2_title": [
+        "Relevance",
+        "ارتباط المشاركة باحتياجات الجمهور"
+      ],
+      "values.value_2_desc": [
+        "Keep the product categories and communication relevant to the audiences we want to bring together.",
+        "التركيز على فئات المنتجات والمعلومات التي تهم الجمهور الذي نسعى لجمعه."
+      ],
+      "values.value_3_title": [
+        "Practical value",
+        "الفائدة العملية"
+      ],
+      "values.value_3_desc": [
+        "Help participants prepare useful conversations and clear follow-up steps.",
+        "مساعدة المشاركين على الاستعداد لحوارات مفيدة وخطوات متابعة واضحة."
+      ],
+      "organizer.title": [
+        "The organizer",
+        "الجهة المنظمة"
+      ],
+      "organizer.body": [
+        "Green Life Expo is organized by Space for Organizing. Contact the team to discuss exhibiting, sponsorship or collaboration for the planned 2028 edition.",
+        "تنظّم Space for Organizing معرض جرين لايف إكسبو. تواصل مع الفريق لمناقشة المشاركة كعارض أو الرعاية أو التعاون في دورة 2028 المخطط لها."
+      ],
+      "organizer.cta": [
+        "Talk to the team",
+        "تواصل مع الفريق"
+      ]
+    },
+    "sectors": {
+      "hero.sectors_page_title": [
+        "Explore the product sectors",
+        "استكشف قطاعات المنتجات"
+      ],
+      "hero.sectors_page_subtitle": [
+        "Green Life Expo focuses on the following product groups. Explore where your range fits, then speak to our team about participation and display requirements.",
+        "يركز جرين لايف إكسبو على مجموعات المنتجات التالية. تعرّف على الفئة المناسبة لمنتجاتك، ثم ناقش مع فريقنا خيارات المشاركة ومتطلبات العرض."
+      ],
+      "group1.name": [
+        "Natural & Organic Food and Beverages",
+        "الأغذية والمشروبات الطبيعية والعضوية"
+      ],
+      "group1.short": [
+        "Packaged foods, snacks and drinks for natural and health-conscious product ranges.",
+        "أغذية معبأة ووجبات خفيفة ومشروبات للجمهور المهتم بالمنتجات الطبيعية والغذاء الصحي."
+      ],
+      "group1.detail": [
+        "For food producers, packaged-food brands and beverage businesses presenting their ranges and discussing supply opportunities.",
+        "لمنتجي الأغذية والعلامات المتخصصة في المنتجات المعبأة والمشروبات الراغبين في عرض منتجاتهم ومناقشة فرص التوريد."
+      ],
+      "group1.audience": [
+        "Retailers, distributors, specialist stores and food-service buyers.",
+        "تجار التجزئة والموزعون والمتاجر المتخصصة ومشترو قطاع خدمات الأغذية."
+      ],
+      "group2.name": [
+        "Herbs & Spices",
+        "الأعشاب والتوابل"
+      ],
+      "group2.short": [
+        "Herbs, spices and botanical ingredients for retail and business supply.",
+        "أعشاب وتوابل ومكونات نباتية للبيع بالتجزئة والتوريد للشركات."
+      ],
+      "group2.detail": [
+        "For growers, processors, packers and brands explaining their product ranges, pack sizes and supply capabilities.",
+        "للمزارعين والمصنّعين وشركات التعبئة والعلامات التي تعرض منتجاتها وأحجام عبواتها وقدراتها على التوريد."
+      ],
+      "group2.audience": [
+        "Ingredient buyers, retailers, distributors and food businesses.",
+        "مشترو المكونات وتجار التجزئة والموزعون وشركات الأغذية."
+      ],
+      "group3.name": [
+        "Natural Beauty & Personal Care",
+        "التجميل الطبيعي والعناية الشخصية"
+      ],
+      "group3.short": [
+        "Skincare, haircare and personal-care products presented with clear product information.",
+        "منتجات للعناية بالبشرة والشعر والعناية الشخصية، مع معلومات واضحة عن كل منتج."
+      ],
+      "group3.detail": [
+        "For beauty and personal-care brands introducing their ranges, ingredients, packaging and business offer.",
+        "لعلامات التجميل والعناية الشخصية التي تقدم مجموعات منتجاتها ومكوناتها وعبواتها وعروضها التجارية."
+      ],
+      "group3.audience": [
+        "Beauty retailers, distributors, salons, spas and consumers interested in the category.",
+        "متاجر التجميل والموزعون والصالونات ومراكز العناية والجمهور المهتم بهذه الفئة."
+      ],
+      "group4.name": [
+        "Botanical & Herbal Oils",
+        "الزيوت النباتية والعشبية"
+      ],
+      "group4.short": [
+        "Plant-based oils and related botanical products, grouped by their stated use.",
+        "زيوت نباتية ومنتجات مرتبطة بها، مع توضيح الاستخدام المخصص لكل منتج."
+      ],
+      "group4.detail": [
+        "For producers and brands presenting oils for the uses specified in their product information, from ingredients to personal care.",
+        "للمنتجين والعلامات التي تعرض الزيوت وفق الاستخدامات الموضحة في معلومات منتجاتها، من المكونات إلى العناية الشخصية."
+      ],
+      "group4.audience": [
+        "Ingredient buyers, retailers, distributors and relevant product manufacturers.",
+        "مشترو المكونات وتجار التجزئة والموزعون والمصنّعون في المجالات ذات الصلة."
+      ],
+      "group5.name": [
+        "Sustainable Everyday Products",
+        "منتجات يومية أكثر استدامة"
+      ],
+      "group5.short": [
+        "Reusable products, refill formats and practical alternatives for everyday routines.",
+        "منتجات قابلة لإعادة الاستخدام وعبوات لإعادة التعبئة وبدائل عملية للاستخدام اليومي."
+      ],
+      "group5.detail": [
+        "For brands that can clearly explain their products, materials, intended use and any environmental claims they make.",
+        "للعلامات التي توضح منتجاتها وخاماتها واستخداماتها وأي مزايا بيئية تعلن عنها."
+      ],
+      "group5.audience": [
+        "Lifestyle retailers, distributors, hospitality businesses and household consumers.",
+        "متاجر مستلزمات الحياة اليومية والموزعون وقطاع الضيافة والمستهلكون."
+      ],
+      "group6.name": [
+        "Natural Home & Interior Products",
+        "المنتجات الطبيعية للمنزل والتشطيبات"
+      ],
+      "group6.short": [
+        "Natural paints, finishes and home products with clearly described materials and uses.",
+        "دهانات وتشطيبات ومنتجات منزلية طبيعية، مع توضيح الخامات والاستخدامات."
+      ],
+      "group6.detail": [
+        "For relevant product manufacturers and brands presenting options for home and interior projects.",
+        "للمصنّعين والعلامات المتخصصة في تقديم منتجات للمنازل ومشروعات التصميم الداخلي."
+      ],
+      "group6.audience": [
+        "Home-product retailers, distributors, interior professionals and consumers.",
+        "متاجر المنتجات المنزلية والموزعون ومتخصصو التصميم الداخلي والمستهلكون."
+      ],
+      "closing.body": [
+        "Not sure where your products fit? Tell us about your range and we will help you explore the appropriate participation options.",
+        "غير متأكد من الفئة المناسبة لمنتجاتك؟ أخبرنا عن مجموعة منتجاتك لنساعدك على استكشاف خيارات المشاركة المناسبة."
+      ],
+      "closing.cta": [
+        "Discuss your products",
+        "ناقش مشاركة منتجاتك"
+      ]
+    },
+    "exhibitors": {
+      "hero.exhibitors_page_title": [
+        "Give your products a place to be discovered",
+        "امنح منتجاتك مساحة للتعرّف عليها"
+      ],
+      "hero.exhibitors_page_subtitle": [
+        "Introduce your brand, explain your products and explore new business conversations at the planned 2028 exhibition in Cairo. Tell us about your range and objectives so we can discuss suitable participation options.",
+        "عرّف بعلامتك، وقدّم منتجاتك، واستكشف فرص تواصل تجاري جديدة في معرض 2028 المخطط له في القاهرة. أخبرنا بمنتجاتك وأهدافك لنناقش خيارات المشاركة المناسبة."
+      ],
+      "benefits.benefit_1_title": [
+        "Show your range",
+        "اعرض مجموعة منتجاتك"
+      ],
+      "benefits.benefit_1_description": [
+        "Help prospective customers understand your products, packaging and points of difference.",
+        "ساعد العملاء المحتملين على فهم منتجاتك وعبواتك وما يميزها."
+      ],
+      "steps.step1": [
+        "Tell us about your business",
+        "عرّفنا بشركتك"
+      ],
+      "steps.body1": [
+        "Share your product categories and the audience you want to reach.",
+        "أخبرنا بفئات منتجاتك والجمهور الذي تستهدفه."
+      ],
+      "benefits.benefit_2_title": [
+        "Discuss distribution",
+        "ناقش فرص التوزيع"
+      ],
+      "benefits.benefit_2_description": [
+        "Prepare for conversations about supply, retail and distribution with relevant business contacts.",
+        "استعد لمناقشة التوريد والبيع بالتجزئة والتوزيع مع جهات مناسبة لنشاطك."
+      ],
+      "steps.step2": [
+        "Explain your space needs",
+        "وضّح احتياجات المساحة"
+      ],
+      "steps.body2": [
+        "Tell us your preferred area, display format and any specific requirements.",
+        "حدّد المساحة المفضلة وطريقة العرض وأي متطلبات خاصة."
+      ],
+      "benefits.benefit_3_title": [
+        "Introduce your brand",
+        "عرّف بعلامتك"
+      ],
+      "benefits.benefit_3_description": [
+        "Tell the story behind your products through a focused and well-presented stand.",
+        "قدّم قصة منتجاتك من خلال جناح واضح الفكرة وجيد العرض."
+      ],
+      "steps.step3": [
+        "Review the proposal",
+        "راجع العرض"
+      ],
+      "steps.body3": [
+        "Check the available options, inclusions, price and payment terms in the written proposal.",
+        "راجع الخيارات المتاحة والخدمات المشمولة والسعر وشروط السداد في العرض المكتوب."
+      ],
+      "benefits.benefit_4_title": [
+        "Plan the next step",
+        "خطّط للخطوة التالية"
+      ],
+      "benefits.benefit_4_description": [
+        "Make it easy for interested contacts to request product information, quotations or a follow-up conversation.",
+        "سهّل على المهتمين طلب معلومات المنتجات أو عروض الأسعار أو التواصل بعد المعرض."
+      ],
+      "steps.step4": [
+        "Confirm the agreed arrangements",
+        "أكّد الترتيبات المتفق عليها"
+      ],
+      "steps.body4": [
+        "Follow the organizer’s contract and payment process to confirm participation. An enquiry alone does not reserve a stand.",
+        "اتبع إجراءات التعاقد والسداد لدى المنظم لتأكيد المشاركة. إرسال الاستفسار وحده لا يحجز جناحًا."
+      ],
+      "hero.eyebrow": [
+        "Exhibiting at Green Life Expo",
+        "المشاركة في جرين لايف إكسبو"
+      ],
+      "hero.primary": [
+        "Request participation options",
+        "اطلب خيارات المشاركة"
+      ],
+      "hero.secondary": [
+        "Space and participation details",
+        "المساحة وتفاصيل المشاركة"
+      ],
+      "why.why_exhibit_title": [
+        "Build your participation around clear goals",
+        "اجعل لمشاركتك أهدافًا واضحة"
+      ],
+      "products.title": [
+        "A setting relevant to your products",
+        "مشاركة تناسب طبيعة منتجاتك"
+      ],
+      "products.body": [
+        "Explore the product groups and explain your display requirements. We will discuss the options that suit your range, space needs and proposed presentation.",
+        "استكشف فئات المنتجات ووضّح متطلبات عرضك. سنناقش الخيارات التي تناسب مجموعة منتجاتك والمساحة التي تحتاجها وطريقة تقديمها."
+      ],
+      "products.cta": [
+        "View the sectors",
+        "اطّلع على القطاعات"
+      ],
+      "packages.title": [
+        "Space and participation options",
+        "المساحة وخيارات المشاركة"
+      ],
+      "packages.body": [
+        "Participation is based on exhibition space. Stand construction, furniture, branding, electricity and other services are included only where they are expressly listed in your written quotation. Request the current options, pricing and payment terms for your requirements.",
+        "تقوم المشاركة على استئجار مساحة للعرض. لا تشمل المشاركة تجهيز الجناح أو الأثاث أو عناصر الهوية أو الكهرباء أو الخدمات الأخرى إلا إذا وردت صراحة في عرض السعر المكتوب. اطلب الخيارات والأسعار وشروط السداد المناسبة لاحتياجاتك."
+      ],
+      "packages.cta": [
+        "Request a quotation",
+        "اطلب عرض سعر"
+      ],
+      "steps.heading": [
+        "How to discuss your participation",
+        "خطوات مناقشة المشاركة"
+      ],
+      "cta.exhibitors_cta_title": [
+        "Help us understand your requirements",
+        "ساعدنا على فهم احتياجاتك"
+      ],
+      "cta.requirements": [
+        "Product range; preferred space in square metres; display and equipment needs; target customers; participation objectives.",
+        "مجموعة المنتجات؛ المساحة المفضلة بالمتر المربع؛ متطلبات العرض والمعدات؛ العملاء المستهدفون؛ أهداف المشاركة."
+      ],
+      "cta.exhibitors_cta_button": [
+        "Discuss your participation",
+        "ناقش مشاركتك"
+      ],
+      "plan.title": [
+        "Plan your exhibition space",
+        "خطّط لمساحة جناحك"
+      ],
+      "plan.body": [
+        "The floor plan will be published once finalized. You can discuss your requirements with the team while planning is underway.",
+        "سيُنشر مخطط المعرض بعد استكماله. يمكنك مناقشة احتياجاتك مع الفريق خلال مرحلة الإعداد."
+      ],
+      "plan.cta": [
+        "Floor-plan information",
+        "معلومات مخطط المعرض"
+      ]
+    },
+    "sponsors": {
+      "hero.sponsors_page_title": [
+        "Build your brand’s presence at Green Life Expo",
+        "عزّز حضور علامتك في جرين لايف إكسبو"
+      ],
+      "hero.sponsors_page_subtitle": [
+        "Explore sponsorship around the audiences and product sectors that matter to your business. Discuss your objectives with our team as we prepare the 2028 edition in Cairo.",
+        "اكتشف فرص الرعاية المرتبطة بالجمهور والقطاعات التي تهم شركتك. ناقش أهدافك مع فريقنا ضمن الاستعداد لدورة 2028 في القاهرة."
+      ],
+      "hero.eyebrow": [
+        "Sponsorship opportunities",
+        "فرص الرعاية"
+      ],
+      "hero.primary": [
+        "Discuss sponsorship",
+        "ناقش فرص الرعاية"
+      ],
+      "hero.secondary": [
+        "Explore the sectors",
+        "استكشف القطاعات"
+      ],
+      "why.why_sponsor_title": [
+        "Find the right sponsorship approach",
+        "اختر الرعاية المناسبة لأهدافك"
+      ],
+      "benefits.sponsor_benefit_1_title": [
+        "Event sponsorship",
+        "رعاية المعرض"
+      ],
+      "benefits.sponsor_benefit_1_desc": [
+        "Discuss a presence across selected event communications and spaces. Your proposal will specify the branding placements, deliverables and participation rights included.",
+        "ناقش حضور علامتك عبر وسائل التواصل والمساحات المتاحة ضمن المعرض. يحدد العرض المقدم لك مواقع ظهور العلامة والخدمات وحقوق المشاركة المشمولة."
+      ],
+      "benefits.sponsor_benefit_2_title": [
+        "Sector sponsorship",
+        "رعاية قطاع"
+      ],
+      "benefits.sponsor_benefit_2_desc": [
+        "Explore branding rights associated with a relevant product sector. Sector sponsorship does not include an exhibition booth; booth participation is arranged separately.",
+        "استكشف حقوق ظهور علامتك ضمن أحد قطاعات المعرض المناسبة لنشاطك. لا تشمل رعاية القطاع جناح عرض؛ وتُرتّب المشاركة بجناح بشكل منفصل."
+      ],
+      "closing.title": [
+        "Start with your objectives",
+        "نبدأ من أهداف شركتك"
+      ],
+      "closing.body": [
+        "Tell us whom you want to reach, the sectors you are interested in and the budget range you are considering. We will use these details to discuss a suitable proposal. Prices, availability and deliverables are confirmed in the written offer.",
+        "أخبرنا بالجمهور الذي تستهدفه، والقطاعات التي تهمك، ونطاق الميزانية المقترح. تساعدنا هذه التفاصيل على مناقشة عرض مناسب. تُحدَّد الأسعار والتوفر والخدمات في العرض المكتوب."
+      ],
+      "closing.heading": [
+        "Let’s discuss your brand’s role",
+        "لنتحدث عن مشاركة علامتك"
+      ],
+      "closing.cta": [
+        "Request a sponsorship proposal",
+        "اطلب عرض رعاية"
+      ]
+    },
+    "visitors": {
+      "hero.visitors_page_title": [
+        "Explore products for healthier, more sustainable living",
+        "اكتشف منتجات لحياة أكثر صحة واستدامة"
+      ],
+      "hero.visitors_page_subtitle": [
+        "Green Life Expo is being developed as a place to discover natural products, meet the businesses behind them and explore choices for everyday living. The exact dates and visitor arrangements will be announced here.",
+        "يجري الإعداد لجرين لايف إكسبو ليكون مساحة لاكتشاف المنتجات الطبيعية والتعرف على الشركات التي تقدمها واستكشاف خيارات للحياة اليومية. ستُعلن هنا المواعيد الدقيقة وترتيبات الزيارة."
+      ],
+      "what.what_to_expect_title": [
+        "Discover what interests you",
+        "اكتشف ما يهمك"
+      ],
+      "what.ask": [
+        "Ask about visiting",
+        "استفسر عن الزيارة"
+      ],
+      "what.register": [
+        "Register to visit",
+        "سجّل للزيارة"
+      ],
+      "what.sectors": [
+        "Explore the sectors",
+        "استكشف القطاعات"
+      ],
+      "what.buyer": [
+        "Sourcing for your business? Tell us which product categories and supplier information you need.",
+        "تبحث عن موردين لشركتك؟ أخبرنا بفئات المنتجات ومعلومات الموردين التي تحتاجها."
+      ],
+      "what.buyer_cta": [
+        "Buyer information",
+        "معلومات للمشترين"
+      ],
+      "what.programme": [
+        "Programme details will be published as they are confirmed.",
+        "ستُنشر تفاصيل البرنامج تباعًا عند تأكيدها."
+      ],
+      "what.programme_cta": [
+        "Programme updates",
+        "مستجدات البرنامج"
+      ],
+      "what.title1": [
+        "Food and ingredients",
+        "الأغذية والمكونات"
+      ],
+      "what.expect_1": [
+        "Explore the planned categories for natural foods, healthy snacks, herbs and spices.",
+        "تعرّف على الفئات المخطط لها من الأغذية الطبيعية والوجبات الخفيفة الصحية والأعشاب والتوابل."
+      ],
+      "what.title2": [
+        "Beauty and personal care",
+        "الجمال والعناية الشخصية"
+      ],
+      "what.expect_2": [
+        "Discover the natural skincare, personal care and botanical oil categories.",
+        "اكتشف فئات العناية الطبيعية بالبشرة والعناية الشخصية والزيوت النباتية."
+      ],
+      "what.title3": [
+        "Everyday living",
+        "الحياة اليومية"
+      ],
+      "what.expect_3": [
+        "Explore products and materials intended to support more thoughtful choices at home and in daily life.",
+        "استكشف منتجات وخامات تهدف إلى دعم اختيارات أكثر وعيًا في المنزل والحياة اليومية."
+      ]
+    },
+    "content": {
+      "hero.content_page_title": [
+        "Practical conversations around products and business",
+        "حوارات عملية حول المنتجات والأعمال"
+      ],
+      "hero.content_page_subtitle": [
+        "We are developing the Green Life Expo programme around the questions that matter to participating brands, buyers and visitors. Session details and speakers will be published as they are confirmed.",
+        "نعمل على إعداد برنامج جرين لايف إكسبو حول الموضوعات التي تهم العلامات المشاركة والمشترين والزوار. ستُنشر تفاصيل الجلسات وأسماء المتحدثين تباعًا عند تأكيدها."
+      ],
+      "topics.topic_1": [
+        "Presenting a natural-product brand clearly",
+        "تقديم العلامات المتخصصة في المنتجات الطبيعية بوضوح"
+      ],
+      "topics.topic_2": [
+        "Preparing product information for retail and distribution",
+        "إعداد معلومات المنتجات للتجزئة والتوزيع"
+      ],
+      "topics.topic_3": [
+        "Packaging, product display and customer conversations",
+        "التغليف وعرض المنتجات والتواصل مع العملاء"
+      ],
+      "topics.topic_4": [
+        "Understanding sourcing and supplier requirements",
+        "فهم متطلبات التوريد والتعامل مع الموردين"
+      ],
+      "topics.topic_5": [
+        "Reuse, refill and everyday product choices",
+        "إعادة الاستخدام والتعبئة والاختيارات اليومية للمنتجات"
+      ],
+      "topics.topic_6": [
+        "Planning useful follow-up after an exhibition",
+        "التخطيط لمتابعة فعالة بعد المعرض"
+      ],
+      "program.program_title": [
+        "Programme in development",
+        "البرنامج قيد الإعداد"
+      ],
+      "topics.topics_title": [
+        "Topics being considered",
+        "موضوعات مقترحة للبرنامج"
+      ],
+      "contribute.title": [
+        "Have practical experience to share?",
+        "لديك خبرة عملية ترغب في مشاركتها؟"
+      ],
+      "contribute.body": [
+        "Tell us about your topic, experience and the audience it would help. The team will review suggestions as the programme develops.",
+        "أخبرنا بموضوعك وخبرتك والجمهور الذي يمكن أن يستفيد منها. سيراجع الفريق المقترحات خلال إعداد البرنامج."
+      ],
+      "contribute.cta": [
+        "Suggest a topic",
+        "اقترح موضوعًا"
+      ]
+    },
+    "blog": {
+      "hero.blog_page_title": [
+        "Ideas for better exhibition participation",
+        "أفكار لمشاركة أفضل في المعارض"
+      ],
+      "hero.blog_page_subtitle": [
+        "Practical reading for brands preparing to exhibit, businesses exploring suppliers and people interested in natural products.",
+        "مقالات عملية للعلامات التي تستعد للمشاركة في المعارض، والشركات التي تبحث عن موردين، والجمهور المهتم بالمنتجات الطبيعية."
+      ],
+      "empty.heading": [
+        "Articles are being prepared",
+        "يجري إعداد المقالات"
+      ],
+      "empty.body": [
+        "Explore the sectors or contact the team for current participation information.",
+        "استكشف القطاعات أو تواصل مع الفريق للاطّلاع على معلومات المشاركة الحالية."
+      ]
+    },
+    "contact": {
+      "hero.contact_page_title": [
+        "Talk to the Green Life Expo team",
+        "تواصل مع فريق جرين لايف إكسبو"
+      ],
+      "hero.contact_page_subtitle": [
+        "Ask about exhibiting, sponsorship, visiting or working with us. Choose your enquiry type and tell us what you need.",
+        "استفسر عن المشاركة كعارض، أو الرعاية، أو الزيارة، أو التعاون معنا. اختر نوع الاستفسار وأخبرنا بما تحتاجه."
+      ],
+      "form.form_title": [
+        "Send an enquiry",
+        "أرسل استفسارك"
+      ],
+      "form.helper": [
+        "Sending an enquiry does not reserve a stand or issue an admission ticket.",
+        "إرسال الاستفسار لا يحجز جناحًا ولا يصدر تذكرة دخول."
+      ],
+      "form.success": [
+        "Your enquiry has been received. Our team will review the details.",
+        "تم استلام استفسارك. سيراجع فريقنا التفاصيل."
+      ],
+      "form.unavailable": [
+        "Enquiries are temporarily unavailable. Please try again later.",
+        "خدمة الاستفسارات غير متاحة مؤقتًا. يرجى المحاولة لاحقًا."
+      ],
+      "form.failure": [
+        "We couldn’t send your enquiry. Your details are still here. Please try again.",
+        "تعذّر إرسال استفسارك. ما زالت بياناتك محفوظة في النموذج. يرجى المحاولة مرة أخرى."
+      ],
+      "form.form_inquiry_type": [
+        "Enquiry type",
+        "نوع الاستفسار"
+      ],
+      "form.form_name_placeholder": [
+        "Full name",
+        "الاسم الكامل"
+      ],
+      "form.form_email_placeholder": [
+        "Email address",
+        "البريد الإلكتروني"
+      ],
+      "form.form_company_placeholder": [
+        "Company or organisation",
+        "الشركة أو المؤسسة"
+      ],
+      "form.form_phone_placeholder": [
+        "Phone number",
+        "رقم الهاتف"
+      ],
+      "form.message": [
+        "How can we help?",
+        "كيف يمكننا مساعدتك؟"
+      ],
+      "form.form_message_placeholder": [
+        "Tell us about your products, objectives or question.",
+        "أخبرنا عن منتجاتك أو أهدافك أو سؤالك."
+      ],
+      "form.submit": [
+        "Send enquiry",
+        "أرسل الاستفسار"
+      ],
+      "form.sending": [
+        "Sending your enquiry…",
+        "جارٍ إرسال استفسارك…"
+      ]
+    },
+    "floor_plan": {
+      "plan.title": [
+        "Plan your exhibition space",
+        "خطّط لمساحة جناحك"
+      ],
+      "plan.empty_title": [
+        "The floor plan is being prepared",
+        "يجري إعداد مخطط المعرض"
+      ],
+      "plan.empty_description": [
+        "The floor plan will be published once finalized. You can discuss your products, preferred area and display requirements with the team while planning is underway.",
+        "سننشر مخطط المعرض عند اكتماله. يمكنك في أثناء الإعداد مناقشة منتجاتك والمساحة المفضلة ومتطلبات العرض مع الفريق."
+      ],
+      "plan.contact": [
+        "Discuss space requirements",
+        "ناقش احتياجات المساحة"
+      ],
+      "plan.published": [
+        "Explore the published layout and discuss the space that suits your business. Availability and final arrangements are confirmed by the organizing team.",
+        "استعرض المخطط المنشور وناقش المساحة المناسبة لشركتك. يؤكد فريق التنظيم التوفر والترتيبات النهائية."
+      ]
+    },
+    "faq": {
+      "item1.question": [
+        "When will Green Life Expo take place?",
+        "متى يُقام جرين لايف إكسبو؟"
+      ],
+      "item1.answer": [
+        "The exhibition is planned for three days within January–April 2028. Exact dates will be published once confirmed.",
+        "يُخطط لإقامة المعرض لمدة ثلاثة أيام خلال الفترة من يناير إلى أبريل 2028. ستُنشر المواعيد الدقيقة بعد تأكيدها."
+      ],
+      "item2.question": [
+        "Where will the exhibition take place?",
+        "أين يُقام المعرض؟"
+      ],
+      "item2.answer": [
+        "The planned location is Cairo, Egypt. Confirmed venue information and directions will be published with the event details.",
+        "يُخطط لإقامة المعرض في القاهرة، مصر. ستُنشر معلومات مقر المعرض وإرشادات الوصول بعد تأكيدها ضمن تفاصيل الفعالية."
+      ],
+      "item3.question": [
+        "Who is Green Life Expo for?",
+        "لمن يُوجَّه جرين لايف إكسبو؟"
+      ],
+      "item3.answer": [
+        "The event is being developed for product brands, relevant trade buyers and visitors interested in natural foods, herbs, beauty, oils and more sustainable everyday products. Businesses can also enquire about sponsorship or collaboration.",
+        "يجري إعداد المعرض للعلامات التجارية والمشترين التجاريين والجمهور المهتم بالأغذية الطبيعية والأعشاب والتجميل والزيوت والمنتجات اليومية الأكثر استدامة. ويمكن للشركات أيضًا الاستفسار عن الرعاية أو التعاون."
+      ],
+      "item4.question": [
+        "How do I enquire about exhibiting?",
+        "كيف أستفسر عن المشاركة كعارض؟"
+      ],
+      "item4.answer": [
+        "Contact the team with your company details, product categories, preferred space and participation objectives. We will discuss suitable options and provide the relevant proposal details.",
+        "تواصل مع الفريق وأرسل بيانات شركتك وفئات منتجاتك والمساحة المفضلة وأهداف المشاركة. سنناقش الخيارات المناسبة وتفاصيل العرض المتعلق باحتياجاتك."
+      ],
+      "item5.question": [
+        "What does it cost to exhibit?",
+        "ما تكلفة المشاركة كعارض؟"
+      ],
+      "item5.answer": [
+        "Request the current quotation for your space and requirements. The written offer will specify the price, applicable taxes, included services and payment terms.",
+        "اطلب عرض السعر الحالي للمساحة ومتطلباتك. يوضح العرض المكتوب السعر والضرائب المطبقة والخدمات المشمولة وشروط السداد."
+      ],
+      "item6.question": [
+        "Is stand construction included?",
+        "هل يشمل العرض تجهيز الجناح؟"
+      ],
+      "item6.answer": [
+        "Participation is space only unless your written quotation expressly includes construction or additional services. Check the listed inclusions before planning your stand.",
+        "المشاركة تشمل المساحة فقط ما لم ينص عرض السعر المكتوب صراحة على تجهيز الجناح أو خدمات إضافية. راجع الخدمات المشمولة قبل التخطيط لجناحك."
+      ],
+      "item7.question": [
+        "Can I register to visit now?",
+        "هل يمكنني التسجيل للزيارة الآن؟"
+      ],
+      "item7.answer": [
+        "Visitor registration has not opened yet. The visitors page will show the current registration status and event information.",
+        "تسجيل الزوار لم يبدأ بعد. توضح صفحة الزوار حالة التسجيل الحالية ومعلومات المعرض."
+      ],
+      "item8.question": [
+        "How is buyer participation handled?",
+        "كيف تُنظَّم مشاركة المشترين؟"
+      ],
+      "item8.answer": [
+        "Buyer applications are reviewed by the organizing team when applications are available. Submitting a request does not confirm admission or inclusion in any additional buyer programme.",
+        "يراجع فريق التنظيم طلبات المشترين عند إتاحة التقديم. إرسال الطلب لا يؤكد الدخول أو القبول في أي برنامج إضافي للمشترين."
+      ],
+      "item9.question": [
+        "Does sector sponsorship include a booth?",
+        "هل تشمل رعاية القطاع جناح عرض؟"
+      ],
+      "item9.answer": [
+        "No. Sector sponsorship concerns agreed branding rights. Booth participation is arranged separately. Refer to the written proposal for the exact rights and deliverables.",
+        "لا. تتعلق رعاية القطاع بحقوق ظهور العلامة المتفق عليها، وتُرتَّب المشاركة بجناح بشكل منفصل. راجع العرض المكتوب لمعرفة الحقوق والخدمات بالتحديد."
+      ],
+      "item10.question": [
+        "How can I check a product’s ingredients, materials or certifications?",
+        "كيف أتحقق من مكونات المنتج أو خاماته أو شهاداته؟"
+      ],
+      "item10.answer": [
+        "Ask the relevant exhibitor for product information and supporting documentation. Product claims and any certification should be checked for the specific product you are considering.",
+        "اطلب من العارض المعني معلومات المنتج والمستندات المؤيدة لها. راجع الادعاءات وأي شهادات تخص المنتج المحدد الذي تفكر فيه."
+      ],
+      "item7.open": [
+        "Visitor registration is open. Use the registration page and follow the requirements shown for your application.",
+        "تسجيل الزوار متاح. استخدم صفحة التسجيل واتبع المتطلبات الموضحة لطلبك."
+      ],
+      "item7.closed": [
+        "Visitor registration is currently closed. You can manage an existing registration through the registration-status page.",
+        "تسجيل الزوار مغلق حاليًا. يمكنك متابعة تسجيل سابق من خلال صفحة إدارة التسجيل."
+      ]
+    },
+    "registration": {
+      "states.checking": [
+        "Checking registration availability…",
+        "جارٍ التحقق من توفر التسجيل…"
+      ],
+      "states.planned": [
+        "Registration has not opened yet",
+        "التسجيل لم يبدأ بعد"
+      ],
+      "states.planned_text": [
+        "We are preparing the 2028 edition. Registration details will be published here when available.",
+        "نعمل على الإعداد لدورة 2028. ستُنشر هنا تفاصيل التسجيل عند إتاحتها."
+      ],
+      "states.closed": [
+        "Registration is closed",
+        "التسجيل مغلق"
+      ],
+      "states.closed_text": [
+        "We are not accepting new registrations at the moment. You can still check an existing registration.",
+        "لا نستقبل تسجيلات جديدة حاليًا. يمكنك متابعة حالة تسجيلك السابق."
+      ],
+      "states.error": [
+        "Registration information is unavailable",
+        "معلومات التسجيل غير متاحة حاليًا"
+      ],
+      "states.error_text": [
+        "We couldn’t load the current registration status. Please try again.",
+        "تعذّر تحميل حالة التسجيل الحالية. يرجى المحاولة مرة أخرى."
+      ],
+      "states.retry": [
+        "Try again",
+        "حاول مرة أخرى"
+      ],
+      "states.manage": [
+        "Manage your registration",
+        "إدارة التسجيل"
+      ],
+      "copy.buyer": [
+        "Buyer participation",
+        "مشاركة المشترين"
+      ],
+      "copy.buyer_intro": [
+        "Tell us about your business and sourcing interests. Buyer applications are reviewed by the organising team.",
+        "أخبرنا عن شركتك واهتماماتك الشرائية. يراجع فريق التنظيم طلبات المشترين."
+      ],
+      "copy.buyer_helper": [
+        "Submitting an application does not confirm admission or participation in a buyer programme.",
+        "إرسال الطلب لا يؤكد الدخول أو القبول في برنامج للمشترين."
+      ],
+      "copy.buyer_submit": [
+        "Submit buyer application",
+        "أرسل طلب المشاركة كمشترٍ"
+      ],
+      "copy.buyer_received": [
+        "Your application has been received and is awaiting review.",
+        "تم استلام طلبك وهو قيد المراجعة."
+      ],
+      "copy.visitor": [
+        "Visitor registration",
+        "تسجيل الزوار"
+      ],
+      "copy.visitor_intro": [
+        "Complete your details to submit a visitor registration.",
+        "أكمل بياناتك لإرسال طلب تسجيل الزيارة."
+      ],
+      "copy.visitor_submit": [
+        "Submit registration",
+        "أرسل طلب التسجيل"
+      ],
+      "copy.visitor_received": [
+        "Your registration request has been received. Check its status using the reference provided.",
+        "تم استلام طلب تسجيلك. تابع حالته باستخدام المرجع المرفق."
+      ],
+      "copy.status": [
+        "Manage your registration",
+        "إدارة التسجيل"
+      ],
+      "copy.status_intro": [
+        "Enter the registration reference and private access key supplied with your registration receipt. Keep the key private; it gives access to your registration details.",
+        "أدخل مرجع التسجيل ورمز الوصول الخاص المرفق بإيصال التسجيل. احتفظ بالرمز لنفسك، فهو يتيح الوصول إلى تفاصيل تسجيلك."
+      ],
+      "copy.invalid": [
+        "We couldn’t find a registration with these details. Check your reference and access key, then try again.",
+        "لم نتمكن من العثور على تسجيل بهذه البيانات. راجع المرجع ورمز الوصول ثم حاول مرة أخرى."
+      ],
+      "copy.withdraw": [
+        "Withdraw application",
+        "اسحب الطلب"
+      ],
+      "copy.confirm": [
+        "Do you want to withdraw this application?",
+        "هل تريد سحب هذا الطلب؟"
+      ],
+      "copy.withdrawn": [
+        "Your application has been withdrawn.",
+        "تم سحب طلبك."
+      ]
+    }
+  },
+  "translations": {
+    "nav_home": [
+      "Home",
+      "الرئيسية"
+    ],
+    "nav_about": [
+      "About the Expo",
+      "عن المعرض"
+    ],
+    "nav_sectors": [
+      "Sectors",
+      "القطاعات"
+    ],
+    "nav_exhibitors": [
+      "Exhibit",
+      "شارك كعارض"
+    ],
+    "nav_sponsors": [
+      "Sponsor",
+      "فرص الرعاية"
+    ],
+    "nav_visitors": [
+      "Visit",
+      "خطّط لزيارتك"
+    ],
+    "nav_blog": [
+      "Guides",
+      "الأدلة والمقالات"
+    ],
+    "nav_contact": [
+      "Contact",
+      "تواصل معنا"
+    ],
+    "nav_content": [
+      "Programme",
+      "البرنامج"
+    ],
+    "footer_description": [
+      "Green Life Expo is a natural and organic products exhibition planned for Cairo in 2028, covering food, beauty, botanical products and more sustainable everyday living.",
+      "جرين لايف إكسبو معرض للمنتجات الطبيعية والعضوية، يُخطط لإقامته في القاهرة عام 2028، ويشمل الأغذية والتجميل والمنتجات النباتية والاختيارات اليومية الأكثر استدامة."
+    ],
+    "footer_participate": [
+      "Participate",
+      "المشاركة"
+    ],
+    "footer_explore": [
+      "Explore",
+      "استكشف"
+    ],
+    "footer_get_in_touch": [
+      "Contact the team",
+      "تواصل مع الفريق"
+    ],
+    "footer_organizer": [
+      "Organized by Space for Organizing.",
+      "تنظيم Space for Organizing."
+    ],
+    "hero_cta_exhibit": [
+      "Enquire about exhibiting",
+      "استفسر عن المشاركة"
+    ],
+    "footer_rights": [
+      "All rights reserved",
+      "جميع الحقوق محفوظة"
+    ]
+  }
+}

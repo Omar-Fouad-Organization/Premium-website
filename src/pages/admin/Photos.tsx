@@ -388,7 +388,7 @@ const AdminPhotos = () => {
                 <Input
                   value={newPhoto.photo_url}
                   onChange={(e) => setNewPhoto({ ...newPhoto, photo_url: e.target.value })}
-                  placeholder="https://example.com/image.jpg"
+                  placeholder="Image URL"
                   className="flex-1"
                 />
               </div>

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { api } from "@/integrations/api/client";
-import {faviconMime, publicBrandImage} from '@/lib/brandAssets';
+import {faviconMime, configuredBrandImage} from '@/lib/brandAssets';
 
 const FaviconLoader = () => {
   useEffect(() => {
@@ -25,7 +25,8 @@ const FaviconLoader = () => {
   };
 
   const updateFavicon = (url: string) => {
-    const source = publicBrandImage(url,'/favicon.ico');
+    const source = configuredBrandImage(url);
+    if (!source) return;
     let link: HTMLLinkElement | null = document.querySelector("link[rel='icon']");
     if (!link) {
       link = document.createElement("link");

@@ -1,0 +1,10 @@
+.edition-copy { overflow-wrap: anywhere; }
+.edition-copy h1 { font-size:clamp(2rem,4vw,3.8rem); line-height:1.17; text-wrap:balance; }
+[dir=rtl] .edition-copy :is(h1,h2,h3,p) { line-height:1.6; letter-spacing:normal; }
+.edition-copy .btn-premium { max-width:100%; padding-block:.85rem; }
+.edition-copy article p + p { margin-top:1.25rem; }
+@media (min-width:1280px) and (max-width:1535px) {
+ [data-expo-header] nav:not(#expo-menu) {display:flex;gap:12px;}
+ [data-expo-header] nav:not(#expo-menu) a {font-size:13px;}
+ [data-expo-header] button[aria-expanded], [data-expo-header] #expo-menu {display:none;}
+}

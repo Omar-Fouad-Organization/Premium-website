@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "@/integrations/api/client";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -14,13 +14,16 @@ interface SiteSetting {
 export const useSiteSettings = (category?: string) => {
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
+  const requestVersion = useRef(0);
   const { language } = useLanguage();
 
   useEffect(() => {
-    loadSettings();
+    void loadSettings();
+    return () => { requestVersion.current++; };
   }, [category, language]);
 
   const loadSettings = async () => {
+    const version = ++requestVersion.current;
     let query = api
       .from("site_settings")
       .select("*");
@@ -31,6 +34,7 @@ export const useSiteSettings = (category?: string) => {
 
     const { data, error } = await query;
 
+    if (version !== requestVersion.current) return;
     if (!error && data) {
       const settingsMap: Record<string, string> = {};
       data.forEach((item: SiteSetting) => {
@@ -41,6 +45,8 @@ export const useSiteSettings = (category?: string) => {
         settingsMap[item.setting_key] = langSetting?.setting_value || item.setting_value || '';
       });
       setSettings(settingsMap);
+    } else {
+      setSettings({});
     }
     setLoading(false);
   };

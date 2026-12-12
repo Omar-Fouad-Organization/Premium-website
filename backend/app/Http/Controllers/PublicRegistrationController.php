@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Services\{IntakePayload,IntakeTransport,SubmissionOutbox};
+use App\Services\{IntakePayload,IntakeTransport,SubmissionOutbox,VisitorTicketDelivery};
 use Illuminate\Http\{Request,JsonResponse};
 use Illuminate\Support\Facades\{Crypt,DB,RateLimiter};
 use Illuminate\Support\Str;
@@ -15,6 +15,7 @@ class PublicRegistrationController extends Controller
         catch (\Throwable) { abort(503,'Registration status is temporarily unavailable. Please try later.'); }
         abort_unless(($data['site']??null)===config('intake.site') && ($data['exhibition_id']??null)===config('intake.exhibition_id'),503);
         $data['ticket_dates_required']=(bool)config('visitor_tickets.enabled');
+        $data['ticket_email_available'] = app(VisitorTicketDelivery::class)->ready();
         return response()->json(['data'=>$data])->header('Cache-Control','no-store');
     }
 
@@ -25,6 +26,10 @@ class PublicRegistrationController extends Controller
             'payload'=>'required|array','website_url'=>'nullable|string|max:0','started_at'=>'required|integer']);
         abort_unless(time()-$v['started_at']>=2 && time()-$v['started_at']<=7200,422,'Please reload the form and try again.');
         $payload=$v['payload'];
+        // Exhibitor enquiries cover the reply only. Reject promotional opt-ins on this route.
+        if ($v['type'] === 'exhibitor') {
+            abort_unless(in_array($payload['marketing_consent'] ?? null, [false, 0, '0'], true), 422, 'Marketing consent is not supported for exhibitor enquiries.');
+        }
         // Consent time is server-owned. Retry integrity excludes this generated timestamp.
         unset($payload['consented_at']);
         $inputHash=IntakePayload::hash(['type'=>$v['type'],'payload'=>$payload]);
@@ -62,7 +67,7 @@ class PublicRegistrationController extends Controller
         } catch (\Illuminate\Database\UniqueConstraintViolationException) {
             $prior=DB::table('public_submissions')->where('idempotency_key',$v['idempotency_key'])->first();
             abort_unless($prior && hash_equals($prior->payload_hash,$inputHash),409);
-            return response()->json(['data'=>['id'=>$prior->id,'status'=>'accepted','replayed'=>true,'receipt_token'=>null]])->header('Cache-Control','no-store');
+            return response()->json(['data'=>['id'=>$prior->id,'status'=>$this->businessStatus($prior),'delivery_status'=>$this->deliveryStatus($prior),'replayed'=>true,'receipt_token'=>null]])->header('Cache-Control','no-store');
         }
         return response()->json(['data'=>['id'=>$id,'status'=>$v['type']==='visitor'?'registered':'accepted','delivery_status'=>'pending','receipt_token'=>$token,
             'message'=>$v['type']==='visitor'?'Your registration has been completed successfully. No email or QR ticket has been issued. Registration is not venue check-in.':'Submission saved for review. No email has been sent. This is not confirmation of attendance or buyer verification.']],201)->header('Cache-Control','no-store');
@@ -107,7 +112,12 @@ class PublicRegistrationController extends Controller
         }
         $row=DB::table('public_submissions')->find($row->id);
         if($row->type==='visitor' || $row->withdrawn_at){$status=$this->businessStatus($row);}
-        return response()->json(['data'=>['id'=>$row->id,'status'=>$status,'delivery_status'=>$this->deliveryStatus($row)]])->header('Cache-Control','no-store');
+        $ticketAvailable = app(VisitorTicketController::class)->valid($row);
+        return response()->json(['data'=>[
+            'id'=>$row->id,'status'=>$status,'delivery_status'=>$this->deliveryStatus($row),
+            'ticket_available'=>$ticketAvailable,
+            'ticket_email_available'=>$ticketAvailable && app(VisitorTicketDelivery::class)->ready(),
+        ]])->header('Cache-Control','no-store');
     }
 
     public function withdraw(Request $request): JsonResponse

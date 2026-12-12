@@ -1,3 +1,4 @@
+import {translations as defaults} from '@/lib/edition.json';
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { api } from "@/integrations/api/client";
 
@@ -22,7 +23,7 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguageState] = useState<Language>("en");
+  const [language, setLanguageState] = useState<Language>(()=>location.pathname.startsWith('/ar/')?'ar':'en');
   const [translations, setTranslations] = useState<Translation[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -31,31 +32,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const initializeLanguage = async () => {
-    // Fetch independent translations while the default language is resolved.
-    const translationsReady = loadTranslations();
-    // Check localStorage first for user preference
-    const savedLang = localStorage.getItem("preferred_language") as Language;
-
-    if (savedLang && (savedLang === "en" || savedLang === "ar")) {
-      setLanguageState(savedLang);
-      applyLanguage(savedLang);
-    } else {
-      // Load default from database
-      const { data } = await api
-        .from("site_settings")
-        .select("setting_value")
-        .eq("setting_key", "site_language")
-        .single();
-
-      if (data?.setting_value) {
-        const dbLang = data.setting_value as Language;
-        setLanguageState(dbLang);
-        applyLanguage(dbLang);
-      }
-    }
-
-    // Load translations
-    await translationsReady;
+    applyLanguage(language);
+    await loadTranslations();
     setLoading(false);
   };
 
@@ -77,13 +55,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     applyLanguage(lang);
-    localStorage.setItem("preferred_language", lang);
+    try { localStorage.setItem("preferred_language", lang); }
+    catch { /* The active page still switches in privacy-restricted browsers. */ }
   };
 
   const t = (key: string, fallback?: string): string => {
     const translation = translations.find((t) => t.translation_key === key);
-    if (!translation) return fallback || key;
-    return language === "ar" ? translation.arabic_text : translation.english_text;
+    const copy = (defaults as Record<string,string[]>)[key];
+    return (language === "ar" ? translation?.arabic_text : translation?.english_text) || copy?.[language==='ar'?1:0] || fallback || key;
   };
 
   const isRTL = language === "ar";

@@ -1,3 +1,4 @@
+import {pages, publicSeo} from './src/lib/publicSeo';
 // vite.config.ts
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react-swc';
@@ -204,6 +205,45 @@ function cdnPrefixImages(): Plugin {
   };
 }
 
+// Keep share previews readable to clients that do not execute JavaScript.
+function marketingDocuments(): Plugin {
+  return {
+    name: 'public-marketing-documents',
+    apply: 'build',
+    async writeBundle(options) {
+      const dist = options.dir || 'dist';
+      const html = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+      const dir = path.join(dist, 'marketing');
+      await fs.mkdir(dir, {recursive:true});
+      const escape = (value:string) => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+      const nav = Object.entries(pages).map(([url,[title]]) =>
+        `<a href="${url}">${escape(title.split(' | ')[0])}</a>`).join(' · ');
+      for (const route of Object.keys(pages)) {
+        const data = publicSeo(route)!;
+        const title = escape(data.name), description = escape(data.description);
+        const head = [
+          `<link rel="canonical" href="${data.url}">`,
+          `<meta property="og:url" content="${data.url}">`,
+          `<meta property="og:site_name" content="Green Life Expo">`,
+          `<meta property="og:locale" content="${data.locale}">`,
+          `<meta property="og:image" content="${data.image}">`,
+          `<meta name="twitter:card" content="summary">`,
+          `<meta name="twitter:title" content="${title}">`,
+          `<meta name="twitter:description" content="${description}">`,
+          `<meta name="twitter:image" content="${data.image}">`,
+          `<script id="public-schema" type="application/ld+json">${JSON.stringify(data.graph).replaceAll('<','\\u003c')}</script>`
+        ].join('\n');
+        const result = html.replace(/<title>.*?<\/title>/, '<title>'+title+'</title>')
+          .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g, '$1'+description+'"')
+          .replace(/(<meta property="og:title" content=")[^"]*"/, '$1'+title+'"')
+          .replace('</head>',head+'\n</head>')
+          .replace('<div id="root"></div>',`<div id="root"><noscript><main><h1>${title}</h1><p>${description}</p><nav>${nav}</nav></main></noscript></div>`);
+        await fs.writeFile(path.join(dir, (route.slice(1)||'home')+'.html'),result);
+      }
+    }
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   return {
@@ -211,7 +251,8 @@ export default defineConfig(({ mode }) => {
       host: "::",
       port: 8080,
       proxy: {
-        '/api': { target: 'http://127.0.0.1:18000', changeOrigin: true },
+        '/faviscon': { target: 'http://127.0.0.1:18000', changeOrigin: true },
+      '/api': { target: 'http://127.0.0.1:18000', changeOrigin: true },
         '/storage': { target: 'http://127.0.0.1:18000', changeOrigin: true },
       },
     },
@@ -220,6 +261,7 @@ export default defineConfig(({ mode }) => {
       mode === 'development' &&
       componentTagger(),
       cdnPrefixImages(),
+      marketingDocuments(),
     ].filter(Boolean),
     resolve: {
       alias: {
