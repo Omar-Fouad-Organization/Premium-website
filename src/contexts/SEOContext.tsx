@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import { api } from '@/integrations/api/client';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from './LanguageContext';
 
 interface SEOData {
@@ -39,6 +40,7 @@ const SEOContext = createContext<SEOContextType | undefined>(undefined);
 
 export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [seoData, setSeoData] = useState<SEOData>(defaultSEOData);
+  const { pathname } = useLocation();
   const [loading, setLoading] = useState(true);
   const { language } = useLanguage();
 
@@ -105,7 +107,6 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     updateMetaTag('og:title', data.og_title, 'property');
     updateMetaTag('og:description', data.og_description, 'property');
     updateMetaTag('og:image', data.og_image, 'property');
-    updateMetaTag('og:url', data.canonical_url, 'property');
     updateMetaTag('og:type', 'website', 'property');
 
     // Twitter Card tags
@@ -114,8 +115,6 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     updateMetaTag('twitter:description', data.twitter_description, 'name');
     updateMetaTag('twitter:image', data.twitter_image, 'name');
 
-    // Canonical URL
-    updateLinkTag('canonical', data.canonical_url);
   };
 
   const updateMetaTag = (name: string, content: string, attribute: string = 'name') => {
@@ -148,6 +147,19 @@ export const SEOProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setLoading(true);
     loadSEOData();
   };
+
+  useEffect(() => {
+    // Never include session, ticket or campaign parameters in shared URLs.
+    const page = pathname.replace(/\/+$/, '') || '/';
+    if (!/^\/(?:about|exhibitors|sponsors|sectors|content|visitors|contact|blog(?:\/[a-z0-9-]+)?)?$/.test(page)) {
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
+      return;
+    }
+    const url = window.location.origin + page;
+    updateLinkTag('canonical', url);
+    updateMetaTag('og:url', url, 'property');
+  }, [pathname]);
 
   useEffect(() => {
     loadSEOData();

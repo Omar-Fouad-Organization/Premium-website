@@ -53,9 +53,8 @@ const App = () => {
 
       <AuthProvider>
         <LanguageProvider>
-          <SEOProvider>
-
         <BrowserRouter>
+          <SEOProvider>
         <PublicTrackingBoundary>
         <FaviconLoader />
         <PublicCmsBranding />
@@ -112,9 +111,8 @@ const App = () => {
           </Routes>
         </Suspense>
         </PublicTrackingBoundary>
+          </SEOProvider>
         </BrowserRouter>
-
-        </SEOProvider>
       </LanguageProvider>
     </AuthProvider>
 

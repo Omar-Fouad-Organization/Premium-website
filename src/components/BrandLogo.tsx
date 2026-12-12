@@ -12,7 +12,7 @@ const BrandLogo = ({ src, className = "" }: { src: string; className?: string })
       <img
         src={source}
         srcSet={failedRendition === source ? undefined : isVariationSheet ? "/images/green-life-logo-sheet-384.webp 384w, /images/green-life-logo-sheet-512.webp 512w, "+source+" 1024w" : publicLogoSources(source)}
-        sizes={isVariationSheet ? "(min-width: 768px) 320px, 256px" : publicLogoSources(source) ? "(min-width: 768px) 620px, 80vw" : undefined}
+        sizes={isVariationSheet ? "(min-width: 768px) 320px, 256px" : publicLogoSources(source) ? "(min-width: 768px) 240px, 40vw" : undefined}
         width={isVariationSheet ? 1024 : undefined}
         height={isVariationSheet ? 1024 : undefined}
         decoding="async"

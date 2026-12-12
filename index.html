@@ -6,7 +6,20 @@
     <meta name="google-site-verification" content="3PUr3tCi8vxR6bk0lXn66EZN9kleGSAltCuNI67L6w8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" id="favicon" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" href="/fonts/cairo-748022f50c427456.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Only the public homepage renders this initial image before CMS photos arrive.
+      if (location.pathname === '/' && !location.hash.startsWith('#/')) {
+        const hero = document.createElement('link');
+        hero.rel = 'preload';
+        hero.as = 'image';
+        hero.fetchPriority = 'high';
+        hero.imageSizes = '(min-width: 1024px) 50vw, 100vw';
+        hero.imageSrcset = [480, 768, 1200, 1600].map(width =>
+          'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=' + width + '&auto=format&fit=crop&q=80 ' + width + 'w'
+        ).join(', ');
+        document.head.appendChild(hero);
+      }
+    </script>
     <link rel="preload" href="/fonts/cairo-82c13cbd1352d76e.woff2" as="font" type="font/woff2" crossorigin />
     <title>Green Life Expo</title>
     <meta name="description" content="Explore Green Life Expo, find exhibitor and sponsorship information, and plan your visit." />
